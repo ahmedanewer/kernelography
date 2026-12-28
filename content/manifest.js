@@ -38,7 +38,7 @@ window.KS_MANIFEST = [
   blurb:{en:'The security model of an operating system is a set of rules about who may do what, checked every time a program asks. This chapter is about identities, permissions and capabilities, and about the ways those checks get bypassed.', ar:'نموذج الأمان في نظام التشغيل مجموعة قواعد تحدد من يحق له فعل ماذا، تُفحص في كل مرة يطلب فيها برنامج. وهذا الفصل عن الهويات والصلاحيات والقدرات، وعن الطرق التي تُتجاوز بها تلك الفحوص.'}},
  {id:'ch13', n:13, track:'hw', lessons:7, sims:[],
   title:{en:'Digital Logic and the CPU Datapath', ar:'المنطق الرقمي ومسار البيانات في المعالج'},
-  blurb:{en:'Gates, adders, flip-flops, registers, the datapath, and the clock that turns a circuit into a machine that runs programs.', ar:'البوابات، والجوامع، والقلابات، والسجلات، ومسار البيانات، والساعة التي تحوّل الدائرة إلى آلة تشغّل البرامج.'}},
+  blurb:{en:'A processor is a circuit of switches, and everything it does is built from gates that make one simple decision at a time. This chapter is about how gates become an adder, a register and a datapath, and how a clock turns that circuit into a machine that runs instructions.', ar:'المعالج دائرة من مفاتيح، وكل ما يفعله مبني من بوابات تتخذ قرارًا بسيطًا واحدًا في كل مرة. وهذا الفصل عن كيف تصبح البوابات جامعًا وسجلًا ومسار بيانات، وعن كيف تحوّل الساعة تلك الدائرة إلى آلة تنفذ التعليمات.'}},
  {id:'ch14', n:14, track:'hw', lessons:8, sims:['pipeline'],
   title:{en:'CPU Architecture: Pipelines and Prediction', ar:'معمارية المعالج: الأنابيب والتنبؤ'},
   blurb:{en:'Pipelining, hazards, superscalar issue, out-of-order execution, branch prediction, speculation and the limits that follow.', ar:'التدفق، والمخاطر، والإصدار فائق التزامن، والتنفيذ خارج الترتيب، والتنبؤ بالتفرع، والاستباق، والحدود الناتجة.'}},
