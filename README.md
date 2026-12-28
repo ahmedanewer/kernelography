@@ -13,7 +13,7 @@ A free, static course on how computers actually run: the operating system core, 
 - **19 simulations** that run in the browser with no dependencies: process state machine, CPU scheduling, MLFQ, page replacement, TLB walk, demand paging, address spaces, heap allocation, file system layout, I/O scheduling, syscall tracing, IPC cost, containers, pipelines, caches, MESI coherence, race conditions, bounded buffers, deadlock.
 - **Per chapter**: a quiz with explanations for every answer, and a coding lab with starter code, a hint and a full solution.
 - **Bilingual**: English is primary, with a complete Arabic translation and right-to-left layout. Dark and light themes. Progress is saved in the browser only.
-- **The machine room**: an interactive motherboard you can assemble part by part and boot stage by stage, each component linking to its chapter.
+- **The machine room**: a motherboard in three dimensions. Drag to orbit, scroll to zoom, click any component to read what it is, what it does, why it matters and how it fails, with a link into the chapter behind it. Assemble it part by part, or press power and follow the ten boot stages. A vector version takes over where WebGL is not available.
 - **Keyboard**: `/` search, `j`/`k` previous and next lesson, `t` theme, `l` language, `p` progress, `?` shortcuts.
 
 ## Run it locally
@@ -37,7 +37,9 @@ assets/js/app.js      routing, language, search, progress, quiz engine
 assets/js/scenes.js   the animated lesson diagrams
 assets/js/iso.js      isometric drawing engine shared by the illustrations
 assets/js/figures.js  one illustrated scene per chapter
-assets/js/board.js    the machine room: assemble and boot a motherboard
+assets/js/board.js    the machine room, vector version: assemble and boot a motherboard
+assets/js/board3d.js  the machine room in three.js: the board, its parts, orbit and picking
+assets/js/die.js      the author mark: a chip package with the name cut into the die
 assets/js/sims.js     simulations for chapters 2–6
 assets/js/sims2.js    simulations for chapters 7–15
 scripts/validate.js   content checks: structure, references, quiz shape, ids
