@@ -23,7 +23,7 @@ window.KS_MANIFEST = [
   blurb:{en:'A file system is the part of the system that turns a named file into blocks on a device and back again. This chapter is about how names, metadata and data are kept, and what happens when the machine loses power in the middle of a write.', ar:'نظام الملفات هو الجزء الذي يحوّل ملفًا له اسم إلى كتل على جهاز ثم يعيدها. وهذا الفصل عن كيف تُحفظ الأسماء والبيانات الوصفية والبيانات، وما يحدث حين تنقطع الكهرباء في منتصف الكتابة.'}},
  {id:'ch08', n:8, track:'os', lessons:7, sims:['disk'],
   title:{en:'I/O, Drivers and the Block Layer', ar:'الإدخال والإخراج والتعريفات وطبقة الكتل'},
-  blurb:{en:'Device registers, interrupts, DMA, the block layer, I/O schedulers, and asynchronous I/O with io_uring.', ar:'سجلات الأجهزة، والمقاطعات، والوصول المباشر للذاكرة، وطبقة الكتل، ومجدولات الإدخال والإخراج، والإدخال غير المتزامن عبر io_uring.'}},
+  blurb:{en:'A driver is the piece of code that knows how to talk to one piece of hardware, and the block layer is the queue in front of storage devices. This chapter is about how a read or a write travels from a program to a device and comes back as a signal.', ar:'المشغّل هو الشيفرة التي تعرف كيف تخاطب قطعة عتاد واحدة، وطبقة الكتل هي الطابور أمام أجهزة التخزين. وهذا الفصل عن رحلة القراءة أو الكتابة من البرنامج إلى الجهاز وعودتها إشارة.'}},
  {id:'ch09', n:9, track:'os', lessons:7, sims:['syscall'],
   title:{en:'System Calls and the Kernel Boundary', ar:'نداءات النظام وحدود النواة'},
   blurb:{en:'How a function call becomes a trap, the syscall ABI, arguments and return values, vDSO, and tracing a program’s requests.', ar:'كيف يتحوّل نداء الدالة إلى مقاطعة، وواجهة نداءات النظام، والوسائط والقيم المُعادة، وvDSO، وتتبع طلبات البرنامج.'}},
