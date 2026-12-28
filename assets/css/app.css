@@ -485,3 +485,44 @@ html[data-theme="light"]{
 .fig-strip .cap{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--line-soft);font-size:13px;color:var(--text-2)}
 .fig-strip .cap b{font-weight:600;color:var(--text)}
 .fig-strip .cap span{color:var(--muted);font-family:var(--font-mono);font-size:11px}
+
+/* ============================================================
+   The machine room — one motherboard, assembled and booted
+   ============================================================ */
+.board-hero{margin:34px 0 8px}
+.board-hero h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.board-grid{display:grid;gap:16px;margin-top:18px}
+@media(min-width:1020px){.board-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,.92fr);align-items:start}}
+.board-stage{
+  position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 50% 6%, color-mix(in srgb, var(--accent-2) 9%, transparent), transparent 62%),
+    linear-gradient(180deg, var(--panel), color-mix(in srgb, var(--panel) 55%, var(--bg)));
+}
+.board-hint{position:absolute;inset-inline-start:14px;bottom:10px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);pointer-events:none}
+.bp{opacity:0;transform:translateY(-34px);transition:opacity .5s ease, transform .55s cubic-bezier(.2,.7,.3,1);cursor:pointer}
+.bp.on{opacity:1;transform:none}
+.bp:hover .iso-t{filter:brightness(1.12)}
+.bp.active{filter:drop-shadow(0 0 9px color-mix(in srgb, var(--accent) 75%, transparent))}
+.bp.active .iso-t{filter:brightness(1.18)}
+.board-side{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 14px 16px;position:sticky;top:74px}
+.board-modes{display:flex;gap:6px;margin-bottom:14px}
+.board-modes button{flex:1;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg-2);color:var(--text-2);font:inherit;font-size:13.5px;cursor:pointer;transition:all var(--t)}
+.board-modes button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.board-read{min-height:150px}
+.board-step{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.board-read h3{font-size:19px;margin-bottom:6px}
+.board-read p{font-size:14px;color:var(--text-2);margin:0 0 12px}
+.board-list{list-style:none;margin:14px 0 0;padding:0;max-height:230px;overflow:auto;border-top:1px solid var(--line-soft)}
+.board-list button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line-soft);color:var(--muted);font:inherit;font-size:13px;padding:8px 4px;cursor:pointer}
+.board-list button:hover{color:var(--text)}
+.board-list button.on{color:var(--text);font-weight:600}
+.board-list button.past{color:var(--text-2)}
+.board-list .n{font-family:var(--font-mono);font-size:10.5px;color:var(--accent);min-width:1.4em}
+.board-nav{display:flex;gap:8px;margin-top:14px}
+.board-nav .btn{flex:1;justify-content:center;height:36px;font-size:13.5px}
+.board-tag rect{fill:var(--panel);stroke:var(--accent);stroke-width:1.2}
+.board-tag text{fill:var(--text);font-family:var(--font-mono);font-size:11.5px;letter-spacing:.02em}
+.board-tag path{stroke:var(--accent);stroke-width:1.2;fill:none}
+.iso-top-lbl{fill:color-mix(in srgb, var(--m-gold-t) 78%, var(--text));font-family:var(--font-mono);letter-spacing:.1em;opacity:.92}
+.bp.active{filter:drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 90%, transparent)) drop-shadow(0 0 16px color-mix(in srgb, var(--accent) 45%, transparent))}

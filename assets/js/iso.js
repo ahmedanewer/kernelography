@@ -68,6 +68,20 @@ Iso.prototype.cyl = function (cx, cy, z, r, h, m) {
   return s;
 };
 
+/* a filled circle in one of the three planes: 'xy' floor, 'xz' or 'yz' wall */
+Iso.prototype.disc = function (cx, cy, cz, r, plane, m, cls) {
+  var pts = [];
+  for (var i = 0; i < 26; i++) {
+    var a = i / 26 * Math.PI * 2, c = Math.cos(a) * r, si = Math.sin(a) * r;
+    var x = cx, y = cy, z = cz;
+    if (plane === 'xz') { x += c; z += si; }
+    else if (plane === 'yz') { y += c; z += si; }
+    else { x += c; y += si; }
+    pts.push(this.pt(x, y, z));
+  }
+  return this.poly(pts.join(' '), 'iso-f ' + (cls || 'iso-t') + ' ' + m);
+};
+
 /* flat plate lying on the floor: a very thin box */
 Iso.prototype.plate = function (x, y, z, w, d, t, m) {
   return this.box(x, y, z, w, d, t, m);
@@ -86,6 +100,15 @@ Iso.prototype.faceText = function (x, y, z, str, o) {
   var size = o.s || 13;
   var m = [COS, SIN, 0, 1, n(o0[0]), n(o0[1])];
   return '<text class="iso-face-lbl ' + (o.m || '') + (o.ink ? ' ink' : '') + (o.light ? ' light' : '') + '" font-size="' + size + '" text-anchor="middle"' +
+    ' transform="matrix(' + m.join(' ') + ')">' + esc(str) + '</text>';
+};
+
+/* text printed on a top face, like silkscreen on a board */
+Iso.prototype.topText = function (x, y, z, str, o) {
+  o = o || {};
+  var p0 = this.p(x, y, z);
+  var m = [COS, SIN, -COS, SIN, n(p0[0]), n(p0[1])];
+  return '<text class="iso-top-lbl ' + (o.m || '') + '" font-size="' + (o.s || 10.5) + '" text-anchor="middle"' +
     ' transform="matrix(' + m.join(' ') + ')">' + esc(str) + '</text>';
 };
 

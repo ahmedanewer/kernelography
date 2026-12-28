@@ -183,6 +183,20 @@ function figureFor(chId, lang, cls) {
 }
 
 /* ---------------- views ---------------- */
+function mountBoard() {
+  if (window.KS.board) window.KS.board.mount($('#boardMount'), { lang: lang });
+}
+function viewBoard() {
+  var html = '<div class="crumbs"><a href="#/home">' + esc(t('home')) + '</a> / ' + (lang === 'ar' ? 'الجهاز' : 'The machine') + '</div>';
+  html += '<h1 class="page-title">' + (lang === 'ar' ? 'داخل الجهاز' : 'Inside the machine') + '</h1>' +
+    '<p class="lede">' + (lang === 'ar'
+      ? 'لوحة أم واحدة بكل قطعها. ركّبها قطعة قطعة، أو شغّل الطاقة وشاهد تسلسل الإقلاع الحقيقي مرحلة بعد مرحلة.'
+      : 'One motherboard with everything on it. Assemble it part by part, or press power and follow the real boot sequence stage by stage.') + '</p>' +
+    '<div id="boardMount"></div>';
+  html += foot();
+  return html;
+}
+
 function viewHome() {
   var totL = totalLessons();
   var featured = ['sched', 'cache', 'tlb', 'pagerepl', 'pipeline', 'mesi'];
@@ -204,6 +218,13 @@ function viewHome() {
     '<div class="hero-demo"><div class="scene-head"><span>' + (lang === 'ar' ? 'عرض حي' : 'live demo') + '</span><span id="heroName"></span></div>' +
     '<div class="scene-body" id="heroScene"></div><div class="scene-cap" id="heroCap"></div><div class="hero-dots" id="heroDots"></div>' +
     '<a class="demo-link" id="heroLink" href="#/labs"></a></div></section>';
+
+  html += '<section class="board-hero"><div class="eyebrow">' + (lang === 'ar' ? 'داخل الجهاز' : 'Inside the machine') + '</div>' +
+    '<h2>' + (lang === 'ar' ? 'لوحة واحدة: ركّبها ثم شغّلها' : 'One board: assemble it, then power it on') + '</h2>' +
+    '<p class="lede">' + (lang === 'ar'
+      ? 'اللوحة الأم نفسها، قطعة قطعة. ركّب المعالج والذاكرة والقرص، ثم شغّل الجهاز وشاهد تسلسل الإقلاع الحقيقي: الجهود، ثم تحرير إعادة الضبط، ثم الفحص الذاتي، ثم محمّل الإقلاع، ثم تسليم النواة. اضغط أي قطعة لتفتح فصلها.'
+      : 'The motherboard itself, part by part. Seat the CPU, the memory and the drive, then power it on and watch the real boot order play out: rails, reset, POST, bootloader, kernel hand-off. Click any part to open the chapter behind it.') + '</p>' +
+    '<div id="boardMount"></div></section>';
 
   html += '<section class="lab-strip"><h2>' + (lang === 'ar' ? 'ابدأ بمحاكاة' : 'Start with a simulation') + '</h2>' +
     '<p>' + (lang === 'ar' ? 'كل محاكاة تعمل في متصفحك مباشرة: غيّر الأرقام وشاهد النظام يستجيب.' : 'Every simulation runs right in your browser. Change the numbers and watch the system respond.') + '</p><div class="lab-cards">';
@@ -512,7 +533,8 @@ function route() {
   else if (head === 'progress') { html = viewProgress(); after = function () { var r = $('#resetBtn'); if (r) r.addEventListener('click', function () { if (confirm(t('resetConfirm'))) { prog = { lessons: {}, quiz: {}, ex: {}, labs: {} }; save(); paintProgress(); route(); } }); }; }
   else if (head === 'glossary') html = viewGlossary();
   else if (head === 'about') html = viewAbout();
-  else { html = viewHome(); after = function () { if (window.KS.hero) window.KS.hero.mount({ scene: $('#heroScene'), cap: $('#heroCap'), dots: $('#heroDots'), link: $('#heroLink'), name: $('#heroName') }, lang); }; }
+  else if (head === 'board') { html = viewBoard(); after = function () { mountBoard(); }; }
+  else { html = viewHome(); after = function () { if (window.KS.hero) window.KS.hero.mount({ scene: $('#heroScene'), cap: $('#heroCap'), dots: $('#heroDots'), link: $('#heroLink'), name: $('#heroName') }, lang); mountBoard(); }; }
 
   view.innerHTML = html;
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
