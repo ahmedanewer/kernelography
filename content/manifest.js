@@ -26,7 +26,7 @@ window.KS_MANIFEST = [
   blurb:{en:'A driver is the piece of code that knows how to talk to one piece of hardware, and the block layer is the queue in front of storage devices. This chapter is about how a read or a write travels from a program to a device and comes back as a signal.', ar:'المشغّل هو الشيفرة التي تعرف كيف تخاطب قطعة عتاد واحدة، وطبقة الكتل هي الطابور أمام أجهزة التخزين. وهذا الفصل عن رحلة القراءة أو الكتابة من البرنامج إلى الجهاز وعودتها إشارة.'}},
  {id:'ch09', n:9, track:'os', lessons:7, sims:['syscall'],
   title:{en:'System Calls and the Kernel Boundary', ar:'نداءات النظام وحدود النواة'},
-  blurb:{en:'How a function call becomes a trap, the syscall ABI, arguments and return values, vDSO, and tracing a program’s requests.', ar:'كيف يتحوّل نداء الدالة إلى مقاطعة، وواجهة نداءات النظام، والوسائط والقيم المُعادة، وvDSO، وتتبع طلبات البرنامج.'}},
+  blurb:{en:'A system call is the one controlled door through which an ordinary program asks the kernel to do something it is not allowed to do itself. This chapter is about how that door works, what crossing it costs, and how to watch a program use it.', ar:'نداء النظام هو الباب الواحد المنضبط الذي يطلب منه برنامج عادي من النواة فعل ما لا يُسمح له بفعله بنفسه. وهذا الفصل عن كيفية عمل ذلك الباب، وكلفة عبوره، وكيف تراقب برنامجًا يستخدمه.'}},
  {id:'ch10', n:10, track:'os', lessons:7, sims:['ipc'],
   title:{en:'Inter-Process Communication', ar:'التواصل بين العمليات'},
   blurb:{en:'Pipes, Unix sockets, shared memory, signals, message queues, and the cost of each way to move bytes between processes.', ar:'الأنابيب، ومقابس يونكس، والذاكرة المشتركة، والإشارات، وقوائم الرسائل، وتكلفة كل طريقة لنقل البيانات بين العمليات.'}},
