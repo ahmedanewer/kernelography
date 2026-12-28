@@ -31,7 +31,7 @@ x86-64 AArch64 seL4 Pid close-on-exec compare-and-swap load-linked store-conditi
 fetch-and-add read-copy-update mq-deadline Java fstack-protector-all W^X
 SystemCallFilter systemd-run system-service aqu-sz first-fit best-fit C-SCAN
 A+ Network+ Security+ RHCSA LPIC list-units os-release nvram efivars mokutil efibootmgr lsblk lspci lsusb dmesg journalctl systemctl ipconfig nslookup tracert netstat ns us ms KB MB GB TB KiB MiB GiB TiB GHz MHz Hz W V mA mm cm km kg
-L1 L2 L3 L4 L1D L1I
+L1 L2 L3 L4 L1D L1I VLAN STP VTP HSRP VRRP GLBP OSPF RIP EIGRP ACL LACP PAgP WLC SSID QoS DSCP CoS LLQ CBWFQ NTP SNMP MIB OID SVI CEF BPDU PVST PVSTP RSTP MSTP DTP VLSM CDP LLDP SMB NFS FTP SMTP HTTP SSH Telnet IOS NVRAM TFTP GRE IPsec IKE PSK WPA3 WPA2 L2CAP
 `.trim().split(/\s+/).filter(Boolean).map(function (w) { return w.toUpperCase(); }));
 
 function latinTokens(s) {
