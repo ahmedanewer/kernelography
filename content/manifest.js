@@ -141,6 +141,9 @@ window.KS_MANIFEST = [
  {id:'ch47', n:47, track:'os', lessons:6, sims:[],
   title:{en:'Disks, Mounts and Space', ar:'الأقراص والتوصيل والمساحة'},
   blurb:{en:'Full is not always full, mounting as what makes a disk visible, growing a filesystem without losing it, keeping one user from filling everything, when the filesystem disagrees with itself, and planning storage so you are not called at night.', ar:'الممتلئ ليس ممتلئًا دائمًا، والتوصيل كوصفة تجعل القرص مرئيًا، وتكبير نظام ملفات دون فقدانه، ومنع مستخدم واحد من ملء كل شيء، وحين يناقض نظام الملفات نفسه، وتخطيط التخزين حتى لا يُتصل بك ليلًا.'}},
+ {id:'ch48', n:48, track:'os', lessons:6, sims:[],
+  title:{en:'Windows in an Organisation', ar:'ويندوز في المؤسسة'},
+  blurb:{en:'Workgroup or domain and what changes, policy that applies itself, local admin and domain admin and cached credentials, two permission systems with one answer, reaching a machine you cannot walk to, and where a person files actually live.', ar:'مجموعة عمل أو نطاق وما يتغير، وسياسة تُطبق نفسها، والمسؤول المحلي ومسؤول النطاق وبيانات الدخول المحفوظة، ونظاما صلاحيات وجواب واحد، والوصول إلى جهاز لا تستطيع المشي إليه، وأين تعيش ملفات الشخص فعلًا.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
