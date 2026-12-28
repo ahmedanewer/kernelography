@@ -17,7 +17,7 @@ window.KS_MANIFEST = [
   blurb:{en:'A deadlock is a set of programs each waiting for something the others hold, so none of them can move. This chapter is about why that happens, how systems prevent or detect it, and what real kernels do instead of solving it in general.', ar:'الجمود مجموعة برامج ينتظر كل منها شيئًا يملكه الآخر، فلا يستطيع أيها التقدم. وهذا الفصل عن سبب حدوثه، وكيف تمنعه الأنظمة أو تكشفه، وما تفعله النوى الحقيقية بدل حلّه حلًا عامًا.'}},
  {id:'ch06', n:6, track:'os', lessons:8, sims:['pagerepl','tlb','pagefault','vmspace','alloc'],
   title:{en:'Memory and Virtual Memory', ar:'الذاكرة وإدارة الذاكرة الافتراضية'},
-  blurb:{en:'Address spaces, paging, multi-level page tables, TLBs, demand paging, page replacement, allocation and fragmentation.', ar:'فضاءات العناوين، والترقيم، وجداول الصفحات متعددة المستويات، وTLB، والترقيم عند الطلب، واستبدال الصفحات، والتخصيص والتشظي.'}},
+  blurb:{en:'Virtual memory is the trick that gives every program the illusion of its own private block of addresses while the real memory is shared and much smaller. This chapter is about how that mapping works, what it costs, and what happens when memory runs out.', ar:'الذاكرة الافتراضية حيلة تمنح كل برنامج وهم كتلة عناوين خاصة به بينما الذاكرة الحقيقية مشتركة وأصغر بكثير. وهذا الفصل عن كيفية ذلك التحويل، وكلفته، وما يحدث حين تنفد الذاكرة.'}},
  {id:'ch07', n:7, track:'os', lessons:7, sims:['fslayout'],
   title:{en:'File Systems', ar:'أنظمة الملفات'},
   blurb:{en:'Files as inodes, directories as names, the VFS layer, journaling and copy-on-write, and why fsync exists.', ar:'الملفات كعُقد inode، والمجلدات كأسماء، وطبقة VFS، والتدوين، والنسخ عند الكتابة، ولماذا يوجد fsync.'}},
