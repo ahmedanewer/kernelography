@@ -1252,6 +1252,38 @@ ch50: {
 },
 
 /* ---------- 53. accounts, passwords and mfa ---------- */
+osi: {
+  cap: {
+    en: 'Seven slabs on one plinth, top to bottom. Each one hands the work down a level and wraps it once, and the wire at the bottom knows nothing about what the bytes mean.',
+    ar: 'سبع ألواح على قاعدة، من الأعلى إلى الأسفل. كل لوح يسلّم العمل طبقةً إلى الأسفل ويغلفه مرة، والسلك في الأسفل لا يعرف شيئًا عن معنى البايتات.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE STACK', 'المكدس'));
+    var rows = [
+      ['application', 'التطبيق', 'paper'],
+      ['presentation', 'العرض', 'gold'],
+      ['session', 'الجلسة', 'teal'],
+      ['transport', 'النقل', 'blue'],
+      ['network', 'الشبكة', 'graphite'],
+      ['data link', 'ربط البيانات', 'metal'],
+      ['physical', 'الفيزيائية', 'metal']
+    ];
+    var i, z, y;
+    for (i = 0; i < rows.length; i++) {
+      z = 16 + (6 - i) * 15;
+      y = -140 + i * 27;
+      s += iso.box(-170, y, z, 250, 140, 15, rows[i][2]);
+    }
+    for (i = 0; i < rows.length; i++) {
+      z = 16 + (6 - i) * 15;
+      y = -140 + i * 27;
+      s += iso.label(80, y + 140, z + 15, t(rows[i][0], rows[i][1]), { dx: 26, dy: -2, s: 12, a: 'start', leader: true });
+    }
+    s += iso.arrow([-196, 20, 170], [-196, 20, 24], 'amber');
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
