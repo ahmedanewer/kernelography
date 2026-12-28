@@ -29,7 +29,7 @@ window.KS_MANIFEST = [
   blurb:{en:'A system call is the one controlled door through which an ordinary program asks the kernel to do something it is not allowed to do itself. This chapter is about how that door works, what crossing it costs, and how to watch a program use it.', ar:'نداء النظام هو الباب الواحد المنضبط الذي يطلب منه برنامج عادي من النواة فعل ما لا يُسمح له بفعله بنفسه. وهذا الفصل عن كيفية عمل ذلك الباب، وكلفة عبوره، وكيف تراقب برنامجًا يستخدمه.'}},
  {id:'ch10', n:10, track:'os', lessons:7, sims:['ipc'],
   title:{en:'Inter-Process Communication', ar:'التواصل بين العمليات'},
-  blurb:{en:'Pipes, Unix sockets, shared memory, signals, message queues, and the cost of each way to move bytes between processes.', ar:'الأنابيب، ومقابس يونكس، والذاكرة المشتركة، والإشارات، وقوائم الرسائل، وتكلفة كل طريقة لنقل البيانات بين العمليات.'}},
+  blurb:{en:'Inter-process communication is how two programs on the same machine pass data to each other when neither can read the memory of the other. This chapter is about the ways to do it and what each way costs.', ar:'التواصل بين العمليات هو كيف يمرر برنامجان على الجهاز نفسه بيانات أحدهما إلى الآخر وهما لا يقرأ أحدهما ذاكرة الآخر. وهذا الفصل عن طرقه وكلفة كل طريقة.'}},
  {id:'ch11', n:11, track:'os', lessons:7, sims:['containers'],
   title:{en:'Virtualization and Containers', ar:'المحاكاة الافتراضية والحاويات'},
   blurb:{en:'Hypervisors and hardware virtualization, namespaces, cgroups, images and overlay filesystems, and what a container really is.', ar:'الهايبرفايزر والمحاكاة الافتراضية العتادية، ومساحات الأسماء، ومجموعات التحكم، والصور، وأنظمة الملفات المتراكبة، وما هي الحاوية فعليًا.'}},
