@@ -126,6 +126,12 @@ window.KS_MANIFEST = [
  {id:'ch42', n:42, track:'job', lessons:6, sims:[],
   title:{en:'Getting the Job', ar:'الحصول على العمل'},
   blurb:{en:'What a hiring manager reads in ten seconds, a lab that costs nothing and teaches everything, proof you can show without inventing anything, the technical interview as a conversation about method, questions worth asking them, and the first ninety days.', ar:'ما يقرأه المسؤول في عشر ثوانٍ، ومعمل بلا تكلفة يعلّم كل شيء، ودليل تعرضه دون أن تخترع شيئًا، والمقابلة التقنية كحديث عن المنهج، وأسئلة تستحق أن تسألها لهم، والتسعون يومًا الأولى.'}},
+ {id:'ch43', n:43, track:'os', lessons:6, sims:[],
+  title:{en:'Services and the Boot Chain', ar:'الخدمات وسلسلة الإقلاع'},
+  blurb:{en:'A service is a program nobody watches, units and targets and the difference between start and enable, the boot chain stage by stage, reading why it failed instead of guessing, five reasons a service will not start, and changing one without breaking the machine.', ar:'الخدمة برنامج لا يراقبه أحد، والوحدات والأهداف والفرق بين start وenable، وسلسلة الإقلاع مرحلة بمرحلة، وقراءة سبب الفشل بدل التخمين، وخمسة أسباب تمنع خدمة من العمل، وتغيير خدمة دون تعطيل الجهاز.'}},
+ {id:'ch44', n:44, track:'os', lessons:6, sims:[],
+  title:{en:'Users, Groups and Permissions', ar:'المستخدمون والمجموعات والصلاحيات'},
+  blurb:{en:'What is actually in an account, root and sudo and the smallest privilege that works, nine bits that decide everything, the special bits that surprise people, the same ideas in Windows, and answering who can do what with evidence.', ar:'ما في الحساب فعلًا، والجذر وsudo وأصغر صلاحية تكفي، وتسع بتات تقرر كل شيء، والبتات الخاصة التي تفاجئ الناس، والأفكار نفسها في ويندوز، والإجابة عن من يستطيع ماذا بالدليل.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
