@@ -40,6 +40,7 @@ window.KS_REFS = {
   'ieee8021q': { t: 'IEEE 802.1Q: Bridges and Bridged Networks (VLAN tagging)', u: 'https://standards.ieee.org/ieee/802.1Q/10323/' },
   'ieee8021d': { t: 'IEEE 802.1D: MAC Bridges (Spanning Tree Protocol)', u: 'https://standards.ieee.org/ieee/802.1D/6075/' },
   'ieee8021w': { t: 'IEEE 802.1w: Rapid Reconfiguration of Spanning Tree', u: 'https://standards.ieee.org/ieee/802.1w/1077/' },
+  'ieee8023ad': { t: 'IEEE 802.3ad: Link Aggregation (LACP)', u: 'https://standards.ieee.org/ieee/802.3ad/1038/' },
   'rfc1122': { t: 'RFC 1122: Requirements for Internet Hosts, Communication Layers', u: 'https://www.rfc-editor.org/rfc/rfc1122.html' },
   'iana-ports': { t: 'IANA Service Name and Transport Protocol Port Number Registry', u: 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml' },
   'wireshark': { t: 'Wireshark User Guide', u: 'https://www.wireshark.org/docs/wsug_html_chunked/' },

@@ -1473,6 +1473,28 @@ stp: {
   }
 },
 
+etherchannel: {
+  cap: {
+    en: 'Four cables on the plinth between two switches, bound into one logical link. Above them the loop prevention protocol sees a single port, so nothing is blocked and nothing is wasted.',
+    ar: 'أربعة كابلات على القاعدة بين مبدّلين، مربوطة في رابط منطقي واحد. وفوقها يرى بروتوكول منع الحلقات منفذًا واحدًا، فلا يُحجب شيء ولا يُهدر شيء.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('ONE LINK', 'رابط واحد'));
+    s += iso.box(-200, -120, 16, 90, 200, 46, 'graphite');
+    s += iso.topPlate(-190, -110, 62, 70, 180, 'metal');
+    s += iso.label(-155, 80, 66, t('switch A', 'المبدّل أ'), { dx: 0, dy: 20, s: 11 });
+    s += iso.box(110, -120, 16, 90, 200, 46, 'graphite');
+    s += iso.topPlate(120, -110, 62, 70, 180, 'metal');
+    s += iso.label(155, 80, 66, t('switch B', 'المبدّل ب'), { dx: 0, dy: 20, s: 11 });
+    var mats = ['amber', 'gold', 'teal', 'violet'];
+    for (var i = 0; i < 4; i++) {
+      s += iso.box(-110, -100 + i * 48, 20, 220, 14, 10, mats[i]);
+    }
+    s += iso.label(0, 130, 40, t('four members, one logical port', 'أربعة أعضاء، منفذ منطقي واحد'), { dx: 0, dy: 18, s: 10.5 });
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
