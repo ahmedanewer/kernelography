@@ -767,6 +767,102 @@ ch29: {
   }
 },
 
+/* ---------- 30. certifications and the road in ---------- */
+ch30: {
+  cap: {
+    en: 'Three steps on one plinth, each higher than the last: the entry certificate, then the network one, then the security one. The height is the depth of the material, not the value of the paper.',
+    ar: 'ثلاث درجات على قاعدة، كل واحدة أعلى من سابقتها: شهادة الدخول، ثم الشبكات، ثم الأمن. الارتفاع عمق المادة لا قيمة الورقة.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE ROAD IN', 'الطريق إلى الدخول'));
+    s += iso.box(-200, -120, 16, 110, 100, 24, 'graphite');
+    s += iso.topPlate(-190, -110, 34, 90, 80, 'metal');
+    s += iso.label(-145, -120, 44, t('entry', 'الدخول'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(-60, -120, 16, 110, 100, 48, 'blue');
+    s += iso.topPlate(-50, -110, 58, 90, 80, 'gold');
+    s += iso.label(-5, -120, 68, t('network', 'الشبكات'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(80, -120, 16, 110, 100, 76, 'teal');
+    s += iso.topPlate(90, -110, 86, 90, 80, 'gold');
+    s += iso.label(135, -120, 96, t('security', 'الأمن'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.arrow([-88, -20, 26], [-62, -20, 30], 'amber');
+    s += iso.arrow([52, -20, 50], [78, -20, 60], 'amber');
+    s += iso.pill(584, 40, t('depth, not paper', 'عمق لا ورق'), { w: 168, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 31. what a network is ---------- */
+ch31: {
+  cap: {
+    en: 'Two machines and one cable between them, with a packet in flight. A network is that, repeated until it reaches everything else.',
+    ar: 'جهازان وكابل بينهما، وحزمة في الطريق. الشبكة هي ذلك، مكررًا حتى يبلغ كل شيء آخر.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('A NETWORK', 'شبكة'));
+    s += iso.box(-205, -110, 16, 110, 110, 54, 'blue');
+    s += iso.topPlate(-195, -100, 64, 90, 90, 'graphite');
+    s += iso.label(-150, -110, 74, t('one machine', 'جهاز'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(95, -110, 16, 110, 110, 54, 'blue');
+    s += iso.topPlate(105, -100, 64, 90, 90, 'graphite');
+    s += iso.label(150, -110, 74, t('another', 'آخر'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(-70, -40, 20, 140, 24, 10, 'metal');
+    s += iso.box(-30, -46, 30, 46, 36, 18, 'amber');
+    s += iso.label(0, -46, 54, t('packet', 'حزمة'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.arrow([-100, -28, 30], [-96, -28, 30], 'green');
+    s += iso.arrow([92, -28, 30], [96, -28, 30], 'green');
+    s += iso.pill(586, 40, t('two ends, one path', 'طرفان ومسار'), { w: 186, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 32. ethernet, frames and switches ---------- */
+ch32: {
+  cap: {
+    en: 'One frame laid out: a header at the front, the payload in the middle, a trailer at the back. The switch reads the header and forwards the frame out of one port, not all of them.',
+    ar: 'إطار واحد ممدود: ترويسة في المقدمة، وحمولة في الوسط، وذيل في المؤخرة. والمبدّل يقرأ الترويسة ويمرر الإطار من منفذ واحد لا من كلها.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('A FRAME', 'إطار'));
+    s += iso.box(-205, -120, 16, 110, 90, 30, 'amber');
+    s += iso.faceText(-150, -75, 48, t('header', 'ترويسة'), { s: 10.5, ink: true });
+    s += iso.box(-85, -120, 16, 150, 90, 30, 'metal');
+    s += iso.faceText(-10, -75, 48, t('payload', 'حمولة'), { s: 10.5, ink: true });
+    s += iso.box(75, -120, 16, 70, 90, 30, 'graphite');
+    s += iso.faceText(110, -75, 48, t('trailer', 'ذيل'), { s: 10, light: true });
+    s += iso.box(-40, 60, 16, 130, 70, 34, 'teal');
+    s += iso.label(25, 60, 52, t('switch', 'مبدّل'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.arrow([-10, 20, 30], [-6, 56, 30], 'green');
+    s += iso.arrow([40, 56, 30], [96, 34, 30], 'green');
+    s += iso.arrow([40, 56, 30], [64, 34, 30], 'green', { dash: true });
+    s += iso.pill(580, 40, t('read the header, pick a port', 'اقرأ الترويسة واختر منفذًا'), { w: 230, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 33. ip addresses and subnets ---------- */
+ch33: {
+  cap: {
+    en: 'One address bar, split where the mask splits it: the network part on the left, the host part on the right. Two machines are neighbours when the left halves match.',
+    ar: 'شريط عنوان واحد، مقسوم حيث يقسمه القناع: جزء الشبكة على اليسار، وجزء المضيف على اليمين. والجهازان جاران حين يتطابق النصفان الأيسران.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('AN ADDRESS', 'عنوان'));
+    s += iso.box(-210, -140, 16, 210, 100, 26, 'blue');
+    s += iso.faceText(-105, -90, 44, t('network', 'الشبكة'), { s: 11.5, light: true });
+    s += iso.box(0, -140, 16, 210, 100, 26, 'metal');
+    s += iso.faceText(105, -90, 44, t('host', 'المضيف'), { s: 11.5, ink: true });
+    s += iso.box(-210, 22, 16, 420, 58, 14, 'graphite');
+    s += iso.faceText(0, 51, 32, t('subnet mask', 'قناع الشبكة'), { s: 11, light: true });
+    s += iso.box(-200, 80, 16, 120, 70, 34, 'teal');
+    s += iso.label(-140, 80, 52, t('neighbour', 'جار'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(80, 80, 16, 120, 70, 34, 'teal');
+    s += iso.label(140, 80, 52, t('neighbour', 'جار'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.arrow([-78, 100, 30], [76, 100, 30], 'green', { dash: true });
+    s += iso.pill(586, 40, t('same left half, same subnet', 'نفس النصف الأيسر، نفس الشبكة'), { w: 250, h: 24 });
+    return s;
+  }
+},
+
 /* ---------- 51. backups ---------- */
 ch51: {
   cap: {
