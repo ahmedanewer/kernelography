@@ -117,7 +117,7 @@ window.KS_MANIFEST = [
  {id:'services', n:36, track:'net', lessons:5, sims:[],
   title:{en:'Services on Top: Web, Mail and File Sharing', ar:'الخدمات فوق النقل: الويب والبريد ومشاركة الملفات'},
   blurb:{en:'Above the transport layer sit the programs people actually use, and each of them is a number on a port and a short conversation. This chapter is about the ports worth knowing, what a web exchange looks like, why sending mail and reading it are different problems, and how to prove a service is up.', ar:'فوق طبقة النقل تقف البرامج التي يستخدمها الناس فعلًا، وكل واحد منها رقم على منفذ ومحادثة قصيرة. وهذا الفصل عن المنافذ التي تستحق الحفظ، وشكل تبادل الويب، ولماذا الإرسال والقراءة مشكلتان مختلفتان، وكيف تثبت أن خدمة تعمل.'}},
- {id:'ch35', n:36, track:'net', lessons:6, sims:[],
+ {id:'ch35', n:36, track:'net', lessons:8, sims:[],
   title:{en:'Names and Addresses: DNS and DHCP', ar:'الأسماء والعناوين: DNS وDHCP'},
   blurb:{en:'Names exist so people can forget numbers, who answers when nobody knows, the record types a technician reads, the four things DHCP hands out, addresses that are wrong, and the four commands that settle name and address faults.', ar:'الأسماء وُجدت لينسى الناس الأرقام، ومن يجيب حين لا يعرف أحد، وأنواع السجلات التي يقرأها الفني، والأشياء الأربعة التي يمنحها DHCP، والعناوين الخاطئة، والأوامر الأربعة التي تحسم أعطال الاسم والعنوان.'}},
  {id:'ios', n:37, track:'net', lessons:5, sims:[],
