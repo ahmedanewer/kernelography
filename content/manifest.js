@@ -99,7 +99,7 @@ window.KS_MANIFEST = [
  {id:'cables', n:33, track:'net', lessons:5, sims:[],
   title:{en:'Cables, Connectors and the Physical Layer', ar:'الكابلات والموصلات والطبقة الفيزيائية'},
   blurb:{en:'A cable is the one part of a network that a person can damage with a hand, and it fails in ways the lights do not show. This chapter is about copper and fibre, the two ways a plug is wired, duplex, and how to test a run cheapest first.', ar:'الكابل هو الجزء الوحيد في الشبكة الذي يستطيع إنسان أن يتلفه بيده، وهو يفشل بطرق لا تبينها الأضواء. وهذا الفصل عن النحاس والألياف، وترتيبي تجهيز الموصل، والاتجاه، وكيف تفحص وصلة بالترتيب الأرخص أولًا.'}},
- {id:'ch32', n:33, track:'net', lessons:6, sims:[],
+ {id:'ch32', n:33, track:'net', lessons:8, sims:[],
   title:{en:'Ethernet, Frames and Switches', ar:'إيثرنت والإطارات والمبدّلات'},
   blurb:{en:'The frame on the wire, hardware addresses and what their bits mean, what a switch actually does, loops and the protocol that stops them, ARP, and reading a capture instead of guessing.', ar:'الإطار على السلك، والعناوين المادية ومعاني بتاتها، وما يفعله المبدّل فعلًا، والحلقات والبروتوكول الذي يوقفها، وARP، وقراءة التقاط بدل التخمين.'}},
  {id:'dynroute', n:34, track:'net', lessons:5, sims:[],
