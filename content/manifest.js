@@ -14,7 +14,7 @@ window.KS_MANIFEST = [
   blurb:{en:'Concurrency is several lines of execution making progress at once, and the problem it creates is that two of them can touch the same data in the wrong order. This chapter is about the races that result and the tools that stop them.', ar:'التزامن أن تمضي عدة خطوط تنفيذ في وقت واحد، والمشكلة التي يخلقها أن اثنين منها قد يمسّان البيانات نفسها بترتيب خاطئ. وهذا الفصل عن التسابقات الناتجة والأدوات التي توقفها.'}},
  {id:'ch05', n:5, track:'os', lessons:7, sims:['deadlock'],
   title:{en:'Deadlock, Starvation and Livelock', ar:'الجمود التام والحرمان والجمود الحيوي'},
-  blurb:{en:'The four Coffman conditions, prevention and avoidance, Banker’s algorithm, detection, and what real kernels do instead.', ar:'شروط كوفمان الأربعة، والمنع والتجنّب، وخوارزمية المصرفي، والكشف، وما تفعله الأنوية الحقيقية بدلًا من ذلك.'}},
+  blurb:{en:'A deadlock is a set of programs each waiting for something the others hold, so none of them can move. This chapter is about why that happens, how systems prevent or detect it, and what real kernels do instead of solving it in general.', ar:'الجمود مجموعة برامج ينتظر كل منها شيئًا يملكه الآخر، فلا يستطيع أيها التقدم. وهذا الفصل عن سبب حدوثه، وكيف تمنعه الأنظمة أو تكشفه، وما تفعله النوى الحقيقية بدل حلّه حلًا عامًا.'}},
  {id:'ch06', n:6, track:'os', lessons:8, sims:['pagerepl','tlb','pagefault','vmspace','alloc'],
   title:{en:'Memory and Virtual Memory', ar:'الذاكرة وإدارة الذاكرة الافتراضية'},
   blurb:{en:'Address spaces, paging, multi-level page tables, TLBs, demand paging, page replacement, allocation and fragmentation.', ar:'فضاءات العناوين، والترقيم، وجداول الصفحات متعددة المستويات، وTLB، والترقيم عند الطلب، واستبدال الصفحات، والتخصيص والتشظي.'}},
