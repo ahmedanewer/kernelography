@@ -32,7 +32,7 @@ window.KS_MANIFEST = [
   blurb:{en:'Inter-process communication is how two programs on the same machine pass data to each other when neither can read the memory of the other. This chapter is about the ways to do it and what each way costs.', ar:'التواصل بين العمليات هو كيف يمرر برنامجان على الجهاز نفسه بيانات أحدهما إلى الآخر وهما لا يقرأ أحدهما ذاكرة الآخر. وهذا الفصل عن طرقه وكلفة كل طريقة.'}},
  {id:'ch11', n:11, track:'os', lessons:7, sims:['containers'],
   title:{en:'Virtualization and Containers', ar:'المحاكاة الافتراضية والحاويات'},
-  blurb:{en:'Hypervisors and hardware virtualization, namespaces, cgroups, images and overlay filesystems, and what a container really is.', ar:'الهايبرفايزر والمحاكاة الافتراضية العتادية، ومساحات الأسماء، ومجموعات التحكم، والصور، وأنظمة الملفات المتراكبة، وما هي الحاوية فعليًا.'}},
+  blurb:{en:'A virtual machine is a whole computer simulated by software, and a container is an ordinary process that has been given its own view of the system. This chapter is about the difference between them and what each one isolates.', ar:'الآلة الافتراضية حاسوب كامل يحاكيه البرنامج، والحاوية عملية عادية أُعطيت منظورها الخاص إلى النظام. وهذا الفصل عن الفرق بينهما وما يعزله كل منهما.'}},
  {id:'ch12', n:12, track:'os', lessons:7, sims:[],
   title:{en:'The OS Security Model', ar:'نموذج الأمان في نظام التشغيل'},
   blurb:{en:'Identity, permissions, capabilities, the reference monitor idea, sandboxing primitives, and privilege escalation paths.', ar:'الهوية، والصلاحيات، والقدرات، وفكرة المراقب المرجعي، وأدوات العزل، ومسارات رفع الصلاحيات.'}},
