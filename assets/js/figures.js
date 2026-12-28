@@ -1567,6 +1567,30 @@ acl: {
   }
 },
 
+wan: {
+  cap: {
+    en: 'Two sites and a carrier network between them, drawn as one long path. The customer owns the cable up to the handoff and the carrier owns everything past it, which is the line that decides who you call.',
+    ar: 'موقعان وشبكة مشغل بينهما، مرسومة كطريق طويل واحد. والعميل يملك الكابل حتى التسليم، والمشغل يملك كل ما بعده، وهو الخط الذي يقرر بمن تتصل.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE HANDOFF', 'التسليم'));
+    s += iso.box(-210, -90, 16, 90, 110, 40, 'paper');
+    s += iso.label(-165, 40, 60, t('site A', 'الموقع أ'), { dx: 0, dy: 18, s: 11 });
+    s += iso.box(120, -90, 16, 90, 110, 40, 'paper');
+    s += iso.label(165, 40, 60, t('site B', 'الموقع ب'), { dx: 0, dy: 18, s: 11 });
+    var i;
+    for (i = 0; i < 3; i++) {
+      s += iso.box(-60 + i * 60, -40, 16, 46, 80, 22, 'graphite');
+    }
+    s += iso.label(0, 60, 44, t('the carrier', 'المشغل'), { dx: 0, dy: 18, s: 11 });
+    s += iso.arrow([-120, -35, 30], [-60, -35, 30], 'amber');
+    s += iso.arrow([120, -35, 30], [60, -35, 30], 'amber');
+    s += iso.box(-124, -60, 16, 12, 110, 34, 'teal');
+    s += iso.label(-118, 70, 56, t('handoff', 'التسليم'), { dx: 0, dy: 16, s: 10 });
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',

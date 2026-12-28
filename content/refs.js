@@ -45,6 +45,7 @@ window.KS_REFS = {
   'cisco-design': { t: 'Cisco Validated Design: Campus LAN and Wireless LAN Solution Design Guide', u: 'https://www.cisco.com/c/en/us/td/docs/design/softw/design_zone/design_guides/campus_lan_wireless_lan_solution_design_guide.html' },
   'rfc1661': { t: 'RFC 1661: The Point-to-Point Protocol (PPP)', u: 'https://www.rfc-editor.org/rfc/rfc1661.html' },
   'rfc1812': { t: 'RFC 1812: Requirements for IP Version 4 Routers', u: 'https://www.rfc-editor.org/rfc/rfc1812.html' },
+  'mpls-rfc': { t: 'RFC 3031: Multiprotocol Label Switching Architecture', u: 'https://www.rfc-editor.org/rfc/rfc3031.html' },
   'rfc1122': { t: 'RFC 1122: Requirements for Internet Hosts, Communication Layers', u: 'https://www.rfc-editor.org/rfc/rfc1122.html' },
   'iana-ports': { t: 'IANA Service Name and Transport Protocol Port Number Registry', u: 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml' },
   'wireshark': { t: 'Wireshark User Guide', u: 'https://www.wireshark.org/docs/wsug_html_chunked/' },
