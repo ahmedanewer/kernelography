@@ -81,8 +81,9 @@ code,kbd,pre{font-family:var(--font-mono);font-size:.9em}
 }
 .brand{display:flex;align-items:center;gap:9px;color:var(--text);text-decoration:none;flex:0 0 auto}
 .brand:hover{text-decoration:none}
-.brand-mark{width:24px;height:24px;color:var(--accent)}
-.brand-name{font-family:var(--font-display);font-size:19px;letter-spacing:-.02em}
+.brand-mark{width:36px;height:36px;flex:0 0 auto;object-fit:contain;border-radius:6px;transform:scale(1.15)}
+.brand-rule{width:1px;height:20px;background:var(--line);flex:0 0 auto}
+.brand-name{font-family:var(--font-display);font-size:15px;letter-spacing:.02em;white-space:nowrap}
 .brand-name span{color:var(--accent)}
 .search-wrap{position:relative;flex:1 1 auto;max-width:460px}
 .search{
@@ -526,3 +527,46 @@ html[data-theme="light"]{
 .board-tag path{stroke:var(--accent);stroke-width:1.2;fill:none}
 .iso-top-lbl{fill:color-mix(in srgb, var(--m-gold-t) 78%, var(--text));font-family:var(--font-mono);letter-spacing:.1em;opacity:.92}
 .bp.active{filter:drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 90%, transparent)) drop-shadow(0 0 16px color-mix(in srgb, var(--accent) 45%, transparent))}
+
+/* 3D machine room */
+.board3d{position:relative;height:clamp(380px,40vw,560px)}
+.board3d canvas{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:15px;touch-action:none;cursor:grab}
+.board-reset{position:absolute;top:10px;inset-inline-end:10px;height:30px;font-size:12.5px;padding:0 10px}
+.part-dl{display:grid;gap:2px;margin:0 0 14px}
+.part-dl dt{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-top:8px}
+.part-dl dd{margin:0;font-size:13.5px;color:var(--text-2);line-height:1.5}
+
+/* ---------- brand plate: the mark and the die ---------- */
+.brandplate{display:grid;grid-template-columns:158px minmax(0,1fr);gap:26px;align-items:center;
+  padding:26px 0 22px;margin-bottom:8px;position:relative}
+.brandplate::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,#22d3ee,#38bdf8,#8b5cf6);opacity:.55}
+.brandplate-logo img{display:block;width:158px;height:158px;object-fit:contain;border-radius:12px;transform:scale(1.06)}
+.brandplate-die svg{display:block;width:100%;height:auto;max-width:560px}
+.brandplate-die .die{overflow:visible}
+[data-theme="light"] .brandplate-logo img{box-shadow:0 12px 30px -18px rgba(6,10,18,.55)}
+@media(max-width:760px){
+  .brandplate{grid-template-columns:1fr;gap:14px;padding:16px 0 16px;justify-items:start}
+  .brandplate-logo img{width:104px;height:104px}
+  .brandplate-die svg{max-width:100%}
+}
+
+/* ---------- author mark on lesson pages ---------- */
+.authormark{position:relative;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;
+  margin:30px 0 6px;margin-inline-start:auto;padding:11px 18px 11px 15px;border:1px solid var(--line);
+  border-radius:7px;background:linear-gradient(180deg,rgba(34,211,238,.07),rgba(139,92,246,.07))}
+.authormark::before,.authormark::after{content:"";position:absolute;inset-inline:14px;height:5px;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 13px);opacity:.5}
+.authormark::before{top:-5px}
+.authormark::after{bottom:-5px}
+.authormark-pin{width:6px;height:6px;border-radius:50%;background:var(--accent-2);flex:0 0 auto}
+.authormark-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.authormark-name{font-family:var(--font-mono,ui-monospace,Menlo,monospace);font-size:11.5px;letter-spacing:.24em;
+  color:var(--text);font-weight:600;white-space:nowrap}
+.authormark-title{font-family:var(--font-mono,ui-monospace,Menlo,monospace);font-size:8.6px;letter-spacing:.17em;
+  color:var(--muted);white-space:nowrap}
+@media(max-width:520px){
+  .authormark{width:100%;margin-inline-start:0}
+  .authormark-name{font-size:10.5px;letter-spacing:.2em}
+  .authormark-title{font-size:7.6px;letter-spacing:.12em}
+}

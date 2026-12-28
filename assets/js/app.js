@@ -184,7 +184,13 @@ function figureFor(chId, lang, cls) {
 
 /* ---------------- views ---------------- */
 function mountBoard() {
-  if (window.KS.board) window.KS.board.mount($('#boardMount'), { lang: lang });
+  var host = $('#boardMount');
+  if (!host) return;
+  if (window.KS3D && window.KS3D.mount) {
+    var live = window.KS3D.mount(host, { lang: lang });
+    if (live) return;
+  }
+  if (window.KS.board) window.KS.board.mount(host, { lang: lang });
 }
 function viewBoard() {
   var html = '<div class="crumbs"><a href="#/home">' + esc(t('home')) + '</a> / ' + (lang === 'ar' ? 'الجهاز' : 'The machine') + '</div>';
@@ -200,7 +206,11 @@ function viewBoard() {
 function viewHome() {
   var totL = totalLessons();
   var featured = ['sched', 'cache', 'tlb', 'pagerepl', 'pipeline', 'mesi'];
-  var html = '<section class="hero hero-split">' +
+  var html = '<section class="brandplate">' +
+    '<div class="brandplate-logo"><img src="assets/img/darknode.jpg" alt="DARKNODE" width="1254" height="1254" decoding="async"></div>' +
+    '<div class="brandplate-die">' + (window.KS.die ? window.KS.die.svg() : '') + '</div>' +
+    '</section>';
+  html += '<section class="hero hero-split">' +
     '<div class="hero-copy"><div class="eyebrow">' + esc(B.name) + ' · ' + (lang === 'ar' ? 'نسخة ١٫٠' : 'v1.0') + '</div>' +
     '<h1>' + (lang === 'ar' ? 'كيف يعمل الحاسوب <em>فعلًا</em>' : 'How a computer <em>actually</em> runs') + '</h1>' +
     '<p class="lede">' + esc(pick(B.tagline)) + '</p>' +
@@ -345,6 +355,10 @@ function viewLesson(chId, lId) {
 
   html += '<div class="done-row"><button class="btn" id="markDone">' + (prog.lessons[l.id] ? '✓ ' + esc(t('done')) : esc(t('markDone'))) + '</button>' +
     '<span class="small">' + esc(pick(c.title)) + '</span></div>';
+
+  html += '<aside class="authormark" aria-label="' + esc(B.author) + '"><span class="authormark-pin" aria-hidden="true"></span>' +
+    '<span class="authormark-text"><span class="authormark-name">AHMED ANWER</span>' +
+    '<span class="authormark-title">BUSINESS CYBER SECURITY &amp; AI ENGINEER</span></span></aside>';
 
   html += '<nav class="lesson-nav">';
   html += prev ? '<a href="#/ch/' + prev.ch + '/l/' + prev.id + '"><span>← ' + esc(t('prev')) + '</span><b>' + esc(lang === 'ar' ? (prev.ta || prev.t) : prev.t) + '</b></a>' : '<span></span>';
