@@ -35,7 +35,7 @@ window.KS_MANIFEST = [
   blurb:{en:'A virtual machine is a whole computer simulated by software, and a container is an ordinary process that has been given its own view of the system. This chapter is about the difference between them and what each one isolates.', ar:'الآلة الافتراضية حاسوب كامل يحاكيه البرنامج، والحاوية عملية عادية أُعطيت منظورها الخاص إلى النظام. وهذا الفصل عن الفرق بينهما وما يعزله كل منهما.'}},
  {id:'ch12', n:12, track:'os', lessons:7, sims:[],
   title:{en:'The OS Security Model', ar:'نموذج الأمان في نظام التشغيل'},
-  blurb:{en:'Identity, permissions, capabilities, the reference monitor idea, sandboxing primitives, and privilege escalation paths.', ar:'الهوية، والصلاحيات، والقدرات، وفكرة المراقب المرجعي، وأدوات العزل، ومسارات رفع الصلاحيات.'}},
+  blurb:{en:'The security model of an operating system is a set of rules about who may do what, checked every time a program asks. This chapter is about identities, permissions and capabilities, and about the ways those checks get bypassed.', ar:'نموذج الأمان في نظام التشغيل مجموعة قواعد تحدد من يحق له فعل ماذا، تُفحص في كل مرة يطلب فيها برنامج. وهذا الفصل عن الهويات والصلاحيات والقدرات، وعن الطرق التي تُتجاوز بها تلك الفحوص.'}},
  {id:'ch13', n:13, track:'hw', lessons:7, sims:[],
   title:{en:'Digital Logic and the CPU Datapath', ar:'المنطق الرقمي ومسار البيانات في المعالج'},
   blurb:{en:'Gates, adders, flip-flops, registers, the datapath, and the clock that turns a circuit into a machine that runs programs.', ar:'البوابات، والجوامع، والقلابات، والسجلات، ومسار البيانات، والساعة التي تحوّل الدائرة إلى آلة تشغّل البرامج.'}},
