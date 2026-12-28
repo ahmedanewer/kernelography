@@ -3,7 +3,7 @@
 'use strict';
 var B = window.KS_BRAND || { name: 'Kernelography', repo: 'kernelography', github: 'ahmedanewer' };
 var MAN = window.KS_MANIFEST || [];
-var TRACKS = window.KS_TRACKS || [];
+var PARTS = window.KS_PARTS || [];
 var SIMM = window.KS_SIM_MANIFEST || [];
 var KEY = 'kernelography.v1';
 
@@ -76,6 +76,26 @@ function load() {
 function save() { try { localStorage.setItem(KEY, JSON.stringify({ prog: prog, lang: lang, theme: theme })); } catch (e) {} }
 
 function chapters() { return MAN.map(function (m) { return window.KS.byId[m.id]; }).filter(Boolean); }
+function partChapters(p) {
+  if (!p) return [];
+  return chapters().filter(function (c) { return p.track ? c.track === p.track : (p.ch || []).indexOf(c.id) >= 0; });
+}
+function partOf(chId) {
+  var c = chapterOf(chId); if (!c) return null;
+  for (var i = 0; i < PARTS.length; i++) { if (partChapters(PARTS[i]).some(function (x) { return x.id === c.id; })) return PARTS[i]; }
+  return null;
+}
+function firstChapterId() {
+  var p = liveParts()[0]; var chs = p ? partChapters(p) : [];
+  return chs.length ? chs[0].id : 'ch01';
+}
+function liveParts() { return PARTS.filter(function (p) { return partChapters(p).length > 0; }); }
+function orderPath() {
+  if (!PARTS.length) return;
+  var out = [];
+  PARTS.forEach(function (p) { partChapters(p).forEach(function (c) { (c.lessons || []).forEach(function (l) { out.push(l); }); }); });
+  if (out.length === window.KS.lessons.length) window.KS.lessons = out;
+}
 function chapterOf(id) { return window.KS.byId[id]; }
 function totalLessons() { return window.KS.lessons.length; }
 function readCount(chId) {
@@ -124,9 +144,10 @@ function paintToc() {
   var nav = $('#toc'); if (!nav) return;
   var cur = (location.hash || '').split('/')[2] || '';
   var html = '';
-  TRACKS.forEach(function (tr) {
-    var chs = chapters().filter(function (c) { return c.track === tr.id; });
-    html += '<div class="track"><div class="track-head"><span>' + esc(pick(tr.title)) + '</span><em>' + esc(pick(tr.note)) + '</em></div>';
+  liveParts().forEach(function (p) {
+    var chs = partChapters(p);
+    var read = chs.filter(function (c) { return chapterPct(c.id) === 100; }).length;
+    html += '<div class="track"><div class="track-head"><span>' + esc(pick(p.title)) + '</span><em>' + read + '/' + chs.length + '</em></div>';
     chs.forEach(function (c) {
       var m = MAN.filter(function (x) { return x.id === c.id; })[0] || {};
       var pct = chapterPct(c.id);
@@ -136,6 +157,11 @@ function paintToc() {
     });
     html += '</div>';
   });
+  var next = PARTS.filter(function (p) { return partChapters(p).length === 0; })[0];
+  if (next) {
+    html += '<div class="track track-next"><div class="track-head"><span>' + esc(pick(next.title)) + '</span><em>' + (lang === 'ar' ? 'قريبًا' : 'next') + '</em></div>' +
+      '<a class="toc-ch" href="#/path">' + esc(lang === 'ar' ? 'خطة المسار كاملة' : 'The whole path') + '</a></div>';
+  }
   nav.innerHTML = html;
 }
 
@@ -216,7 +242,7 @@ function viewHome() {
     '<p class="lede">' + esc(pick(B.tagline)) + '</p>' +
     '<div class="hero-actions">' +
     '<a class="btn primary" href="#/lab/sched">' + esc(t('labs')) + ' →</a>' +
-    '<a class="btn" href="#/ch/ch01">' + esc(t('startHere')) + '</a>' +
+    '<a class="btn" href="#/ch/' + firstChapterId() + '">' + esc(t('startHere')) + '</a>' +
     '<a class="btn ghost" href="#/progress">' + esc(t('yourProgress')) + '</a>' +
     '</div>' +
     '<div class="stats">' +
@@ -261,19 +287,53 @@ function viewHome() {
     html += '</div>';
   }
   html += '<hr class="rule"><div class="track-grid">';
-  TRACKS.forEach(function (tr) {
-    var chs = chapters().filter(function (c) { return c.track === tr.id; });
-    html += '<div class="track-card"><span class="tag">' + esc(pick(tr.note)) + '</span><h3>' + esc(pick(tr.title)) + '</h3>' +
-      '<p>' + chs.length + ' ' + esc(t('chapters')) + '</p><div class="ch-list">' +
-      chs.map(function (c) { return esc(pick(c.title)); }).join(' · ') + '</div></div>';
+  PARTS.forEach(function (p) {
+    var chs = partChapters(p);
+    html += '<div class="track-card' + (chs.length ? '' : ' is-next') + '"><span class="tag">' + esc(chs.length ? (chs.length + ' ' + t('chapters')) : (lang === 'ar' ? 'قريبًا' : 'next')) + '</span>' +
+      '<h3>' + esc(pick(p.title)) + '</h3><p>' + esc(pick(p.note)) + '</p><div class="ch-list">' +
+      (chs.length ? chs.map(function (c) { return esc(pick(c.title)); }).join(' · ') : esc(pick(p.covers))) + '</div></div>';
   });
   html += '</div>';
+  html += '<p style="margin-top:14px"><a href="#/path">' + (lang === 'ar' ? 'المسار كاملًا، من الأساسيات إلى العمل' : 'The whole path, foundations to the job') + ' →</a></p>';
 
   html += '<h2 style="margin-top:36px">' + esc(t('contents')) + '</h2><div class="cards two">';
   chapters().forEach(function (c) {
     var m = MAN.filter(function (x) { return x.id === c.id; })[0];
     html += '<a class="card" href="#/ch/' + c.id + '"><span class="tag">' + esc(t('chapter')) + ' ' + m.n + ' · ' + c.lessons.length + ' ' + esc(t('lessons')) + '</span>' +
       '<h3>' + esc(pick(c.title)) + '</h3><p>' + esc(pick(c.blurb)) + '</p></a>';
+  });
+  html += '</div>';
+  html += foot();
+  return html;
+}
+
+function viewPath() {
+  var html = '<div class="crumbs"><a href="#/home">' + esc(t('home')) + '</a> / ' + (lang === 'ar' ? 'المسار' : 'The path') + '</div>';
+  html += '<h1 class="page-title">' + (lang === 'ar' ? 'المسار كاملًا' : 'The whole path') + '</h1>';
+  html += '<p class="lede">' + (lang === 'ar'
+    ? 'ستة أجزاء تأخذك من لا شيء إلى فني تقنية معلومات يعمل: الأساسيات، ثم العتاد، ثم أنظمة التشغيل، ثم الشبكات، ثم الأمن، ثم العمل نفسه. كل جزء مبني على ما قبله، وكل فصل فيه معمل واختبار.'
+    : 'Six parts that take you from nothing to someone who can do the job: foundations, then hardware, then operating systems, then networking, then security, then the work itself. Each part builds on the one before it, and every chapter carries a quiz and a lab.') + '</p>';
+  html += '<div class="path-list">';
+  PARTS.forEach(function (p, i) {
+    var chs = partChapters(p);
+    var done = chs.length === 0;
+    html += '<section class="path-part' + (done ? ' is-next' : '') + '">' +
+      '<div class="path-head"><span class="path-n">' + (i + 1) + '</span>' +
+      '<div><h2>' + esc(pick(p.title)) + '</h2><p>' + esc(pick(p.note)) + '</p></div>' +
+      '<span class="path-state">' + (done ? (lang === 'ar' ? 'قيد الكتابة' : 'in preparation') : (chs.length + ' ' + t('chapters'))) + '</span></div>';
+    if (done) {
+      html += '<p class="path-covers">' + esc(pick(p.covers)) + '</p>';
+    } else {
+      html += '<ul class="path-chs">';
+      chs.forEach(function (c) {
+        var m = MAN.filter(function (x) { return x.id === c.id; })[0] || {};
+        var pct = chapterPct(c.id);
+        html += '<li><a href="#/ch/' + c.id + '"><span class="num">' + String(m.n).padStart(2, '0') + '</span>' + esc(pick(c.title)) +
+          (pct === 100 ? '<span class="ok">✓</span>' : '') + '</a></li>';
+      });
+      html += '</ul>';
+    }
+    html += '</section>';
   });
   html += '</div>';
   html += foot();
@@ -548,6 +608,7 @@ function route() {
   else if (head === 'glossary') html = viewGlossary();
   else if (head === 'about') html = viewAbout();
   else if (head === 'board') { html = viewBoard(); after = function () { mountBoard(); }; }
+  else if (head === 'path') { html = viewPath(); }
   else { html = viewHome(); after = function () { if (window.KS.hero) window.KS.hero.mount({ scene: $('#heroScene'), cap: $('#heroCap'), dots: $('#heroDots'), link: $('#heroLink'), name: $('#heroName') }, lang); mountBoard(); }; }
 
   view.innerHTML = html;
@@ -629,6 +690,7 @@ function mergeManifest() {
 function boot() {
   mergeManifest();
   load();
+  orderPath();
   try {
     var q = new URLSearchParams(location.search);
     if (q.get('theme') === 'dark' || q.get('theme') === 'light') theme = q.get('theme');

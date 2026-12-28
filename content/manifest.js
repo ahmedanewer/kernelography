@@ -77,8 +77,37 @@ window.KS_MANIFEST = [
   blurb:{en:'Measuring before changing: counters, latency vs throughput, Amdahl’s law, the USE method, and microbenchmarks that do not lie.', ar:'القياس قبل التغيير: العدّادات، والكمون مقابل الإنتاجية، وقانون أمدال، وطريقة USE، والقياسات المصغّرة الصادقة.'}}
 ];
 
-window.KS_TRACKS = [
-  {id:'os', title:{en:'Operating system core', ar:'نواة نظام التشغيل'}, note:{en:'Chapters 1–12', ar:'الفصول ١–١٢'}},
-  {id:'hw', title:{en:'Computer hardware', ar:'عتاد الحاسوب'}, note:{en:'Chapters 13–20, 25', ar:'الفصول ١٣–٢٠ و٢٥'}},
-  {id:'sec', title:{en:'Systems security and labs', ar:'أمن الأنظمة والمعامل'}, note:{en:'Chapters 21–24', ar:'الفصول ٢١–٢٤'}}
+/* The path: one continuous route, part by part. A part with no chapters yet
+   is not shown in the sidebar and is marked "in preparation" on the path page. */
+window.KS_PARTS = [
+  {id:'foundations', track:null, status:'next',
+   title:{en:'IT foundations', ar:'أساسيات العمل في تقنية المعلومات'},
+   note:{en:'What the job is, and the ground under it', ar:'ما هي المهنة، والأساس الذي تقوم عليه'},
+   covers:{en:'What IT work actually is · hardware, software and firmware · what an operating system owns · the OS families and the Unix lineage · what a Linux distribution is · networks in one chapter · certifications and the road in',
+           ar:'ما هو عمل تقنية المعلومات · العتاد والبرمجيات والبرنامج الثابت · ما يملكه نظام التشغيل · عائلات الأنظمة وسلالة يونكس · ما هي توزيعة لينكس · الشبكات في فصل واحد · الشهادات وطريق الدخول'}},
+  {id:'hardware', track:'hw', status:'written',
+   title:{en:'Computer hardware', ar:'عتاد الحاسوب'},
+   note:{en:'What is inside the box, and how to fix it', ar:'ما داخل الصندوق، وكيف تصلحه'},
+   covers:{en:'Form factors and airflow · power supplies and electrical safety · the motherboard and its firmware · CPU · memory · storage · disks, partitions and RAID · file systems · installing Windows · Windows for a technician · the command line · laptops and peripherals · diagnosing and repairing',
+           ar:'أحجام اللوحات وتدفق الهواء · مزودات الطاقة والسلامة الكهربائية · اللوحة الأم وبرنامجها الثابت · المعالج · الذاكرة · التخزين · الأقراص والتقسيمات وRAID · أنظمة الملفات · تثبيت ويندوز · ويندوز من منظور الفني · سطر الأوامر · الحواسيب المحمولة والملحقات · التشخيص والإصلاح'}},
+  {id:'os', track:'os', status:'written',
+   title:{en:'Operating systems', ar:'أنظمة التشغيل'},
+   note:{en:'What the machine does with your programs', ar:'ما يفعله الجهاز ببرامجك'},
+   covers:{en:'Processes and scheduling · concurrency · memory and virtual memory · file systems · I/O and drivers · system calls · IPC · virtualization and containers · the security model · services, users, permissions, packages and logs',
+           ar:'العمليات والجدولة · التزامن · الذاكرة والذاكرة الافتراضية · أنظمة الملفات · الإدخال والإخراج والتعريفات · نداءات النظام · التواصل بين العمليات · المحاكاة الافتراضية والحاويات · نموذج الأمان · الخدمات والمستخدمون والصلاحيات والحزم والسجلات'}},
+  {id:'networking', track:null, status:'next',
+   title:{en:'Networking', ar:'الشبكات'},
+   note:{en:'What happens between two machines', ar:'ما يحدث بين جهازين'},
+   covers:{en:'What a network is · the OSI model layer by layer · TCP/IP and encapsulation · cables and media · devices · Ethernet and switching · IP addressing and subnetting · routing · TCP and UDP · DNS, DHCP and other services · wireless · segmentation and firewalls · packet capture and troubleshooting',
+           ar:'ما هي الشبكة · نموذج OSI طبقة طبقة · TCP/IP والتغليف · الكابلات والوسط · الأجهزة · إيثرنت والتبديل · عناوين IP والتقسيم الفرعي · التوجيه · TCP وUDP · DNS وDHCP وغيرهما · الشبكات اللاسلكية · التقسيم والجدران النارية · التقاط الحزم واستكشاف الأعطال'}},
+  {id:'security', track:'sec', status:'written',
+   title:{en:'Systems security', ar:'أمن الأنظمة'},
+   note:{en:'Keeping it running, and keeping it yours', ar:'إبقاؤه يعمل، وإبقاؤه لك'},
+   covers:{en:'Threats and attack surfaces · hardening Windows and Linux · identity and access · cryptography you actually touch · incident response · performance and observability',
+           ar:'التهديدات وأسطح الهجوم · تحصين ويندوز ولينكس · الهوية والوصول · التشفير الذي تلمسه فعلًا · الاستجابة للحوادث · الأداء والمراقبة'}},
+  {id:'job', track:null, status:'next',
+   title:{en:'The job', ar:'العمل نفسه'},
+   note:{en:'The first month on a service desk', ar:'الشهر الأول في مكتب الدعم'},
+   covers:{en:'The troubleshooting method and how to write it up · tickets, documentation, change control and backups · turning the labs into a portfolio',
+           ar:'منهج استكشاف الأعطال وكيف تكتبه · التذاكر والتوثيق وضبط التغيير والنسخ الاحتياطي · تحويل المعامل إلى ملف أعمال'}}
 ];

@@ -570,3 +570,26 @@ html[data-theme="light"]{
   .authormark-name{font-size:10.5px;letter-spacing:.2em}
   .authormark-title{font-size:7.6px;letter-spacing:.12em}
 }
+
+/* ---------- the path ---------- */
+.track-next .track-head em{color:var(--accent-2)}
+.track-card.is-next{border-style:dashed;opacity:.86}
+.path-list{display:grid;gap:16px;margin:26px 0 10px}
+.path-part{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 18px}
+.path-part.is-next{border-style:dashed;background:transparent}
+.path-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start}
+.path-n{font-family:var(--font-mono);font-size:12px;color:var(--on-accent);background:var(--accent);
+  width:24px;height:24px;border-radius:6px;display:grid;place-items:center;margin-top:4px}
+.path-part.is-next .path-n{background:var(--panel-2);color:var(--muted)}
+.path-head h2{font-size:21px;margin:0 0 3px}
+.path-head p{margin:0;color:var(--muted);font-size:14px}
+.path-state{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.path-part.is-next .path-state{color:var(--muted)}
+.path-covers{margin:14px 0 2px;color:var(--text-2);font-size:14px;line-height:1.6}
+.path-chs{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:2px}
+@media(min-width:760px){.path-chs{grid-template-columns:1fr 1fr}}
+.path-chs a{display:flex;gap:9px;align-items:baseline;padding:7px 8px;border-radius:8px;color:var(--text-2);font-size:14px}
+.path-chs a:hover{background:var(--panel-2);color:var(--text)}
+.path-chs .num{font-family:var(--font-mono);font-size:10.5px;color:var(--accent);min-width:1.5em}
+.path-chs .ok{color:var(--good);margin-inline-start:auto;font-size:12px}
