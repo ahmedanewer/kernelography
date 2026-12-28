@@ -1354,6 +1354,30 @@ ipv6: {
   }
 },
 
+services: {
+  cap: {
+    en: 'One server on the plinth and four doors in it: the web port, the mail port, the file-sharing port and the name port. Each door is a program, and a fault is usually one door rather than the whole machine.',
+    ar: 'خادم واحد على القاعدة وأربعة أبواب فيه: منفذ الويب، ومنفذ البريد، ومنفذ مشاركة الملفات، ومنفذ الأسماء. كل باب برنامج، والعطل غالبًا باب واحد لا الجهاز كله.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE DOORS', 'الأبواب'));
+    s += iso.box(-150, -110, 16, 300, 180, 70, 'graphite');
+    s += iso.topPlate(-140, -100, 88, 280, 160, 'metal');
+    var doors = [
+      ['web 443', 'الويب 443', -120, 'teal'],
+      ['mail 25', 'البريد 25', -20, 'gold'],
+      ['files 445', 'الملفات 445', 80, 'violet']
+    ];
+    for (var i = 0; i < doors.length; i++) {
+      s += iso.box(doors[i][2], 70, 30, 70, 20, 46, doors[i][3]);
+      s += iso.label(doors[i][2] + 35, 96, 80, t(doors[i][0], doors[i][1]), { dx: 0, dy: 22, s: 10.5 });
+    }
+    s += iso.box(170, -60, 16, 90, 110, 40, 'paper');
+    s += iso.label(215, 70, 60, t('name 53', 'الأسماء 53'), { dx: 0, dy: 20, s: 10.5 });
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
