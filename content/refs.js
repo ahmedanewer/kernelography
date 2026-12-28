@@ -37,6 +37,7 @@ window.KS_REFS = {
   'ms-smb2': { t: 'MS-SMB2: Server Message Block (SMB) Protocol Versions 2 and 3', u: 'https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/5606ad47-5ee0-437a-817e-70c366052962' },
   'cisco-ios': { t: 'Cisco IOS Configuration Fundamentals Command Reference', u: 'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/cf_command_ref.html' },
   'rfc854': { t: 'RFC 854: Telnet Protocol Specification', u: 'https://www.rfc-editor.org/rfc/rfc854.html' },
+  'ieee8021q': { t: 'IEEE 802.1Q: Bridges and Bridged Networks (VLAN tagging)', u: 'https://standards.ieee.org/ieee/802.1Q/10323/' },
   'rfc1122': { t: 'RFC 1122: Requirements for Internet Hosts, Communication Layers', u: 'https://www.rfc-editor.org/rfc/rfc1122.html' },
   'iana-ports': { t: 'IANA Service Name and Transport Protocol Port Number Registry', u: 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml' },
   'wireshark': { t: 'Wireshark User Guide', u: 'https://www.wireshark.org/docs/wsug_html_chunked/' },

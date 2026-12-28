@@ -1399,6 +1399,30 @@ ios: {
   }
 },
 
+vlan: {
+  cap: {
+    en: 'One switch split into three numbered segments, each a colour of its own, and a single trunk leaving the switch carrying all three with a tag on every frame.',
+    ar: 'مبدّل واحد مقسوم إلى ثلاثة أجزاء مرقمة، لكل جزء لونه، ووصلة رئيسية واحدة تغادر المبدّل تحمل الثلاثة بوسم على كل إطار.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('ONE BOX, THREE SEGMENTS', 'صندوق واحد، ثلاثة أجزاء'));
+    s += iso.box(-170, -110, 16, 300, 170, 40, 'graphite');
+    s += iso.topPlate(-160, -100, 56, 280, 150, 'metal');
+    var groups = [
+      ['vlan 10', 'الشبكة 10', -140, 'teal'],
+      ['vlan 20', 'الشبكة 20', -40, 'gold'],
+      ['vlan 40', 'الشبكة 40', 60, 'violet']
+    ];
+    for (var i = 0; i < groups.length; i++) {
+      s += iso.box(groups[i][2], -80, 56, 80, 110, 14, groups[i][3]);
+      s += iso.label(groups[i][2] + 40, 30, 74, t(groups[i][0], groups[i][1]), { dx: 0, dy: 20, s: 10.5 });
+    }
+    s += iso.box(150, -100, 16, 40, 150, 60, 'paper');
+    s += iso.label(170, 60, 80, t('trunk', 'الوصلة'), { dx: 26, dy: 14, s: 11 });
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
