@@ -52,11 +52,11 @@ const PARTS = [
 
 /* Node positions on the stage. */
 const NODES = {
-  pc:     { p: [-9.2, 1.6, 1.0], label: { en: 'host', ar: 'المضيف' } },
-  printer:{ p: [-5.4, 1.0, -4.8], label: { en: 'printer', ar: 'الطابعة' } },
-  switch: { p: [-1.2, 0.9, 0], label: { en: 'switch', ar: 'المبدّل' } },
-  router: { p: [6.6, 0.9, 0], label: { en: 'router', ar: 'الموجّه' } },
-  cloud:  { p: [12.2, 3.0, 0], label: { en: 'beyond the edge', ar: 'ما بعد الحد' } }
+  pc:     { p: [-6.7, 1.6, 0.8], label: { en: 'host', ar: 'المضيف' } },
+  printer:{ p: [-4.2, 1.0, -3.9], label: { en: 'printer', ar: 'الطابعة' } },
+  switch: { p: [-0.8, 0.9, 0], label: { en: 'switch', ar: 'المبدّل' } },
+  router: { p: [5.5, 0.9, 0], label: { en: 'router', ar: 'الموجّه' } },
+  cloud:  { p: [10.4, 2.8, 0], label: { en: 'beyond the edge', ar: 'ما بعد الحد' } }
 };
 
 const LINKS = [['pc', 'switch'], ['printer', 'switch'], ['switch', 'router'], ['router', 'cloud']];
@@ -153,10 +153,47 @@ function buildScene() {
     gold: mat(GOLD, 0.9, 0.35)
   };
 
+  const texLoader = new THREE.TextureLoader();
+  function photoFace(url, w, h, x, y, z, part, rough) {
+    const map = texLoader.load(url);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = 8;
+    const opts = { map, roughness: rough == null ? 0.6 : rough, metalness: 0.4 };
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial(opts));
+    m.position.set(x, y, z);
+    m.receiveShadow = true;
+    if (part) m.userData.part = part;
+    return m;
+  }
+
+  /* a soft contact shadow under each device, so nothing floats */
+  const shadowCanvas = document.createElement('canvas');
+  shadowCanvas.width = shadowCanvas.height = 128;
+  const sctx = shadowCanvas.getContext('2d');
+  const grad = sctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+  grad.addColorStop(0, 'rgba(0,0,0,0.62)');
+  grad.addColorStop(0.55, 'rgba(0,0,0,0.26)');
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  sctx.fillStyle = grad; sctx.fillRect(0, 0, 128, 128);
+  const shadowTex = new THREE.CanvasTexture(shadowCanvas);
+  function contact(x, z, r, opacity) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2),
+      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: opacity == null ? 0.9 : opacity, depthWrite: false }));
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(x, -0.17, z);
+    root.add(m);
+    return m;
+  }
+  contact(NODES.pc.p[0], NODES.pc.p[2], 3.4);
+  contact(NODES.printer.p[0], NODES.printer.p[2], 2.4);
+  contact(NODES.switch.p[0], NODES.switch.p[2], 5.6);
+  contact(NODES.router.p[0], NODES.router.p[2], 4.0);
+
   /* host */
   const pc = new THREE.Group();
   pc.add(box(3.6, 5.0, 3.6, M.body, 0, 0, 0));
-  pc.add(box(0.35, 3.2, 0.12, M.cyan, 1.5, 0.4, 1.82));
+  pc.add(photoFace('assets/img/net/host-face.jpg', 3.0, 0.97, 0, 1.35, 1.812, 'pc', 0.55));
+  pc.add(box(0.35, 2.6, 0.12, M.cyan, 1.55, -0.9, 1.82));
   pc.add(cyl(0.12, 0.1, M.cyan, 0, 2.7, 1.84, 12));
   pc.position.set(...NODES.pc.p);
   groups.pc = pc; root.add(pc);
@@ -165,6 +202,7 @@ function buildScene() {
   const printer = new THREE.Group();
   printer.add(box(3.0, 1.6, 2.4, M.dark, 0, 0, 0));
   printer.add(box(2.4, 0.2, 1.8, M.metal, 0, 0.9, 0));
+  printer.add(photoFace('assets/img/net/printer-face.jpg', 2.0, 1.56, 0, 0.06, 1.212, 'printer', 0.5));
   printer.add(cyl(0.09, 0.08, M.violet, 1.1, 0.4, 1.22, 10));
   printer.position.set(...NODES.printer.p);
   groups.printer = printer; root.add(printer);
@@ -191,7 +229,7 @@ function buildScene() {
   /* router: two interface groups, one facing each network */
   const rt = new THREE.Group();
   rt.add(box(5.6, 1.7, 3.6, M.body, 0, 0, 0));
-  for (let i = 0; i < 4; i++) rt.add(box(0.6, 0.44, 0.14, M.dark, -1.9 + i * 0.75, -0.1, 1.83));
+  rt.add(photoFace('assets/img/net/router-face.jpg', 5.4, 1.1, -0.05, -0.05, 1.812, 'router', 0.58));
   for (let i = 0; i < 2; i++) rt.add(box(0.6, 0.44, 0.14, M.dark, -1.9 + i * 0.75, -0.1, -1.83));
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.09, 12, 32), M.violet);
   ring.position.set(1.6, 0.1, 1.84); ring.castShadow = true;
@@ -265,7 +303,7 @@ function mount(host, opts) {
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   host.innerHTML =
-    '<div class="board-grid">' +
+    '<div class="board-grid net-wide">' +
       '<div class="board-stage board3d" id="n3stage">' +
         '<div class="board-hint">' + (lang === 'ar' ? 'اسحب للدوران، عجلة الفأرة للتقريب، واضغط أي جهاز' : 'Drag to orbit, scroll to zoom, click any device') + '</div>' +
         '<button class="btn ghost board-reset" id="n3reset">' + (lang === 'ar' ? 'إعادة الزاوية' : 'Reset view') + '</button>' +
@@ -291,7 +329,7 @@ function mount(host, opts) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 500);
-  const HOME = new THREE.Vector3(1.2, 11.5, 25);
+  const HOME = new THREE.Vector3(0.6, 5.9, 16.0);
   camera.position.copy(HOME);
 
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -301,7 +339,7 @@ function mount(host, opts) {
   controls.maxDistance = 300;
   controls.minPolarAngle = 0.0001;
   controls.maxPolarAngle = Math.PI - 0.0001;
-  controls.target.set(1.2, 3.6, -1.2);
+  controls.target.set(0.6, 3.5, -0.8);
   controls.rotateSpeed = 0.9;
   controls.enablePan = true;
   controls.screenSpacePanning = true;
@@ -455,7 +493,7 @@ function mount(host, opts) {
   /* ---- panel + controls ---- */
   host.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.id === 'n3reset') { camera.position.copy(HOME); controls.target.set(1.2, 3.6, -1.2); controls.update(); return; }
+    if (b.id === 'n3reset') { camera.position.copy(HOME); controls.target.set(0.6, 3.5, -0.8); controls.update(); return; }
     if (b.dataset.m) {
       mode = +b.dataset.m; step = 0; anim = null;
       host.querySelectorAll('#n3modes button').forEach((x) => x.classList.toggle('on', x === b));

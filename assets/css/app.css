@@ -597,3 +597,10 @@ html[data-theme="light"]{
 .path-chs a:hover{background:var(--panel-2);color:var(--text)}
 .path-chs .num{font-family:var(--font-mono);font-size:10.5px;color:var(--accent);min-width:1.5em}
 .path-chs .ok{color:var(--good);margin-inline-start:auto;font-size:12px}
+
+/* the network stage wants the full column width: a wide row of devices in a square panel reads as empty */
+.net-wide{grid-template-columns:1fr !important}
+.net-wide .board3d{height:clamp(340px,44vw,540px)}
+.net-wide .board-side{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px 22px;align-items:start}
+.net-wide .board-modes{grid-column:1 / -1}
+@media (max-width:900px){.net-wide .board-side{grid-template-columns:1fr}}
