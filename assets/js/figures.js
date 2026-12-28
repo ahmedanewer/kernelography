@@ -1052,6 +1052,98 @@ ch41: {
   }
 },
 
+/* ---------- 42. getting the job ---------- */
+ch42: {
+  cap: {
+    en: 'Two sheets on the plinth: a page that says what you did, and a table where you say it out loud. Both are the same facts, and both are judged by whether the listener can repeat them back.',
+    ar: 'ورقتان على القاعدة: صفحة تقول ما فعلت، وطاولة تقولها بصوتك. كلتاهما الحقائق نفسها، وكلتاهما تُقاس بأن يستطيع السامع إعادتها.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE DOOR', 'الباب'));
+    s += iso.box(-200, -130, 16, 150, 110, 18, 'paper');
+    s += iso.faceText(-125, -75, 36, t('what you did', 'ما فعلت'), { s: 11, ink: true });
+    s += iso.box(-30, -130, 16, 90, 110, 34, 'graphite');
+    s += iso.label(15, -130, 52, t('a person', 'شخص'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(80, -130, 16, 130, 110, 18, 'metal');
+    s += iso.faceText(145, -75, 36, t('the table', 'الطاولة'), { s: 11, ink: true });
+    s += iso.arrow([-46, -60, 26], [-32, -60, 40], 'amber');
+    s += iso.arrow([62, -60, 40], [78, -60, 26], 'amber');
+    s += iso.box(-110, 60, 16, 240, 70, 12, 'graphite');
+    s += iso.faceText(10, 95, 30, t('one story, told twice', 'حكاية واحدة تُروى مرتين'), { s: 10.5, light: true });
+    s += iso.pill(586, 40, t('short, specific, repeatable', 'قصير ومحدد ويُعاد'), { w: 232, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 43. services and the boot chain ---------- */
+ch43: {
+  cap: {
+    en: 'A chain of stages from the power button to a login prompt, each handing the next one the machine. A service that will not start belongs to one link, and finding the link is the whole job.',
+    ar: 'سلسلة مراحل من زر التشغيل إلى دعوة الدخول، كل مرحلة تسلّم التالية الجهاز. والخدمة التي لا تبدأ تخص حلقة واحدة، وإيجاد الحلقة هو العمل كله.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE CHAIN', 'السلسلة'));
+    var names = [t('firmware', 'البرنامج الثابت'), t('loader', 'المحمّل'), t('kernel', 'النواة'), t('init', 'البداية'), t('login', 'الدخول')];
+    for (var i = 0; i < 5; i++) {
+      s += iso.box(-205 + i * 82, -110, 16, 66, 96, 22 + i * 10, i === 2 ? 'blue' : (i === 4 ? 'teal' : 'graphite'));
+      s += iso.label(-172 + i * 82, -110, 30 + i * 10, names[i], { dx: 0, dy: -16, s: 10 });
+    }
+    s += iso.arrow([-118, -30, 30], [-84, -30, 34], 'amber');
+    s += iso.arrow([-36, -30, 40], [-2, -30, 46], 'amber');
+    s += iso.arrow([46, -30, 52], [80, -30, 58], 'amber');
+    s += iso.pill(586, 40, t('which link stopped?', 'أي حلقة توقفت؟'), { w: 200, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 44. users, groups and permissions ---------- */
+ch44: {
+  cap: {
+    en: 'Two users on the left, a group holding them together in the middle, and one file on the right with its owner, its group and its mode. Permission is a question asked three times: who are you, which group, and what does the mode say.',
+    ar: 'مستخدمان على اليسار، ومجموعة تضمهما في الوسط، وملف على اليمين له مالكه ومجموعته ونمطه. والإذن سؤال يُطرح ثلاث مرات: من أنت، وأي مجموعة، وماذا يقول النمط.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('WHO MAY', 'من يحق له'));
+    s += iso.box(-205, -130, 16, 80, 80, 34, 'blue');
+    s += iso.label(-165, -130, 52, t('user', 'مستخدم'), { dx: 0, dy: -18, s: 11 });
+    s += iso.box(-205, -20, 16, 80, 80, 34, 'blue');
+    s += iso.label(-165, -20, 52, t('user', 'مستخدم'), { dx: 0, dy: -18, s: 11 });
+    s += iso.box(-70, -110, 16, 110, 150, 26, 'teal');
+    s += iso.faceText(-15, -35, 44, t('group', 'مجموعة'), { s: 11.5, light: true });
+    s += iso.box(90, -110, 16, 110, 130, 46, 'graphite');
+    s += iso.topPlate(100, -100, 62, 90, 110, 'gold');
+    s += iso.label(145, -110, 76, t('one file', 'ملف واحد'), { dx: 0, dy: -18, s: 11 });
+    s += iso.arrow([-118, -60, 30], [-72, -60, 30], 'green');
+    s += iso.arrow([-118, 10, 30], [-72, 10, 30], 'green');
+    s += iso.arrow([46, -40, 30], [88, -40, 40], 'amber');
+    s += iso.pill(586, 40, t('owner, group, mode', 'مالك ومجموعة ونمط'), { w: 206, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 45. packages and updates ---------- */
+ch45: {
+  cap: {
+    en: 'Packages stacking into a system, each one signed and each one naming what it needs. An update is a new stack, and the rollback is the old one kept whole.',
+    ar: 'حزم تتراكم إلى نظام، كل واحدة موقعة وتسمي ما تحتاجه. والتحديث مكدس جديد، والتراجع هو القديم محفوظًا كاملًا.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE STACK', 'المكدس'));
+    for (var i = 0; i < 4; i++) {
+      s += iso.box(-150, -120 + i * 6, 16 + i * 20, 300 - i * 30, 120 - i * 14, 18, i === 3 ? 'gold' : 'metal');
+    }
+    s += iso.label(0, -120, 110, t('what the system is made of', 'ما يتكون منه النظام'), { dx: 0, dy: -18, s: 11 });
+    s += iso.box(-200, 40, 16, 120, 80, 26, 'graphite');
+    s += iso.faceText(-140, 80, 44, t('signature', 'توقيع'), { s: 10.5, light: true });
+    s += iso.box(60, 40, 16, 120, 80, 26, 'teal');
+    s += iso.faceText(120, 80, 44, t('dependencies', 'تبعيات'), { s: 10.5, light: true });
+    s += iso.arrow([-80, 80, 30], [-56, 60, 26], 'amber');
+    s += iso.arrow([58, 80, 26], [40, 60, 26], 'amber');
+    s += iso.pill(586, 40, t('signed, named, reversible', 'موقعة ومسمّاة وقابلة للتراجع'), { w: 258, h: 24 });
+    return s;
+  }
+},
+
 /* ---------- 51. backups ---------- */
 ch51: {
   cap: {
