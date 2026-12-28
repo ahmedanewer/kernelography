@@ -147,6 +147,9 @@ window.KS_MANIFEST = [
  {id:'ch49', n:49, track:'hw', lessons:6, sims:[],
   title:{en:'Laptops and Mobile Devices', ar:'الحواسيب المحمولة والأجهزة المتنقلة'},
   blurb:{en:'A laptop comes apart in one order, batteries and chargers and the fault that looks like both, heat and dust and the machine that slows down, screen and cable and backlight, docks and the desk that half works, and phones in a work estate.', ar:'الحاسوب المحمول يُفكك بترتيب واحد، والبطاريات والشواحن وعطل يشبه الاثنين، والحرارة والغبار والجهاز الذي يبطؤ، والشاشة والكابل والإضاءة، والقواعد والمكتب الذي يعمل نصف عمل، والهواتف في بيئة العمل.'}},
+ {id:'ch50', n:50, track:'hw', lessons:6, sims:[],
+  title:{en:'Printers and Peripherals', ar:'الطابعات والملحقات'},
+  blurb:{en:'What the two kinds of printer actually do, the queue as where most print faults live, a network printer as a small server, jams and marks and the paper nobody suspects, drivers and the generic one, and the rest of the desk.', ar:'ما يفعله نوعا الطابعات فعلًا، والطابور كمكان لمعظم أعطال الطباعة، والطابعة الشبكية كخادم صغير، والانحشار والآثار والورق الذي لا يشك فيه أحد، والتعريفات والتعريف العام، وبقية المكتب.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
