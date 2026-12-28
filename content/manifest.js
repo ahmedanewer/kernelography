@@ -74,7 +74,7 @@ window.KS_MANIFEST = [
   blurb:{en:'What every part does, how to check compatibility, the assembly order that avoids rework, power wiring, static and handling, first boot, and three repair-or-replace paths.', ar:'وظيفة كل قطعة، وفحص التوافق، وترتيب التجميع الذي يمنع الإعادة، وتوصيل الطاقة، والكهرباء الساكنة والتعامل، وأول تشغيل، وثلاثة مسارات لقرار الإصلاح أو الاستبدال.'}},
  {id:'ch24', n:24, track:'sec', lessons:7, sims:[],
   title:{en:'Performance Engineering', ar:'هندسة الأداء'},
-  blurb:{en:'Measuring before changing: counters, latency vs throughput, Amdahl’s law, the USE method, and microbenchmarks that do not lie.', ar:'القياس قبل التغيير: العدّادات، والكمون مقابل الإنتاجية، وقانون أمدال، وطريقة USE، والقياسات المصغّرة الصادقة.'}},
+  blurb:{en:'Performance work begins with a measurement and ends with a measurement, and everything in between is a guess you are testing. This chapter is about measuring the right thing, the ceiling that parallelism runs into, and benchmarks that do not lie.', ar:'عمل الأداء يبدأ بقياس وينتهي بقياس، وكل ما بينهما تخمين تختبره. وهذا الفصل عن قياس الشيء الصحيح، والحد الذي تصطدم به المعالجة المتوازية، والقياسات التي لا تكذب.'}},
  {id:'ch26', n:26, track:'foundations', lessons:6, sims:[],
   title:{en:'What IT work actually is', ar:'ما هو عمل تقنية المعلومات فعلًا'},
   blurb:{en:'The job as a queue of problems: the stack under a click, where the machine physically is, the life of a ticket, the roles, and how to work through this path.', ar:'المهنة كطابور من المشكلات: الطبقات تحت نقرة، وأين يوجد الجهاز فعلًا، ورحلة التذكرة، والأدوار، وكيف تعمل على هذا المسار.'}},
