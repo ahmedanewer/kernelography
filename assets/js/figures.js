@@ -1333,47 +1333,46 @@ dynroute: {
 
 ipv6: {
   cap: {
-    en: 'One address on one plinth: eight groups of four hex digits, a run of zeros folded into a double colon, and a prefix that says which half is the network.',
-    ar: 'عنوان واحد على قاعدة: ثماني مجموعات من أربعة أرقام ست عشرية، ومجموعة أصفار طويت إلى نقطتين مزدوجتين، وبادئة تقول أي نصف هو الشبكة.'
+    en: 'One address on one plinth: eight groups of four hex digits in a row, a run of zeros folded into a double colon, and a prefix that says which half is the network.',
+    ar: 'عنوان واحد على قاعدة: ثماني مجموعات من أربعة أرقام ست عشرية في صف واحد، ومجموعة أصفار طويت إلى نقطتين مزدوجتين، وبادئة تقول أي نصف هو الشبكة.'
   },
   draw: function (iso, t) {
-    var s = plinth(iso, 0, 0, 440, 300, t('ONE ADDRESS', 'عنوان واحد'));
+    var s = plinth(iso, 0, 0, 460, 300, t('ONE ADDRESS', 'عنوان واحد'));
     var mats = ['paper', 'paper', 'gold', 'gold', 'teal', 'teal', 'violet', 'violet'];
     var i, x;
     for (i = 0; i < 8; i++) {
-      x = -210 + i * 52;
-      s += iso.box(x, -110, 16, 42, 120, 26, mats[i]);
+      x = -220 + i * 54;
+      s += iso.box(x, -120, 16, 44, 90, 30, mats[i]);
+      s += iso.label(x + 22, -30, 48, t('g' + (i + 1), 'م' + (i + 1)), { dx: 0, dy: 20, s: 10 });
     }
-    s += iso.label(-189, 20, 46, t('2001', '2001'), { dx: 0, dy: 20, s: 10 });
-    s += iso.label(-33, 20, 46, t(':', ':'), { dx: 0, dy: 20, s: 12 });
-    s += iso.box(-60, -40, 70, 150, 90, 22, 'graphite');
-    s += iso.faceText(15, 5, 92, t('::', '::'), { s: 15, light: true });
-    s += iso.label(15, 50, 96, t('a run of zeros, once', 'مجموعة أصفار، مرة واحدة'), { dx: 0, dy: -22, s: 11 });
-    s += iso.label(150, -160, 40, t('prefix 64', 'بادئة 64'), { dx: 0, dy: -14, s: 11.5 });
+    s += iso.box(-40, 40, 16, 150, 80, 22, 'graphite');
+    s += iso.faceText(35, 80, 40, t('::', '::'), { s: 15, light: true });
+    s += iso.label(35, 120, 42, t('a run of zeros, once', 'مجموعة أصفار، مرة واحدة'), { dx: 0, dy: 20, s: 11 });
+    s += iso.label(150, -140, 52, t('prefix 64', 'بادئة 64'), { dx: 20, dy: -12, s: 11.5 });
     return s;
   }
 },
 
 services: {
   cap: {
-    en: 'One server on the plinth and four doors in it: the web port, the mail port, the file-sharing port and the name port. Each door is a program, and a fault is usually one door rather than the whole machine.',
-    ar: 'خادم واحد على القاعدة وأربعة أبواب فيه: منفذ الويب، ومنفذ البريد، ومنفذ مشاركة الملفات، ومنفذ الأسماء. كل باب برنامج، والعطل غالبًا باب واحد لا الجهاز كله.'
+    en: 'One server on the plinth and three doors across its front: the web port, the mail port and the file-sharing port. Each door is a program, and a fault is usually one door rather than the whole machine.',
+    ar: 'خادم واحد على القاعدة وثلاثة أبواب في واجهته: منفذ الويب، ومنفذ البريد، ومنفذ مشاركة الملفات. كل باب برنامج، والعطل غالبًا باب واحد لا الجهاز كله.'
   },
   draw: function (iso, t) {
-    var s = plinth(iso, 0, 0, 440, 300, t('THE DOORS', 'الأبواب'));
-    s += iso.box(-150, -110, 16, 300, 180, 70, 'graphite');
-    s += iso.topPlate(-140, -100, 88, 280, 160, 'metal');
+    var s = plinth(iso, 0, 0, 460, 300, t('THE DOORS', 'الأبواب'));
+    s += iso.box(-170, -120, 16, 330, 150, 62, 'graphite');
+    s += iso.topPlate(-160, -110, 80, 310, 130, 'metal');
     var doors = [
-      ['web 443', 'الويب 443', -120, 'teal'],
-      ['mail 25', 'البريد 25', -20, 'gold'],
-      ['files 445', 'الملفات 445', 80, 'violet']
+      ['web 443', 'الويب 443', -150, 'teal'],
+      ['mail 25', 'البريد 25', -40, 'gold'],
+      ['files 445', 'الملفات 445', 70, 'violet']
     ];
     for (var i = 0; i < doors.length; i++) {
-      s += iso.box(doors[i][2], 70, 30, 70, 20, 46, doors[i][3]);
-      s += iso.label(doors[i][2] + 35, 96, 80, t(doors[i][0], doors[i][1]), { dx: 0, dy: 22, s: 10.5 });
+      s += iso.box(doors[i][2], 20, 30, 96, 22, 40, doors[i][3]);
+      s += iso.label(doors[i][2] + 48, 44, 74, t(doors[i][0], doors[i][1]), { dx: 0, dy: 22, s: 11.5 });
     }
-    s += iso.box(170, -60, 16, 90, 110, 40, 'paper');
-    s += iso.label(215, 70, 60, t('name 53', 'الأسماء 53'), { dx: 0, dy: 20, s: 10.5 });
+    s += iso.box(180, -100, 16, 60, 90, 34, 'paper');
+    s += iso.label(210, -14, 54, t('names 53', 'الأسماء 53'), { dx: 0, dy: 20, s: 10.5 });
     return s;
   }
 },
