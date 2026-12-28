@@ -644,6 +644,36 @@ ch24: {
   }
 },
 
+/* ---------- 25. building a machine ---------- */
+ch25: {
+  cap: {
+    en: 'A build on the bench: board, CPU, two sticks of memory and the supply, laid out in the order they get fitted.',
+    ar: 'تجميع على الطاولة: اللوحة والمعالج وشريحتا ذاكرة والمزود، مرتبة بترتيب تركيبها.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 260, t('BUILD BENCH', 'طاولة التجميع'));
+    s += iso.box(-190, -80, 16, 200, 150, 10, 'pcb');
+    s += iso.box(-176, -66, 26, 70, 70, 6, 'graphite');
+    s += iso.topPlate(-170, -60, 32.4, 58, 58, 'metal');
+    for (var i = 0; i < 4; i++) s += iso.box(-70 + i * 22, -70, 26, 10, 120, 10, 'graphite');
+    s += iso.box(-74, 30, 26, 160, 14, 12, 'graphite');
+    s += iso.label(-90, -80, 40, t('board', 'اللوحة'), { dx: 0, dy: -20, s: 11.5 });
+    s += iso.box(40, -70, 16, 70, 60, 22, 'graphite');
+    s += iso.topPlate(46, -64, 38.4, 58, 48, 'gold');
+    s += iso.label(75, -70, 46, t('CPU', 'المعالج'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(130, -60, 16, 24, 90, 34, 'pcb');
+    s += iso.topPlate(133, -52, 50.4, 18, 74, 'amber');
+    s += iso.box(166, -60, 16, 24, 90, 34, 'pcb');
+    s += iso.topPlate(169, -52, 50.4, 18, 74, 'blue');
+    s += iso.label(160, -60, 58, t('memory', 'الذاكرة'), { dx: 26, dy: -18, a: 'start', s: 11.5 });
+    s += iso.box(-150, 92, 16, 120, 70, 46, 'metal');
+    s += iso.topPlate(-140, 100, 62.4, 100, 54, 'graphite');
+    s += iso.label(-90, 92, 70, t('power supply', 'مزود الطاقة'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.pill(360, 420, t('bench first, case last', 'الطاولة أولًا والصندوق آخرًا'), { w: 230, h: 24 });
+    return s;
+  }
+},
+
 };
 
 window.KS.figures = {

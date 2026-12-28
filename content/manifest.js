@@ -69,6 +69,9 @@ window.KS_MANIFEST = [
  {id:'ch23', n:23, track:'sec', lessons:7, sims:[],
   title:{en:'Kernel Hardening and Attack Surface', ar:'تحصين النواة وسطح الهجوم'},
   blurb:{en:'Reducing what an attacker can reach: seccomp, LSMs, KASLR, W^X, namespaces, module signing, and patch discipline.', ar:'تقليل ما يمكن للمهاجم الوصول إليه: seccomp، وLSM، وKASLR، وW^X، ومساحات الأسماء، وتوقيع الوحدات، والانتظام في التحديث.'}},
+ {id:'ch25', n:25, track:'hw', lessons:7, sims:[],
+  title:{en:'Building and Repairing a Machine', ar:'تجميع الجهاز وإصلاحه'},
+  blurb:{en:'What every part does, how to check compatibility, the assembly order that avoids rework, power wiring, static and handling, first boot, and three repair-or-replace paths.', ar:'وظيفة كل قطعة، وفحص التوافق، وترتيب التجميع الذي يمنع الإعادة، وتوصيل الطاقة، والكهرباء الساكنة والتعامل، وأول تشغيل، وثلاثة مسارات لقرار الإصلاح أو الاستبدال.'}},
  {id:'ch24', n:24, track:'sec', lessons:7, sims:[],
   title:{en:'Performance Engineering', ar:'هندسة الأداء'},
   blurb:{en:'Measuring before changing: counters, latency vs throughput, Amdahl’s law, the USE method, and microbenchmarks that do not lie.', ar:'القياس قبل التغيير: العدّادات، والكمون مقابل الإنتاجية، وقانون أمدال، وطريقة USE، والقياسات المصغّرة الصادقة.'}}
@@ -76,6 +79,6 @@ window.KS_MANIFEST = [
 
 window.KS_TRACKS = [
   {id:'os', title:{en:'Operating system core', ar:'نواة نظام التشغيل'}, note:{en:'Chapters 1–12', ar:'الفصول ١–١٢'}},
-  {id:'hw', title:{en:'Computer hardware', ar:'عتاد الحاسوب'}, note:{en:'Chapters 13–20', ar:'الفصول ١٣–٢٠'}},
+  {id:'hw', title:{en:'Computer hardware', ar:'عتاد الحاسوب'}, note:{en:'Chapters 13–20, 25', ar:'الفصول ١٣–٢٠ و٢٥'}},
   {id:'sec', title:{en:'Systems security and labs', ar:'أمن الأنظمة والمعامل'}, note:{en:'Chapters 21–24', ar:'الفصول ٢١–٢٤'}}
 ];
