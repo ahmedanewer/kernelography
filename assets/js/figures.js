@@ -1251,6 +1251,55 @@ ch50: {
   }
 },
 
+/* ---------- 53. accounts, passwords and mfa ---------- */
+ch53: {
+  cap: {
+    en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
+    ar: 'ثلاثة أشياء على قاعدة: الحساب الذي يسمي شخصًا، وكلمة المرور التي تثبت الادعاء، والجهاز الثاني الذي يثبته مرة أخرى. أزل واحدًا فيصبح الباب أضعف مما يبدو.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('WHO YOU ARE', 'من أنت'));
+    s += iso.box(-200, -130, 16, 120, 96, 22, 'paper');
+    s += iso.faceText(-140, -82, 40, t('the account', 'الحساب'), { s: 11, ink: true });
+    s += iso.box(-50, -130, 16, 120, 96, 40, 'blue');
+    s += iso.topPlate(-40, -120, 58, 100, 76, 'gold');
+    s += iso.label(10, -130, 74, t('the password', 'كلمة المرور'), { dx: 0, dy: -18, s: 11 });
+    s += iso.box(100, -130, 16, 96, 96, 60, 'teal');
+    s += iso.topPlate(110, -120, 78, 76, 76, 'graphite');
+    s += iso.label(148, -130, 92, t('the second device', 'الجهاز الثاني'), { dx: 0, dy: -18, s: 10.5 });
+    s += iso.arrow([-78, -60, 26], [-52, -60, 34], 'amber');
+    s += iso.arrow([72, -60, 34], [98, -60, 44], 'amber');
+    s += iso.box(-80, 60, 16, 180, 70, 12, 'graphite');
+    s += iso.faceText(10, 95, 30, t('one person, one account', 'شخص واحد وحساب واحد'), { s: 10.5, light: true });
+    s += iso.pill(586, 40, t('prove it twice', 'أثبتها مرتين'), { w: 170, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 54. ransomware and the recovery plan ---------- */
+ch54: {
+  cap: {
+    en: 'The files under a lock on the left, a door that was shut across the middle, and the copy that was behind it on the right. The recovery plan is that closed door, and the restore you have already timed.',
+    ar: 'الملفات تحت قفل على اليسار، وباب كان مغلقًا في الوسط، والنسخة التي كانت خلفه على اليمين. وخطة التعافي هي ذلك الباب المغلق، والاستعادة التي قستها من قبل.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE BAD DAY', 'اليوم السيئ'));
+    for (var i = 0; i < 3; i++) {
+      s += iso.box(-205, -130 + i * 30, 16, 150, 26, 10, 'metal');
+    }
+    s += iso.box(-160, -96, 30, 90, 96, 40, 'red');
+    s += iso.topPlate(-150, -86, 74, 70, 76, 'graphite');
+    s += iso.label(-70, -96, 88, t('locked', 'مقفل'), { dx: 0, dy: -16, s: 11.5 });
+    s += iso.box(-20, -150, 16, 34, 300, 72, 'graphite');
+    s += iso.label(-3, -150, 92, t('shut', 'مغلق'), { dx: 0, dy: -14, s: 10.5 });
+    s += iso.box(80, -130, 16, 120, 110, 26, 'graphite');
+    s += iso.topPlate(90, -120, 42, 100, 90, 'gold');
+    s += iso.label(140, -130, 56, t('offline copy', 'نسخة منفصلة'), { dx: 0, dy: -18, s: 10.5 });
+    s += iso.pill(578, 40, t('what was shut survives', 'ما كان مغلقًا ينجو'), { w: 216, h: 24 });
+    return s;
+  }
+},
+
 /* ---------- 51. backups ---------- */
 ch51: {
   cap: {

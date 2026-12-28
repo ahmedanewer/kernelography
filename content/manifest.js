@@ -156,6 +156,12 @@ window.KS_MANIFEST = [
  {id:'ch52', n:52, track:'os', lessons:6, sims:[],
   title:{en:'Monitoring a Small Network', ar:'مراقبة شبكة صغيرة'},
   blurb:{en:'The four things that actually stop work, a check that runs itself, metrics and logs and traces answering different questions, thresholds and the alert nobody reads, a dashboard that answers a question, and when the monitoring itself is wrong.', ar:'الأربعة التي توقف العمل فعلًا، وفحص يعمل بنفسه، والمقاييس والسجلات والتتبعات تجيب أسئلة مختلفة، والحدود والتنبيه الذي لا يقرأه أحد، ولوحة تجيب سؤالًا، وحين تكون المراقبة نفسها خاطئة.'}},
+ {id:'ch53', n:53, track:'sec', lessons:6, sims:[],
+  title:{en:'Accounts, Passwords and MFA', ar:'الحسابات وكلمات المرور والعامل الثاني'},
+  blurb:{en:'An account as a claim about a person, why length beats decoration, what a second factor stops and what it does not, least privilege and the separate admin account, joiner and mover and leaver, and the three things in the sign-in log.', ar:'الحساب كادعاء عن شخص، ولماذا يتغلب الطول على الزخرفة، وما يوقفه العامل الثاني وما لا يوقفه، وأقل صلاحية والحساب الإداري المنفصل، والداخل والناقل والخارج، وثلاثة أشياء في سجل الدخول.'}},
+ {id:'ch54', n:54, track:'sec', lessons:6, sims:[],
+  title:{en:'Ransomware and the Recovery Plan', ar:'برامج الفدية وخطة التعافي'},
+  blurb:{en:'What ransomware does before it encrypts, isolate and preserve and restore and investigate in that order, the recovery plan as a tested restore, why paying does not end it, restore or rebuild, and what changes afterwards.', ar:'ما تفعله برامج الفدية قبل التشفير، والعزل والحفظ والاستعادة والتحقيق بهذا الترتيب، وخطة التعافي كاستعادة مجرَّبة، ولماذا لا ينهي الدفع الأمر، والاستعادة أو البناء من جديد، وما يتغير بعدها.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
