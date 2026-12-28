@@ -108,6 +108,12 @@ window.KS_MANIFEST = [
  {id:'ch36', n:36, track:'net', lessons:6, sims:[],
   title:{en:'TCP, UDP and Ports', ar:'TCP وUDP والمنافذ'},
   blurb:{en:'Two ways to carry data and when each is right, the three messages before any data, ports and why one address serves many programs, reading a connection that stalls, faults with no handshake to watch, and proving a port is open without guessing.', ar:'طريقتان لحمل البيانات ومتى تصلح كل واحدة، والرسائل الثلاث قبل أي بيانات، والمنافذ وكيف يخدم عنوان واحد برامج كثيرة، وقراءة اتصال يتعطل، والأعطال بلا مصافحة تراقبها، وإثبات أن منفذًا مفتوح دون تخمين.'}},
+ {id:'ch37', n:37, track:'net', lessons:6, sims:[],
+  title:{en:'Segmentation and Firewalls', ar:'التقسيم والجدران النارية'},
+  blurb:{en:'A firewall decides and does not protect by itself, rules are read in order and the first match wins, segmentation and separate segments for servers, publishing a service without opening the office, what filtering can and cannot see, and proving a rule does what you think.', ar:'الجدار الناري يقرر ولا يحمي بذاته، والقواعد تُقرأ بالترتيب وأول مطابقة تفوز، والتقسيم وأجزاء منفصلة للخوادم، ونشر خدمة دون فتح المكتب، وما يستطيعه الفلتر وما لا يستطيعه، وإثبات أن القاعدة تفعل ما تظن.'}},
+ {id:'ch38', n:38, track:'net', lessons:6, sims:[],
+  title:{en:'Wireless', ar:'الشبكات اللاسلكية'},
+  blurb:{en:'Radio as a shared medium with rules, WPA2 and WPA3 and why open networks are a trap, placing access points as a physical decision, three faults that all sound like bad wifi, reading the numbers instead of the bars, and roaming and the call that drops when you walk.', ar:'الراديو وسط مشترك له قواعد، وWPA2 وWPA3 ولماذا الشبكات المفتوحة فخ، وتوزيع نقاط الوصول كقرار مادي، وثلاثة أعطال تبدو كلها كأن الواي فاي سيئ، وقراءة الأرقام بدل الأشرطة، والتجوال والمكالمة التي تنقطع وأنت تمشي.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
