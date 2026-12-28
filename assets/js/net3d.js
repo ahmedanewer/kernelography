@@ -53,7 +53,7 @@ const PARTS = [
 /* Node positions on the stage. */
 const NODES = {
   pc:     { p: [-6.7, 1.6, 0.8], label: { en: 'host', ar: 'المضيف' } },
-  printer:{ p: [-4.2, 1.0, -3.9], label: { en: 'printer', ar: 'الطابعة' } },
+  printer:{ p: [-4.4, 1.0, -2.6], label: { en: 'printer', ar: 'الطابعة' } },
   switch: { p: [-0.8, 0.9, 0], label: { en: 'switch', ar: 'المبدّل' } },
   router: { p: [5.5, 0.9, 0], label: { en: 'router', ar: 'الموجّه' } },
   cloud:  { p: [10.4, 2.8, 0], label: { en: 'beyond the edge', ar: 'ما بعد الحد' } }
@@ -192,10 +192,13 @@ function buildScene() {
   /* host */
   const pc = new THREE.Group();
   pc.add(box(3.6, 5.0, 3.6, M.body, 0, 0, 0));
-  pc.add(photoFace('assets/img/net/host-face.jpg', 3.0, 0.97, 0, 1.35, 1.812, 'pc', 0.55));
+  pc.add(box(3.34, 4.6, 0.1, M.metal, 0, 0.05, 1.79));
+  pc.add(photoFace('assets/img/net/host-face.jpg', 2.5, 0.81, 0, 1.55, 1.86, 'pc', 0.55));
+  for (let i = 0; i < 9; i++) pc.add(box(2.6, 0.06, 0.05, M.dark, 0, -0.9 + i * 0.17, 1.86));
   pc.add(box(0.35, 2.6, 0.12, M.cyan, 1.55, -0.9, 1.82));
   pc.add(cyl(0.12, 0.1, M.cyan, 0, 2.7, 1.84, 12));
   pc.position.set(...NODES.pc.p);
+  pc.rotation.y = 0.2;
   groups.pc = pc; root.add(pc);
 
   /* printer: a small box that only exists to receive broadcasts */
@@ -205,6 +208,8 @@ function buildScene() {
   printer.add(photoFace('assets/img/net/printer-face.jpg', 2.0, 1.56, 0, 0.06, 1.212, 'printer', 0.5));
   printer.add(cyl(0.09, 0.08, M.violet, 1.1, 0.4, 1.22, 10));
   printer.position.set(...NODES.printer.p);
+  printer.rotation.y = 0.16;
+  printer.scale.setScalar(1.18);
   groups.printer = printer; root.add(printer);
 
   /* switch: a 1U box with a row of ports */
@@ -329,7 +334,7 @@ function mount(host, opts) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 500);
-  const HOME = new THREE.Vector3(0.6, 5.9, 16.0);
+  const HOME = new THREE.Vector3(2.2, 10.4, 16.9);
   camera.position.copy(HOME);
 
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -339,7 +344,7 @@ function mount(host, opts) {
   controls.maxDistance = 300;
   controls.minPolarAngle = 0.0001;
   controls.maxPolarAngle = Math.PI - 0.0001;
-  controls.target.set(0.6, 3.5, -0.8);
+  controls.target.set(2.2, 2.4, -0.8);
   controls.rotateSpeed = 0.9;
   controls.enablePan = true;
   controls.screenSpacePanning = true;
@@ -391,8 +396,23 @@ function mount(host, opts) {
   const grid = new THREE.GridHelper(60, 30, 0x2a6070, 0x17313d);
   grid.position.y = -0.18;
   grid.material.transparent = true;
-  grid.material.opacity = 0.85;
+  grid.material.opacity = 0.32;
   scene.add(grid);
+
+  const poolCanvas = document.createElement('canvas');
+  poolCanvas.width = poolCanvas.height = 256;
+  const pctx = poolCanvas.getContext('2d');
+  const pg = pctx.createRadialGradient(128, 128, 10, 128, 128, 126);
+  pg.addColorStop(0, 'rgba(70,190,220,0.20)');
+  pg.addColorStop(0.45, 'rgba(50,120,180,0.08)');
+  pg.addColorStop(1, 'rgba(0,0,0,0)');
+  pctx.fillStyle = pg; pctx.fillRect(0, 0, 256, 256);
+  const poolTex = new THREE.CanvasTexture(poolCanvas);
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(46, 34),
+    new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+  pool.rotation.x = -Math.PI / 2;
+  pool.position.set(2.0, -0.185, -1.2);
+  scene.add(pool);
 
   const built = buildScene();
   scene.add(built.root);
@@ -493,7 +513,7 @@ function mount(host, opts) {
   /* ---- panel + controls ---- */
   host.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.id === 'n3reset') { camera.position.copy(HOME); controls.target.set(0.6, 3.5, -0.8); controls.update(); return; }
+    if (b.id === 'n3reset') { camera.position.copy(HOME); controls.target.set(2.2, 2.4, -0.8); controls.update(); return; }
     if (b.dataset.m) {
       mode = +b.dataset.m; step = 0; anim = null;
       host.querySelectorAll('#n3modes button').forEach((x) => x.classList.toggle('on', x === b));
