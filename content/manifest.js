@@ -144,6 +144,9 @@ window.KS_MANIFEST = [
  {id:'ch48', n:48, track:'os', lessons:6, sims:[],
   title:{en:'Windows in an Organisation', ar:'ويندوز في المؤسسة'},
   blurb:{en:'Workgroup or domain and what changes, policy that applies itself, local admin and domain admin and cached credentials, two permission systems with one answer, reaching a machine you cannot walk to, and where a person files actually live.', ar:'مجموعة عمل أو نطاق وما يتغير، وسياسة تُطبق نفسها، والمسؤول المحلي ومسؤول النطاق وبيانات الدخول المحفوظة، ونظاما صلاحيات وجواب واحد، والوصول إلى جهاز لا تستطيع المشي إليه، وأين تعيش ملفات الشخص فعلًا.'}},
+ {id:'ch49', n:49, track:'hw', lessons:6, sims:[],
+  title:{en:'Laptops and Mobile Devices', ar:'الحواسيب المحمولة والأجهزة المتنقلة'},
+  blurb:{en:'A laptop comes apart in one order, batteries and chargers and the fault that looks like both, heat and dust and the machine that slows down, screen and cable and backlight, docks and the desk that half works, and phones in a work estate.', ar:'الحاسوب المحمول يُفكك بترتيب واحد، والبطاريات والشواحن وعطل يشبه الاثنين، والحرارة والغبار والجهاز الذي يبطؤ، والشاشة والكابل والإضاءة، والقواعد والمكتب الذي يعمل نصف عمل، والهواتف في بيئة العمل.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
