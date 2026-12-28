@@ -19,7 +19,7 @@ function esc(s) {
 var T = {
   en: {
     home: 'Home', chapters: 'Chapters', lessons: 'lessons', lesson: 'Lesson', simulations: 'Simulations',
-    search: 'Search', searchPh: 'Search lessons, chapters, simulations', noResults: 'Nothing matched. Try a shorter word.',
+    search: 'Search', searchPh: 'Search lessons, chapters, simulations', searchPhShort: 'Search', noResults: 'Nothing matched. Try a shorter word.',
     startHere: 'Start with chapter 1', labs: 'Simulation labs', progress: 'Progress', glossary: 'Glossary', about: 'About',
     references: 'References and further reading', next: 'Next', prev: 'Previous', markDone: 'Mark as read', done: 'Read',
     minutes: 'min read', chapter: 'Chapter', of: 'of', quiz: 'Chapter quiz', quizIntro: 'Six questions. Answers are checked immediately and explained.',
@@ -37,7 +37,7 @@ var T = {
   },
   ar: {
     home: 'الرئيسية', chapters: 'الفصول', lessons: 'درسًا', lesson: 'الدرس', simulations: 'المحاكيات',
-    search: 'بحث', searchPh: 'ابحث في الدروس والفصول والمحاكيات', noResults: 'لا توجد نتيجة مطابقة. جرّب كلمة أقصر.',
+    search: 'بحث', searchPh: 'ابحث في الدروس والفصول والمحاكيات', searchPhShort: 'ابحث', noResults: 'لا توجد نتيجة مطابقة. جرّب كلمة أقصر.',
     startHere: 'ابدأ بالفصل الأول', labs: 'معامل المحاكاة', progress: 'التقدّم', glossary: 'المصطلحات', about: 'عن الموقع',
     references: 'المراجع وقراءات إضافية', next: 'التالي', prev: 'السابق', markDone: 'تحديد كمقروء', done: 'مقروء',
     minutes: 'دقيقة قراءة', chapter: 'الفصل', of: 'من', quiz: 'اختبار الفصل', quizIntro: 'ستة أسئلة، تُصحَّح فورًا مع شرح لكل إجابة.',
@@ -144,7 +144,7 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   var lb = $('.lang-label'); if (lb) lb.textContent = lang === 'ar' ? 'EN' : 'ع';
-  var si = $('#searchInput'); if (si) si.placeholder = t('searchPh');
+  var si = $('#searchInput'); if (si) si.placeholder = window.innerWidth < 560 ? t('searchPhShort') : t('searchPh');
   document.title = B.name + (lang === 'ar' ? ' — أنظمة التشغيل والعتاد وأمن الأنظمة' : ' — Operating Systems, Hardware and Systems Security');
 }
 

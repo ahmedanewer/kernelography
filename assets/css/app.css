@@ -197,9 +197,10 @@ h1.page-title{font-size:clamp(28px,4vw,44px);margin-bottom:14px}
 .ch-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--muted)}
 .lesson-list{list-style:none;padding:0;margin:6px 0 0;counter-reset:l}
 .lesson-list li{border-bottom:1px solid var(--line-soft)}
-.lesson-list a{display:flex;gap:14px;align-items:baseline;padding:13px 6px;color:var(--text);border-radius:6px}
+.lesson-list a{display:flex;gap:6px;align-items:baseline;padding:13px 6px;color:var(--text);border-radius:6px}
 .lesson-list a:hover{background:var(--panel);text-decoration:none}
 .lesson-list .n{font-family:var(--font-mono);font-size:12px;color:var(--muted);min-width:2.2em}
+.lesson-list a .n{flex:0 0 auto;margin-inline-end:10px;text-align:start}
 .lesson-list .t{flex:1;font-size:15.5px}
 .lesson-list .s{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
 .lesson-list .read{color:var(--good)}
@@ -358,6 +359,10 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
   .main{padding:26px 20px 90px}
   .scene-panel{position:static}
 }
+/* words stay whole: Arabic must never be split across a line break */
+p,li,figcaption,dd,dt,h1,h2,h3,blockquote{word-break:normal;overflow-wrap:break-word;hyphens:manual;line-break:normal}
+code,pre,.refs a,.ex a{overflow-wrap:anywhere}
+
 @media(max-width:820px){
   .nav-toggle{display:inline-flex}
   .sidebar{position:fixed;top:58px;bottom:0;left:0;right:0;width:100%;height:auto;background:var(--bg);z-index:35;display:none;border:0}
@@ -368,6 +373,16 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
   .topbar{gap:8px;padding:0 10px}
   .hero h1{font-size:34px}
   body{font-size:16px}
+}
+@media(max-width:560px){
+  .topbar{gap:6px;padding:0 8px}
+  .search-kbd{display:none}
+  .search{font-size:14px}
+  .search-wrap{flex:1 1 90px;min-width:0}
+  .ch-figure,.lesson-figure{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .ch-figure svg,.lesson-figure svg{min-width:470px}
+  .iso-pill-t,.iso-top-lbl{font-size:13px}
+  .iso-lbl{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
