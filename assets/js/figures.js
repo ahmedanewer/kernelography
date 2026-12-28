@@ -1307,6 +1307,30 @@ cables: {
   }
 },
 
+dynroute: {
+  cap: {
+    en: 'Three routers on one plinth, each announcing what it can reach. The path on the left is two hops over a slow line, the path on the right is three hops over a fast one, and the two protocols would not agree on which wins.',
+    ar: 'ثلاثة موجّهات على قاعدة، كل منها يعلن ما يبلغه. والطريق على اليسار قفزتان على خط بطيء، وعلى اليمين ثلاث على خط سريع، والبروتوكولان لا يتفقان على أي الطريقين يفوز.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE CHOICE', 'الاختيار'));
+    s += iso.box(-190, -120, 16, 90, 90, 56, 'graphite');
+    s += iso.topPlate(-180, -110, 74, 70, 70, 'metal');
+    s += iso.label(-145, -30, 80, t('A', 'أ'), { dx: 0, dy: -20, s: 13 });
+    s += iso.box(-40, 40, 16, 90, 90, 56, 'graphite');
+    s += iso.topPlate(-30, 50, 74, 70, 70, 'metal');
+    s += iso.label(5, 130, 80, t('B', 'ب'), { dx: 0, dy: 22, s: 13 });
+    s += iso.box(110, -120, 16, 90, 90, 56, 'graphite');
+    s += iso.topPlate(120, -110, 74, 70, 70, 'metal');
+    s += iso.label(155, -30, 80, t('C', 'ج'), { dx: 0, dy: -20, s: 13 });
+    s += iso.arrow([-100, -75, 70], [-40, 85, 70], 'amber');
+    s += iso.arrow([-40, 130, 70], [110, -75, 70], 'teal');
+    s += iso.arrow([-100, -75, 40], [110, -75, 40], 'violet');
+    s += iso.label(5, -160, 40, t('two hops, slow', 'قفزتان، بطيء'), { dx: 0, dy: -14, s: 11 });
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
