@@ -65,7 +65,7 @@ window.KS_MANIFEST = [
   blurb:{en:'Observability is being able to answer what the machine is doing right now without stopping it. This chapter is about reading counters, sampling stacks, tracing system calls, and turning all of that into a picture of where the time went.', ar:'الرصد هو أن تستطيع الإجابة عمّا يفعله الجهاز الآن دون إيقافه. وهذا الفصل عن قراءة العدادات، وأخذ عينات من المكدس، وتتبع نداءات النظام، وتحويل ذلك كله إلى صورة تبين أين ذهب الوقت.'}},
  {id:'ch22', n:22, track:'sec', lessons:7, sims:[],
   title:{en:'Memory Safety and Exploitation', ar:'سلامة الذاكرة والاستغلال'},
-  blurb:{en:'Stack and heap layout, buffer overflows, control-flow hijacking, and the mitigations: canaries, NX, ASLR, CFI and safe languages.', ar:'تخطيط المكدس والكومة، وفيضان المخازن، واختطاف مسار التنفيذ، والتحصينات: الحُرّاس، وNX، وASLR، وCFI، واللغات الآمنة.'}},
+  blurb:{en:'A program that writes past the end of its own buffer can be made to run code that was never its own, and most of the serious bugs of the last thirty years start there. This chapter is about how that happens and the protections that make it harder.', ar:'البرنامج الذي يكتب خارج حد المخزن الخاص به يمكن أن يُجبر على تنفيذ شيفرة غيره، ومعظم الأعطال الخطيرة في الثلاثين سنة الماضية تبدأ من هناك. وهذا الفصل عن كيفية حدوث ذلك، والحمايات التي تجعله أصعب.'}},
  {id:'ch23', n:23, track:'sec', lessons:7, sims:[],
   title:{en:'Kernel Hardening and Attack Surface', ar:'تحصين النواة وسطح الهجوم'},
   blurb:{en:'Reducing what an attacker can reach: seccomp, LSMs, KASLR, W^X, namespaces, module signing, and patch discipline.', ar:'تقليل ما يمكن للمهاجم الوصول إليه: seccomp، وLSM، وKASLR، وW^X، ومساحات الأسماء، وتوقيع الوحدات، والانتظام في التحديث.'}},
