@@ -181,9 +181,9 @@ ch15: {
     s += iso.box(-190, -150, 130, 56, 34, 6, 'blue');
     s += iso.box(-128, -150, 130, 56, 34, 6, 'green');
     s += iso.box(-66, -150, 130, 56, 34, 6, 'amber');
-    s += iso.label(-162, -150, 136, 'tag', { dx: -14, dy: -20, a: 'end', s: 11, c: 'mono' });
-    s += iso.label(-100, -150, 136, 'set', { dx: 0, dy: -22, s: 11, c: 'mono' });
-    s += iso.label(-38, -150, 136, 'offset', { dx: 16, dy: -20, a: 'start', s: 11, c: 'mono' });
+    s += iso.label(-162, -150, 136, t('tag', 'الوسم'), { dx: -14, dy: -20, a: 'end', s: 11, c: 'mono' });
+    s += iso.label(-100, -150, 136, t('set', 'المجموعة'), { dx: 0, dy: -22, s: 11, c: 'mono' });
+    s += iso.label(-38, -150, 136, t('offset', 'الإزاحة'), { dx: 16, dy: -20, a: 'start', s: 11, c: 'mono' });
     s += iso.pill(120, 128, t('the address', 'العنوان'), { w: 92, h: 22, s: 11.5 });
     s += iso.arrow([-80, -140, 126], [-70, -110, 40], 'amber');
     s += iso.label(60, -100, 44, t('hit: tag matches', 'إصابة: الوسم مطابق'), { dx: 40, dy: -10, a: 'start', s: 11.5, leader: true });
@@ -234,7 +234,7 @@ ch04: {
     s += iso.arrow([64, -2, 62], [22, -2, 46], 'blue');
     s += iso.label(-112, -50, 68, t('thread 1', 'الخيط 1'), { dx: 0, dy: -14, s: 11.5 });
     s += iso.label(112, -50, 68, t('thread 2', 'الخيط 2'), { dx: 0, dy: -14, s: 11.5 });
-    s += iso.label(0, 54, 42, 'ctr = 1', { dx: 0, dy: 30, mono: true, s: 12 });
+    s += iso.label(0, 54, 42, t('ctr = 1', 'العدّاد = ١'), { dx: 0, dy: 30, mono: true, s: 12 });
     s += iso.box(-40, 92, 16, 80, 44, 22, 'gold');
     s += iso.label(0, 136, 27, t('mutex', 'قفل'), { dx: 0, dy: 26, s: 11.5 });
     s += iso.label(-118, 100, 26, t('lost update: both read 0', 'تحديث ضائع: كلاهما قرأ 0'), { dx: 0, dy: 30, s: 11.5, c: 'dim' });
@@ -653,6 +653,17 @@ window.KS.figures = {
     var t = function (en, ar) { return lang === 'ar' ? ar : en; };
     var uid = id + (lang === 'ar' ? 'A' : 'E');
     return scene(uid, lang === 'ar' ? f.cap.ar : f.cap.en, function (iso) { return f.draw(iso, t); });
+  },
+  audit: function () {
+    var out = { en: [], ar: [] };
+    Object.keys(FIGS).forEach(function (id) {
+      var f = FIGS[id];
+      out.en.push(f.cap.en); out.ar.push(f.cap.ar);
+      var stub = {};
+      ['box', 'topPlate', 'disc', 'plate', 'cyl', 'poly', 'faceText', 'label', 'pill', 'arrow', 'sarrow', 'topText', 'shadow', 'svg', 'pt', 'p', 'add'].forEach(function (k) { stub[k] = function () { return ''; }; });
+      try { f.draw(stub, function (en, ar) { out.en.push(en); out.ar.push(ar); return ''; }); } catch (e) {}
+    });
+    return out;
   },
   caption: function (id, lang) {
     var f = FIGS[id]; if (!f) return '';

@@ -76,7 +76,7 @@ function part(id, ch, inner, cls) {
   return '<g class="bp' + (cls ? ' ' + cls : '') + '" data-part="' + id + '" data-ch="' + ch + '">' + inner + '</g>';
 }
 
-function buildScene() {
+function buildScene(t) {
   var iso = new Iso('board', 450, 296);
   var s = '';
   s += iso.shadow(-260, -200, 520, 400, { spread: 1.05 });
@@ -90,8 +90,8 @@ function buildScene() {
   bd += iso.topText(-30, 2, 10.5, 'M.2_1', { s: 9 });
   bd += iso.topText(-196, 80, 10.5, 'ATX 24-PIN', { s: 9 });
   bd += iso.topText(-196, -198, 10.5, 'EPS 8-PIN', { s: 9 });
-  bd += iso.topText(80, 176, 10.5, 'CHIPSET', { s: 9 });
-  bd += iso.topText(-222, 22, 10.5, 'F_PANEL', { s: 8.5 });
+  bd += iso.topText(80, 176, 10.5, t('CHIPSET', 'الرقاقة الجسرية'), { s: 9 });
+  bd += iso.topText(-222, 22, 10.5, t('F_PANEL', 'الواجهة'), { s: 8.5 });
   bd += iso.topText(196, 84, 10.5, 'SATA', { s: 9 });
   s += part('board', 'ch01', bd);
   /* screw holes and small components */
@@ -183,12 +183,19 @@ function buildScene() {
 
 /* ---------------- controller ---------------- */
 window.KS.board = {
+  audit: function () {
+    var out = { en: [], ar: [] };
+    ASSEMBLY.concat(BOOT).forEach(function (s) {
+      out.en.push(s.t.en, s.d.en); out.ar.push(s.t.ar, s.d.ar);
+    });
+    return out;
+  },
   mount: function (host, opts) {
     if (!host) return;
     opts = opts || {};
     var lang = opts.lang || 'en';
     var t = function (o) { return lang === 'ar' ? o.ar : o.en; };
-    var built = buildScene();
+    var built = buildScene(function (en, ar) { return lang === 'ar' ? ar : en; });
     var mode = 'asm', idx = 0, timer = null;
     try {
       var q = new URLSearchParams(location.search);

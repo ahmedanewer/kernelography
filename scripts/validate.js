@@ -57,6 +57,42 @@ for (const m of MAN) {
 }
 SIMS.forEach(s => { if (!window.KS.byId[s.ch]) problems.push(`sim ${s.id}: unknown chapter ${s.ch}`); if (!s.desc || !s.desc.ar) problems.push(`sim ${s.id}: description missing Arabic`); });
 MAN.forEach(m => (m.sims || []).forEach(id => { if (!SIMS.some(s => s.id === id)) problems.push(`${m.id}: manifest lists unknown sim ${id}`); }));
+/* ---- language purity ---- */
+require(path.join(root, 'assets/js/iso.js'));
+require(path.join(root, 'assets/js/figures.js'));
+require(path.join(root, 'assets/js/board.js'));
+const audit = require('./langcheck.js');
+const langPairs = [];
+const pushL = (where, en, ar) => langPairs.push([where, en, ar]);
+for (const m of MAN) {
+  pushL(`${m.id} title`, m.title.en, m.title.ar);
+  pushL(`${m.id} blurb`, m.blurb.en, m.blurb.ar);
+  const ch = window.KS.byId[m.id] || {};
+  (ch.lessons || []).forEach(l => {
+    pushL(`${m.id}/${l.id} t`, l.t, l.ta);
+    pushL(`${m.id}/${l.id} s`, l.s, l.sa);
+    (l.p || []).forEach((x, i) => pushL(`${m.id}/${l.id} p${i + 1}`, x, (l.pa || [])[i]));
+    (l.l || []).forEach((x, i) => pushL(`${m.id}/${l.id} l${i + 1}`, x, (l.la || [])[i]));
+  });
+  (ch.quiz || []).forEach((q, i) => {
+    pushL(`${m.id} q${i + 1}`, q.q, q.qa);
+    pushL(`${m.id} q${i + 1} e`, q.e, q.ea);
+    (q.o || []).forEach((o, j) => pushL(`${m.id} q${i + 1} o${j + 1}`, o, (q.oa || [])[j]));
+  });
+  if (ch.ex) {
+    pushL(`${m.id} ex title`, ch.ex.title.en, ch.ex.title.ar);
+    pushL(`${m.id} ex prompt`, ch.ex.prompt.en, ch.ex.prompt.ar);
+    pushL(`${m.id} ex hint`, ch.ex.hint.en, ch.ex.hint.ar);
+  }
+}
+SIMS.forEach(s => { pushL(`sim ${s.id}`, s.title.en, s.title.ar); pushL(`sim ${s.id} desc`, s.desc.en, s.desc.ar); });
+(window.KS_GLOSSARY || []).forEach(g => pushL('glossary ' + g.t, g.t, g.d.ar));
+const figA = window.KS.figures.audit();
+figA.en.forEach((e, i) => pushL('figure label', e, figA.ar[i]));
+const bA = window.KS.board.audit();
+bA.en.forEach((e, i) => pushL('board label', e, bA.ar[i]));
+audit(langPairs, problems);
+
 console.log(`chapters ${window.KS.chapters.length}/${MAN.length} · lessons ${lessons} · quizzes ${quizzes} · exercises ${exercises} · reference uses ${refUses} · sims ${SIMS.length}`);
 if (problems.length) { console.log(`\n${problems.length} problem(s):`); problems.slice(0, 60).forEach(p => console.log(' - ' + p)); process.exit(1); }
 console.log('content OK');
