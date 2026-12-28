@@ -102,6 +102,12 @@ window.KS_MANIFEST = [
  {id:'ch34', n:34, track:'net', lessons:6, sims:[],
   title:{en:'Routing Between Networks', ar:'التوجيه بين الشبكات'},
   blurb:{en:'The table and the longest match, hop by hop and the packet that knows nothing, static routes, routing protocols at the level a technician needs, translation and why the outside cannot call in, and diagnosing a path that half works.', ar:'الجدول والأطول مطابقةً، وقفزة بقفزة والحزمة التي لا تعرف شيئًا، والمسارات الثابتة، وبروتوكولات التوجيه بالمستوى الذي يحتاجه الفني، والترجمة ولماذا لا يستطيع الخارج الاتصال بالداخل، وتشخيص مسار يعمل نصف عمل.'}},
+ {id:'ch35', n:35, track:'net', lessons:6, sims:[],
+  title:{en:'Names and Addresses: DNS and DHCP', ar:'الأسماء والعناوين: DNS وDHCP'},
+  blurb:{en:'Names exist so people can forget numbers, who answers when nobody knows, the record types a technician reads, the four things DHCP hands out, addresses that are wrong, and the four commands that settle name and address faults.', ar:'الأسماء وُجدت لينسى الناس الأرقام، ومن يجيب حين لا يعرف أحد، وأنواع السجلات التي يقرأها الفني، والأشياء الأربعة التي يمنحها DHCP، والعناوين الخاطئة، والأوامر الأربعة التي تحسم أعطال الاسم والعنوان.'}},
+ {id:'ch36', n:36, track:'net', lessons:6, sims:[],
+  title:{en:'TCP, UDP and Ports', ar:'TCP وUDP والمنافذ'},
+  blurb:{en:'Two ways to carry data and when each is right, the three messages before any data, ports and why one address serves many programs, reading a connection that stalls, faults with no handshake to watch, and proving a port is open without guessing.', ar:'طريقتان لحمل البيانات ومتى تصلح كل واحدة، والرسائل الثلاث قبل أي بيانات، والمنافذ وكيف يخدم عنوان واحد برامج كثيرة، وقراءة اتصال يتعطل، والأعطال بلا مصافحة تراقبها، وإثبات أن منفذًا مفتوح دون تخمين.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
