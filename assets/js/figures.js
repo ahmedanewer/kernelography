@@ -1450,6 +1450,29 @@ intervlan: {
   }
 },
 
+stp: {
+  cap: {
+    en: 'Four switches in a square with one link held blocked. The tree is the set of links that forward, and the blocked one is the spare that takes over when a working link fails.',
+    ar: 'أربعة مبدّلات في مربع ورابط واحد محجوب. والشجرة هي الوصلات التي تمرر، والمحجوب هو الاحتياطي الذي يتولى حين يسقط رابط عامل.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE TREE', 'الشجرة'));
+    var pts = [[-140, -110], [90, -110], [90, 60], [-140, 60]];
+    var names = [['root', 'الجذر'], ['', ''], ['', ''], ['', '']];
+    for (var i = 0; i < 4; i++) {
+      s += iso.box(pts[i][0], pts[i][1], 16, 100, 80, 44, i === 0 ? 'teal' : 'graphite');
+      s += iso.topPlate(pts[i][0] + 10, pts[i][1] + 10, 60, 80, 60, 'metal');
+    }
+    s += iso.label(-90, -70, 74, t('root', 'الجذر'), { dx: 0, dy: -20, s: 11.5 });
+    s += iso.arrow([-40, -70, 40], [90, -70, 40], 'amber');
+    s += iso.arrow([140, -30, 40], [140, 60, 40], 'amber');
+    s += iso.arrow([90, 100, 40], [-40, 100, 40], 'amber');
+    s += iso.arrow([-140, 20, 40], [-140, -70, 40], 'red');
+    s += iso.label(-140, -20, 46, t('blocked', 'محجوب'), { dx: -34, dy: 0, s: 11 });
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
