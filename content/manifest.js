@@ -44,7 +44,7 @@ window.KS_MANIFEST = [
   blurb:{en:'A pipeline lets the processor work on several instructions at once by splitting each one into stages. This chapter is about those stages, the hazards that stall them, and how prediction and out-of-order execution keep them full.', ar:'خط الأنابيب يجعل المعالج يعمل على عدة تعليمات في وقت واحد بتقسيم كل تعليمة إلى مراحل. وهذا الفصل عن هذه المراحل، والعوائق التي توقفها، وكيف يُبقي التوقع والتنفيذ خارج الترتيب الخط ممتلئًا.'}},
  {id:'ch15', n:15, track:'hw', lessons:7, sims:['cache','mesi'],
   title:{en:'Cache Hierarchy and Coherence', ar:'هرمية الذاكرة المخبئية والتماسك'},
-  blurb:{en:'Locality, cache geometry, associativity, replacement, write policies, the MESI protocol, and false sharing in real code.', ar:'المحلية، وهندسة الذاكرة المخبئية، والترابط، والاستبدال، وسياسات الكتابة، وبروتوكول MESI، والمشاركة الزائفة في الكود الحقيقي.'}},
+  blurb:{en:'A cache is a small, fast copy of memory kept close to the processor because most programs reuse the same data. This chapter is about how a cache is organised, how several cores keep their copies honest, and what false sharing costs in real code.', ar:'الذاكرة المخبئية نسخة صغيرة سريعة من الذاكرة تبقى قريبة من المعالج لأن معظم البرامج تعيد استخدام البيانات نفسها. وهذا الفصل عن تنظيمها، وعن كيف تُبقي عدة أنوية نسخها متوافقة، وعن كلفة التشارك الكاذب في شيفرة حقيقية.'}},
  {id:'ch16', n:16, track:'hw', lessons:7, sims:[],
   title:{en:'DRAM, the MMU and the TLB', ar:'ذاكرة DRAM ووحدة إدارة الذاكرة و TLB'},
   blurb:{en:'DRAM cells and refresh, row buffers, SRAM cells, the page table walker, huge pages, and the real cost of a TLB miss.', ar:'خلايا DRAM والتحديث، ومخازن الصفوف، وخلايا SRAM، وماشي جدول الصفحات، والصفحات الكبيرة، والتكلفة الحقيقية لفقدان TLB.'}},
