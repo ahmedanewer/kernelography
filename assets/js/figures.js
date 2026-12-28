@@ -674,6 +674,99 @@ ch25: {
   }
 },
 
+/* ---------- 26. what IT work actually is ---------- */
+ch26: {
+  cap: {
+    en: 'A person on the left, a ticket in the middle, a system on the right, and the arrows that make them one job: the person reports, the ticket records, the system changes, and the answer goes back.',
+    ar: 'شخص على اليسار، وتذكرة في الوسط، ونظام على اليمين، والأسهم التي تجعلها عملًا واحدًا: الشخص يبلّغ، والتذكرة تسجل، والنظام يتغير، والجواب يعود.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('IT WORK', 'عمل تقنية المعلومات'));
+    s += iso.box(-200, -120, 16, 110, 96, 52, 'graphite');
+    s += iso.topPlate(-190, -110, 62, 90, 76, 'metal');
+    s += iso.label(-145, -120, 72, t('people', 'الناس'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(-50, -120, 16, 120, 96, 28, 'blue');
+    s += iso.faceText(10, -80, 46, t('ticket', 'التذكرة'), { s: 11, light: true });
+    s += iso.box(110, -120, 16, 110, 96, 56, 'teal');
+    s += iso.topPlate(120, -110, 62, 90, 76, 'gold');
+    s += iso.label(165, -120, 76, t('system', 'النظام'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.arrow([-88, -40, 34], [-52, -40, 34], 'amber');
+    s += iso.arrow([72, -40, 34], [108, -40, 34], 'amber');
+    s += iso.arrow([165, 20, 30], [-145, 20, 30], 'green', { dash: true });
+    s += iso.pill(588, 40, t('fix it, then write it down', 'أصلحها ثم اكتبها'), { w: 210, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 27. hardware, software and firmware ---------- */
+ch27: {
+  cap: {
+    en: 'Three layers on one plinth: a hardware slab at the bottom, a firmware chip sitting on it, and a software plate above. The same machine, three different owners of the fault.',
+    ar: 'ثلاث طبقات على قاعدة: لوح العتاد في الأسفل، وشريحة البرنامج الثابت عليه، ولوح البرمجيات فوقهما. الجهاز نفسه، وثلاثة مالكين مختلفين للعطل.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('ONE MACHINE', 'جهاز واحد'));
+    s += iso.box(-200, -140, 16, 400, 210, 18, 'graphite');
+    s += iso.faceText(-130, 50, 36, t('hardware', 'العتاد'), { s: 12, light: true });
+    s += iso.box(-60, 6, 34, 116, 78, 14, 'gold');
+    s += iso.faceText(0, 45, 50, t('firmware', 'البرنامج الثابت'), { s: 10.5, ink: true });
+    s += iso.box(-150, -150, 56, 300, 150, 16, 'blue');
+    s += iso.label(0, -150, 74, t('software', 'البرمجيات'), { dx: 0, dy: -20, s: 11.5 });
+    s += iso.arrow([150, 40, 34], [150, -10, 58], 'amber');
+    s += iso.pill(578, 40, t('which layer owns this?', 'أي طبقة تملك هذا؟'), { w: 200, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 28. the systems you will meet ---------- */
+ch28: {
+  cap: {
+    en: 'Four shapes on one plinth: a server standing tall, a switch lying flat, a router between networks, and a laptop at the edge. Recognising the shape is most of the first look.',
+    ar: 'أربعة أشكال على قاعدة: خادم قائم، ومبدّل مستلقٍ، وموجّه بين شبكتين، وحاسوب محمول على الحافة. ومعرفة الشكل معظم النظرة الأولى.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE ROOM', 'الغرفة'));
+    s += iso.box(-200, -130, 16, 86, 86, 96, 'graphite');
+    s += iso.topPlate(-190, -120, 100, 66, 66, 'metal');
+    s += iso.label(-157, -130, 116, t('server', 'خادم'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(-80, -130, 16, 130, 56, 24, 'metal');
+    s += iso.label(-15, -130, 42, t('switch', 'مبدّل'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(70, -130, 16, 110, 76, 34, 'amber');
+    s += iso.label(125, -130, 52, t('router', 'موجّه'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(-190, 30, 16, 140, 80, 12, 'blue');
+    s += iso.topPlate(-180, 40, 8, 120, 60, 'graphite');
+    s += iso.faceText(-120, 106, 30, t('laptop', 'محمول'), { s: 11, light: true });
+    s += iso.arrow([-78, -60, 30], [-94, -60, 30], 'green');
+    s += iso.arrow([70, -60, 30], [48, -60, 30], 'green');
+    s += iso.pill(580, 40, t('name the shape first', 'سمِّ الشكل أولًا'), { w: 190, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 29. networks in one chapter ---------- */
+ch29: {
+  cap: {
+    en: 'Two hosts, a switch between them, and one way out to everything else. An address gets a packet to the right machine, a name gets a person to the right address, and a route gets it off this wire.',
+    ar: 'مضيفان بينهما مبدّل، ومخرج واحد إلى ما عدا ذلك. العنوان يوصل الحزمة إلى الجهاز الصحيح، والاسم يوصل الشخص إلى العنوان الصحيح، والمسار يخرجها من هذا السلك.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('ONE CHAPTER', 'فصل واحد'));
+    s += iso.box(-205, -110, 16, 80, 80, 46, 'blue');
+    s += iso.label(-165, -110, 66, t('host', 'مضيف'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(-55, -110, 16, 110, 60, 26, 'metal');
+    s += iso.label(0, -110, 44, t('switch', 'مبدّل'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(100, -110, 16, 80, 80, 46, 'blue');
+    s += iso.label(140, -110, 66, t('host', 'مضيف'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(-60, 60, 16, 170, 84, 26, 'graphite');
+    s += iso.faceText(25, 102, 44, t('the rest of the world', 'بقية العالم'), { s: 10.5, light: true });
+    s += iso.arrow([-165, -30, 34], [-58, -30, 34], 'green');
+    s += iso.arrow([55, -30, 34], [100, -30, 34], 'green');
+    s += iso.arrow([0, -30, 34], [0, 56, 30], 'amber', { dash: true });
+    s += iso.pill(590, 40, t('address, name, route', 'عنوان واسم ومسار'), { w: 190, h: 24 });
+    return s;
+  }
+},
+
 /* ---------- 51. backups ---------- */
 ch51: {
   cap: {
