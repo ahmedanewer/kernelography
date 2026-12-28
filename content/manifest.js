@@ -135,7 +135,7 @@ window.KS_MANIFEST = [
  {id:'intervlan', n:39, track:'net', lessons:4, sims:[],
   title:{en:'Inter-VLAN Routing', ar:'التوجيه بين الأجزاء'},
   blurb:{en:'Separating segments stops them talking, and someone always needs them to talk. This chapter is about the device in the middle, the one-cable arrangement with a subinterface per segment, the switch that routes for itself, and the four tests that say where it stops.', ar:'فصل الأجزاء يمنعها من التكلم، ويحتاج أحدهم دائمًا أن تتكلم. وهذا الفصل عن الجهاز في الوسط، وترتيب الكابل الواحد بواجهة فرعية لكل جزء، والمبدّل الذي يوجّه بنفسه، والفحوص الأربعة التي تقول أين يتوقف.'}},
- {id:'ch38', n:39, track:'net', lessons:6, sims:[],
+ {id:'ch38', n:39, track:'net', lessons:8, sims:[],
   title:{en:'Wireless', ar:'الشبكات اللاسلكية'},
   blurb:{en:'Radio as a shared medium with rules, WPA2 and WPA3 and why open networks are a trap, placing access points as a physical decision, three faults that all sound like bad wifi, reading the numbers instead of the bars, and roaming and the call that drops when you walk.', ar:'الراديو وسط مشترك له قواعد، وWPA2 وWPA3 ولماذا الشبكات المفتوحة فخ، وتوزيع نقاط الوصول كقرار مادي، وثلاثة أعطال تبدو كلها كأن الواي فاي سيئ، وقراءة الأرقام بدل الأشرطة، والتجوال والمكالمة التي تنقطع وأنت تمشي.'}},
  {id:'stp', n:40, track:'net', lessons:5, sims:[],
