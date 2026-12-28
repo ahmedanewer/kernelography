@@ -92,9 +92,18 @@ function firstChapterId() {
 function liveParts() { return PARTS.filter(function (p) { return partChapters(p).length > 0; }); }
 function orderPath() {
   if (!PARTS.length) return;
-  var out = [];
-  PARTS.forEach(function (p) { partChapters(p).forEach(function (c) { (c.lessons || []).forEach(function (l) { out.push(l); }); }); });
+  var out = [], ordered = [];
+  PARTS.forEach(function (p) { partChapters(p).forEach(function (c) { ordered.push(c); (c.lessons || []).forEach(function (l) { out.push(l); }); }); });
   if (out.length === window.KS.lessons.length) window.KS.lessons = out;
+  /* display numbers follow reading order: a chapter added to an earlier part
+     takes the next number in that part, not a number from the end of the path */
+  if (ordered.length && ordered.length === MAN.length) {
+    ordered.forEach(function (c, i) {
+      var real = window.KS.byId[c.id];
+      if (real) real.n = i + 1;
+      MAN.forEach(function (m) { if (m.id === c.id) m.n = i + 1; });
+    });
+  }
 }
 function chapterOf(id) { return window.KS.byId[id]; }
 function totalLessons() { return window.KS.lessons.length; }
