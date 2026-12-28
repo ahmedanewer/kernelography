@@ -1637,6 +1637,25 @@ qos: {
   }
 },
 
+timesync: {
+  cap: {
+    en: 'A clock on the plinth fed from a time server, and a monitoring station asking the same device questions on a schedule. One keeps the logs comparable, the other notices when a device stops answering.',
+    ar: 'ساعة على القاعدة يغذيها خادم وقت، ومحطة رصد تسأل الجهاز نفسه وفق جدول. الأولى تُبقي السجلات قابلة للمقارنة، والثانية تلاحظ حين يتوقف جهاز عن الإجابة.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('TIME AND WATCH', 'الوقت والرصد'));
+    s += iso.box(-190, -110, 16, 110, 110, 44, 'paper');
+    s += iso.label(-135, 40, 64, t('the clock', 'الساعة'), { dx: 0, dy: 18, s: 11 });
+    s += iso.box(-20, -110, 16, 110, 110, 44, 'graphite');
+    s += iso.label(35, 40, 64, t('the device', 'الجهاز'), { dx: 0, dy: 18, s: 11 });
+    s += iso.box(150, -110, 16, 90, 110, 44, 'teal');
+    s += iso.label(195, 40, 64, t('monitoring', 'الرصد'), { dx: 0, dy: 18, s: 11 });
+    s += iso.arrow([-80, -60, 46], [-20, -60, 46], 'amber');
+    s += iso.arrow([150, -60, 46], [90, -60, 46], 'violet');
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
