@@ -5,7 +5,7 @@ window.KS_MANIFEST = [
   blurb:{en:'An operating system is the program that stands between your applications and the hardware, handing out the processor, memory and devices so that many programs can share one machine without colliding. This chapter is about what it does, where its boundary with ordinary programs sits, and the designs still in use.', ar:'نظام التشغيل هو البرنامج الذي يقف بين تطبيقاتك والعتاد، فيوزع المعالج والذاكرة والأجهزة كي تتشارك برامج كثيرة جهازًا واحدًا دون أن تتصادم. وهذا الفصل عمّا يفعله، وأين تقع حدوده مع البرامج العادية، والتصاميم التي ما زالت مستخدمة.'}},
  {id:'ch02', n:2, track:'os', lessons:7, sims:['procstates'],
   title:{en:'Processes and Threads', ar:'العمليات والخيوط'},
-  blurb:{en:'How a running program is represented, how fork and exec build one, how a context switch happens, and what threads share.', ar:'كيف يُمثَّل البرنامج أثناء التشغيل، وكيف يبني fork وexec عملية، وكيف يحدث تبديل السياق، وما تتشاركه الخيوط.'}},
+  blurb:{en:'A process is a running program with its own memory and its own place in the queue, and a thread is one line of execution inside it. This chapter is about how the system represents a running program, how one is created, and what threads share.', ar:'العملية برنامج يعمل وله ذاكرته ومكانه في الطابور، والخيط خط تنفيذ واحد داخله. وهذا الفصل عن كيف يمثل النظام برنامجًا يعمل، وكيف يُنشأ، وما تتشاركه الخيوط.'}},
  {id:'ch03', n:3, track:'os', lessons:7, sims:['sched','mlfq'],
   title:{en:'CPU Scheduling', ar:'جدولة المعالج'},
   blurb:{en:'From first-come-first-served to Linux CFS and EEVDF: what a scheduler optimises, and the cost of every choice.', ar:'من من يصل أولًا يخدم أولًا إلى CFS وEEVDF في لينكس: ماذا يحسّن المجدول، وثمن كل خيار.'}},
