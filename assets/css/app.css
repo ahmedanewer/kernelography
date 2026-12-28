@@ -81,7 +81,7 @@ code,kbd,pre{font-family:var(--font-mono);font-size:.9em}
 }
 .brand{display:flex;align-items:center;gap:9px;color:var(--text);text-decoration:none;flex:0 0 auto}
 .brand:hover{text-decoration:none}
-.brand-mark{width:36px;height:36px;flex:0 0 auto;object-fit:contain;border-radius:6px;transform:scale(1.15)}
+.brand-mark{height:20px;width:auto;flex:0 0 auto;object-fit:contain;border-radius:4px}
 .brand-rule{width:1px;height:20px;background:var(--line);flex:0 0 auto}
 .brand-name{font-family:var(--font-display);font-size:15px;letter-spacing:.02em;white-space:nowrap}
 .brand-name span{color:var(--accent)}
@@ -383,6 +383,14 @@ code,pre,.refs a,.ex a{overflow-wrap:anywhere}
   .ch-figure svg,.lesson-figure svg{min-width:470px}
   .iso-pill-t,.iso-top-lbl{font-size:13px}
   .iso-lbl{font-size:15px}
+  .iso-face-lbl{font-size:13px}
+  .iso-face-lbl.up{font-size:14px;letter-spacing:.08em}
+  .brand-mark{height:14px}
+  /* phone: the field is too narrow for a sentence, so it shows a magnifier instead of clipped text */
+  .search{padding:0 12px 0 34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b96a8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.4'/%3E%3Cpath d='M16 16l4.2 4.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:11px center;background-size:15px}
+  html[dir="rtl"] .search{padding:0 12px 0 34px;background-position:11px center}
+  .search::placeholder{color:transparent}
+  .search-wrap:focus-within{flex:1 1 150px}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}

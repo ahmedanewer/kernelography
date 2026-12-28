@@ -14,7 +14,7 @@ function plinth(iso, cx, cy, w, d, label, mat) {
   var x = cx - w / 2, y = cy - d / 2;
   var s = iso.shadow(x, y, w, d, { spread: 1.08 });
   s += iso.box(x, y, 0, w, d, 16, mat || 'wood');
-  if (label) s += iso.faceText(cx, y + d, 8, label, { m: 'up', s: 11 });
+  if (label) s += iso.faceText(cx, y + d - 22, 8, label, { m: 'up', s: 12 });
   return s;
 }
 
