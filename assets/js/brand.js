@@ -9,5 +9,6 @@ window.KS_BRAND = {
   "author": "Ahmed Anwar",
   "authorUrl": "https://github.com/ahmedanewer",
   "license": "MIT",
-  "year": 2026
+  "year": 2026,
+  "phone": "01270201336"
 };

@@ -433,7 +433,9 @@ function viewLesson(chId, lId) {
 
   html += '<aside class="authormark" aria-label="' + esc(B.author) + '"><span class="authormark-pin" aria-hidden="true"></span>' +
     '<span class="authormark-text"><span class="authormark-name">AHMED ANWER</span>' +
-    '<span class="authormark-title">BUSINESS CYBER SECURITY &amp; AI ENGINEER</span></span></aside>';
+    '<span class="authormark-title">BUSINESS CYBER SECURITY &amp; AI ENGINEER</span>' +
+    (B.phone ? '<a class="authormark-phone" href="tel:' + esc(B.phone) + '">' + esc(B.phone) + '</a>' : '') +
+    '</span></aside>';
 
   html += '<nav class="lesson-nav">';
   html += prev ? '<a href="#/ch/' + prev.ch + '/l/' + prev.id + '"><span>← ' + esc(t('prev')) + '</span><b>' + esc(lang === 'ar' ? (prev.ta || prev.t) : prev.t) + '</b></a>' : '<span></span>';

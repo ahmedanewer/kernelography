@@ -350,6 +350,7 @@ function mount(host, opts) {
   controls.screenSpacePanning = true;
   controls.zoomSpeed = 1.1;
   controls.update();
+  controls.saveState();
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.06).texture;
@@ -513,7 +514,19 @@ function mount(host, opts) {
   /* ---- panel + controls ---- */
   host.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.id === 'n3reset') { camera.position.copy(HOME); controls.target.set(2.2, 2.4, -0.8); controls.update(); return; }
+    if (b.id === 'n3reset') {
+      const damp = controls.enableDamping;
+      controls.enableDamping = false;
+      controls.reset();
+      camera.position.copy(HOME);
+      camera.up.set(0, 1, 0);
+      controls.target.set(2.2, 2.4, -0.8);
+      controls.update();
+      controls.update();
+      controls.enableDamping = damp;
+      controls.saveState();
+      return;
+    }
     if (b.dataset.m) {
       mode = +b.dataset.m; step = 0; anim = null;
       host.querySelectorAll('#n3modes button').forEach((x) => x.classList.toggle('on', x === b));

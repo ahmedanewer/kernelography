@@ -481,6 +481,7 @@ function mount(host, opts) {
   controls.rotateSpeed = 0.85;
   controls.zoomSpeed = 0.9;
   controls.update();
+  controls.saveState();
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -647,7 +648,19 @@ function mount(host, opts) {
   host.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.id === 'b3reset') { camera.position.copy(HOME); controls.target.set(0, 3, 0); controls.update(); return; }
+    if (b.id === 'b3reset') {
+      const damp = controls.enableDamping;
+      controls.enableDamping = false;
+      controls.reset();
+      camera.position.copy(HOME);
+      camera.up.set(0, 1, 0);
+      controls.target.set(0, 3, 0);
+      controls.update();
+      controls.update();
+      controls.enableDamping = damp;
+      controls.saveState();
+      return;
+    }
     if (b.dataset.mode) {
       stop(); mode = b.dataset.mode; idx = 0;
       host.querySelectorAll('.board-modes button').forEach((x) => x.classList.toggle('on', x === b));
