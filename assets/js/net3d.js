@@ -329,6 +329,19 @@ function mount(host, opts) {
   floor.receiveShadow = true;
   scene.add(floor);
 
+  /* the plate needs a body: a plinth so the stage still reads as an object from underneath */
+  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(34, 33.2, 3.2, 64),
+    new THREE.MeshStandardMaterial({ color: 0x101822, metalness: 0.55, roughness: 0.6 }));
+  plinth.position.y = -1.8;
+  plinth.receiveShadow = true;
+  plinth.castShadow = true;
+  scene.add(plinth);
+  const rimLight = new THREE.Mesh(new THREE.TorusGeometry(34, 0.06, 8, 128),
+    new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, opacity: 0.55 }));
+  rimLight.rotation.x = Math.PI / 2;
+  rimLight.position.y = -0.18;
+  scene.add(rimLight);
+
   const grid = new THREE.GridHelper(60, 30, 0x2a6070, 0x17313d);
   grid.position.y = -0.18;
   grid.material.transparent = true;
