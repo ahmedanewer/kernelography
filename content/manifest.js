@@ -117,6 +117,9 @@ window.KS_MANIFEST = [
  {id:'ch39', n:39, track:'net', lessons:6, sims:[],
   title:{en:'Troubleshooting a Network', ar:'استكشاف أعطال الشبكة'},
   blurb:{en:'Five checks always in the same order, turning the complaint into a test, the fault that is not there when you arrive, evidence that settles the argument, changing one thing and knowing how to undo it, and writing it so the next person starts where you stopped.', ar:'خمسة فحوص بنفس الترتيب دائمًا، وتحويل الشكوى إلى اختبار، والعطل الذي لا يكون موجودًا حين تصل، ودليل يحسم الجدل، وتغيير شيء واحد مع معرفة طريق العودة، وكتابته ليبدأ من يأتي بعدك من حيث توقفت.'}},
+ {id:'ch40', n:40, track:'job', lessons:6, sims:[],
+  title:{en:'Your First Month', ar:'شهرك الأول'},
+  blurb:{en:'The rhythm of a service desk, onboarding a person who arrives on Monday, offboarding as a security task, updates as a habit, a backup you have actually restored, and writing the page you wished you had found.', ar:'إيقاع مكتب الدعم، وتهيئة شخص يصل يوم الاثنين، وإنهاء الخدمة كمهمة أمنية، والتحديثات كعادة، ونسخة استعدتها فعلًا، وكتابة الصفحة التي تمنيت أن تجدها.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
