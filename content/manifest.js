@@ -20,7 +20,7 @@ window.KS_MANIFEST = [
   blurb:{en:'Virtual memory is the trick that gives every program the illusion of its own private block of addresses while the real memory is shared and much smaller. This chapter is about how that mapping works, what it costs, and what happens when memory runs out.', ar:'الذاكرة الافتراضية حيلة تمنح كل برنامج وهم كتلة عناوين خاصة به بينما الذاكرة الحقيقية مشتركة وأصغر بكثير. وهذا الفصل عن كيفية ذلك التحويل، وكلفته، وما يحدث حين تنفد الذاكرة.'}},
  {id:'ch07', n:7, track:'os', lessons:7, sims:['fslayout'],
   title:{en:'File Systems', ar:'أنظمة الملفات'},
-  blurb:{en:'Files as inodes, directories as names, the VFS layer, journaling and copy-on-write, and why fsync exists.', ar:'الملفات كعُقد inode، والمجلدات كأسماء، وطبقة VFS، والتدوين، والنسخ عند الكتابة، ولماذا يوجد fsync.'}},
+  blurb:{en:'A file system is the part of the system that turns a named file into blocks on a device and back again. This chapter is about how names, metadata and data are kept, and what happens when the machine loses power in the middle of a write.', ar:'نظام الملفات هو الجزء الذي يحوّل ملفًا له اسم إلى كتل على جهاز ثم يعيدها. وهذا الفصل عن كيف تُحفظ الأسماء والبيانات الوصفية والبيانات، وما يحدث حين تنقطع الكهرباء في منتصف الكتابة.'}},
  {id:'ch08', n:8, track:'os', lessons:7, sims:['disk'],
   title:{en:'I/O, Drivers and the Block Layer', ar:'الإدخال والإخراج والتعريفات وطبقة الكتل'},
   blurb:{en:'Device registers, interrupts, DMA, the block layer, I/O schedulers, and asynchronous I/O with io_uring.', ar:'سجلات الأجهزة، والمقاطعات، والوصول المباشر للذاكرة، وطبقة الكتل، ومجدولات الإدخال والإخراج، والإدخال غير المتزامن عبر io_uring.'}},
