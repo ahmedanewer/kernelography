@@ -218,6 +218,21 @@ function mountBoard() {
   }
   if (window.KS.board) window.KS.board.mount(host, { lang: lang });
 }
+function mountNet() {
+  var host = $('#netMount');
+  if (!host) return;
+  if (window.KS3D_NET && window.KS3D_NET.mount) window.KS3D_NET.mount(host, { lang: lang });
+}
+function viewNet() {
+  var html = '<div class="crumbs"><a href="#/home">' + esc(t('home')) + '</a> / ' + (lang === 'ar' ? 'الشبكة' : 'The network') + '</div>';
+  html += '<h1 class="page-title">' + (lang === 'ar' ? 'الشبكة' : 'The network') + '</h1>';
+  html += '<p class="lede">' + (lang === 'ar'
+    ? 'أربعة أجهزة على مسرح واحد، وحزمة تتحرك فعلًا. اختر وضعًا: إطار يعبر مبدّلًا، أو رسالة تتحول إلى إطار طبقة بعد طبقة، أو ARP يسأل من يملك العنوان، أو مسار يُختار قفزة بقفزة، أو إشارة تضعف في الكابل. اضغط أي جهاز لتقرأ ما يفعله وكيف يفشل.'
+    : 'Four devices on one stage and a packet that actually moves. Pick a mode: a frame crossing a switch, a message becoming a frame layer by layer, ARP asking who owns an address, a route chosen hop by hop, or signal fading in a cable. Click any device to read what it does and how it fails.') + '</p>';
+  html += '<div id="netMount"></div>';
+  html += foot();
+  return html;
+}
 function viewBoard() {
   var html = '<div class="crumbs"><a href="#/home">' + esc(t('home')) + '</a> / ' + (lang === 'ar' ? 'الجهاز' : 'The machine') + '</div>';
   html += '<h1 class="page-title">' + (lang === 'ar' ? 'داخل الجهاز' : 'Inside the machine') + '</h1>' +
@@ -609,6 +624,7 @@ function route() {
   else if (head === 'about') html = viewAbout();
   else if (head === 'board') { html = viewBoard(); after = function () { mountBoard(); }; }
   else if (head === 'path') { html = viewPath(); }
+  else if (head === 'net') { html = viewNet(); after = function () { mountNet(); }; }
   else { html = viewHome(); after = function () { if (window.KS.hero) window.KS.hero.mount({ scene: $('#heroScene'), cap: $('#heroCap'), dots: $('#heroDots'), link: $('#heroLink'), name: $('#heroName') }, lang); mountBoard(); }; }
 
   view.innerHTML = html;

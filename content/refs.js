@@ -9,6 +9,20 @@ window.KS = {
 };
 
 window.KS_REFS = {
+  'rfc791':  { t: 'RFC 791: Internet Protocol', u: 'https://www.rfc-editor.org/rfc/rfc791.html' },
+  'rfc826':  { t: 'RFC 826: An Ethernet Address Resolution Protocol (ARP)', u: 'https://www.rfc-editor.org/rfc/rfc826.html' },
+  'rfc1035': { t: 'RFC 1035: Domain Names, Implementation and Specification', u: 'https://www.rfc-editor.org/rfc/rfc1035.html' },
+  'rfc2131': { t: 'RFC 2131: Dynamic Host Configuration Protocol (DHCP)', u: 'https://www.rfc-editor.org/rfc/rfc2131.html' },
+  'rfc8200': { t: 'RFC 8200: Internet Protocol, Version 6', u: 'https://www.rfc-editor.org/rfc/rfc8200.html' },
+  'rfc1918': { t: 'RFC 1918: Address Allocation for Private Internets', u: 'https://www.rfc-editor.org/rfc/rfc1918.html' },
+  'rfc9293': { t: 'RFC 9293: Transmission Control Protocol (TCP)', u: 'https://www.rfc-editor.org/rfc/rfc9293.html' },
+  'rfc768':  { t: 'RFC 768: User Datagram Protocol (UDP)', u: 'https://www.rfc-editor.org/rfc/rfc768.html' },
+  'rfc1122': { t: 'RFC 1122: Requirements for Internet Hosts, Communication Layers', u: 'https://www.rfc-editor.org/rfc/rfc1122.html' },
+  'iana-ports': { t: 'IANA Service Name and Transport Protocol Port Number Registry', u: 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml' },
+  'wireshark': { t: 'Wireshark User Guide', u: 'https://www.wireshark.org/docs/wsug_html_chunked/' },
+  'man-ip':  { t: 'ip(8): show and manipulate routing, network devices and tunnels', u: 'https://man7.org/linux/man-pages/man8/ip.8.html' },
+  'traceroute-man': { t: 'traceroute(8): print the route packets take to a network host', u: 'https://man7.org/linux/man-pages/man8/traceroute.8.html' },
+  'tcpdump': { t: 'tcpdump(1): dump traffic on a network', u: 'https://www.tcpdump.org/manpages/tcpdump.1.html' },
   'ostep':        { t: 'Operating Systems: Three Easy Pieces (Remzi & Andrea Arpaci-Dusseau)', u: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' },
   'ostep-intro':  { t: 'OSTEP ch. 2: Introduction to Operating Systems', u: 'https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf' },
   'ostep-cpu':    { t: 'OSTEP ch. 4: The Abstraction: The Process', u: 'https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf' },

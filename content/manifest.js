@@ -90,6 +90,9 @@ window.KS_MANIFEST = [
  {id:'ch30', n:30, track:'foundations', lessons:6, sims:[],
   title:{en:'Certifications and the Road In', ar:'الشهادات وطريق الدخول'},
   blurb:{en:'What a certification proves and what it does not, A+ as the hardware foundation, Network+ and subnetting, the practical Linux certificates, Security+ and what follows, and what to build before the first application.', ar:'ما تثبته الشهادة وما لا تثبته، وA+ كأساس للعتاد، وNetwork+ والتقسيم الفرعي، وشهادات لينكس العملية، وSecurity+ وما بعدها، وما تبنيه قبل أول تقديم.'}},
+ {id:'ch31', n:31, track:'net', lessons:6, sims:[],
+  title:{en:'What a Network Is', ar:'ما هي الشبكة'},
+  blurb:{en:'Two hosts and a medium, the same data under four names, local against remote, speed and latency and loss as three different things, the two models, and how to map a network you have never seen.', ar:'مضيفان ووسط، والبيانات نفسها بأربعة أسماء، والمحلي مقابل البعيد، والسرعة والكمون والفقد كثلاثة أشياء مختلفة، والنموذجان، وكيف ترسم شبكة لم ترها.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
