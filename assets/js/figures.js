@@ -1331,6 +1331,29 @@ dynroute: {
   }
 },
 
+ipv6: {
+  cap: {
+    en: 'One address on one plinth: eight groups of four hex digits, a run of zeros folded into a double colon, and a prefix that says which half is the network.',
+    ar: 'عنوان واحد على قاعدة: ثماني مجموعات من أربعة أرقام ست عشرية، ومجموعة أصفار طويت إلى نقطتين مزدوجتين، وبادئة تقول أي نصف هو الشبكة.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('ONE ADDRESS', 'عنوان واحد'));
+    var mats = ['paper', 'paper', 'gold', 'gold', 'teal', 'teal', 'violet', 'violet'];
+    var i, x;
+    for (i = 0; i < 8; i++) {
+      x = -210 + i * 52;
+      s += iso.box(x, -110, 16, 42, 120, 26, mats[i]);
+    }
+    s += iso.label(-189, 20, 46, t('2001', '2001'), { dx: 0, dy: 20, s: 10 });
+    s += iso.label(-33, 20, 46, t(':', ':'), { dx: 0, dy: 20, s: 12 });
+    s += iso.box(-60, -40, 70, 150, 90, 22, 'graphite');
+    s += iso.faceText(15, 5, 92, t('::', '::'), { s: 15, light: true });
+    s += iso.label(15, 50, 96, t('a run of zeros, once', 'مجموعة أصفار، مرة واحدة'), { dx: 0, dy: -22, s: 11 });
+    s += iso.label(150, -160, 40, t('prefix 64', 'بادئة 64'), { dx: 0, dy: -14, s: 11.5 });
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
