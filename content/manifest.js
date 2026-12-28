@@ -96,6 +96,9 @@ window.KS_MANIFEST = [
  {id:'ch32', n:32, track:'net', lessons:6, sims:[],
   title:{en:'Ethernet, Frames and Switches', ar:'إيثرنت والإطارات والمبدّلات'},
   blurb:{en:'The frame on the wire, hardware addresses and what their bits mean, what a switch actually does, loops and the protocol that stops them, ARP, and reading a capture instead of guessing.', ar:'الإطار على السلك، والعناوين المادية ومعاني بتاتها، وما يفعله المبدّل فعلًا، والحلقات والبروتوكول الذي يوقفها، وARP، وقراءة التقاط بدل التخمين.'}},
+ {id:'ch33', n:33, track:'net', lessons:6, sims:[],
+  title:{en:'IP Addresses and Subnets', ar:'عناوين IP والشبكات الفرعية'},
+  blurb:{en:'An address is two things at once, reading a mask and doing the arithmetic, private ranges and why everyone can use the same numbers, the gateway and the first hop, IPv6 in the time you need to be useful, and the three commands that answer most address faults.', ar:'العنوان شيئان في وقت واحد، وقراءة القناع وإجراء الحساب، والنطاقات الخاصة ولماذا يستخدم الجميع الأرقام نفسها، والبوابة والقفزة الأولى، وIPv6 في الوقت الذي تحتاجه لتكون مفيدًا، والأوامر الثلاثة التي تحل معظم أعطال العناوين.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
