@@ -1,0 +1,662 @@
+/* Kernelography — chapter illustrations.
+   Each chapter gets one isometric scene: the objects of the mechanism drawn as
+   physical hardware on a plinth, with the labels sitting on the objects. */
+(function () {
+'use strict';
+var Iso = window.KS.Iso;
+var esc = window.KS.isoEsc;
+
+function scene(uid, aria, fn) {
+  var iso = new Iso(uid, 358, 292);
+  return iso.svg(720, 500, fn(iso), aria);
+}
+function plinth(iso, cx, cy, w, d, label, mat) {
+  var x = cx - w / 2, y = cy - d / 2;
+  var s = iso.shadow(x, y, w, d, { spread: 1.08 });
+  s += iso.box(x, y, 0, w, d, 16, mat || 'wood');
+  if (label) s += iso.faceText(cx, y + d, 8, label, { m: 'up', s: 11 });
+  return s;
+}
+
+var FIGS = {
+
+/* ---------- 1. what an operating system is ---------- */
+ch01: {
+  cap: {
+    en: 'Three layers on one plinth. Programs sit in user mode on top, the kernel owns the middle layer, and only the kernel is allowed to touch the hardware below.',
+    ar: 'ثلاث طبقات على قاعدة واحدة: البرامج في وضع المستخدم في الأعلى، والنواة تملك الطبقة الوسطى، وهي وحدها المسموح لها بلمس العتاد في الأسفل.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 380, 380, t('SYSTEM', 'النظام'));
+    s += iso.box(-132, -132, 20, 264, 264, 34, 'metal');
+    s += iso.topPlate(-114, -114, 54.6, 228, 228, 'graphite');
+    s += iso.faceText(0, 132, 37, t('hardware', 'العتاد'), { s: 15, ink: true });
+    s += iso.box(-108, -108, 72, 216, 216, 28, 'amber');
+    s += iso.topPlate(-92, -92, 100.6, 184, 184, 'gold');
+    s += iso.faceText(0, 108, 86, t('kernel', 'النواة'), { s: 16, ink: true });
+    s += iso.box(-76, -76, 122, 152, 152, 24, 'blue');
+    s += iso.topPlate(-56, -56, 146.6, 112, 112, 'teal');
+    s += iso.faceText(0, 76, 134, t('user programs', 'برامج المستخدم'), { s: 12.5, ink: true });
+    s += iso.box(-44, -40, 147, 26, 26, 12, 'paper');
+    s += iso.box(-12, -40, 147, 26, 26, 12, 'paper');
+    s += iso.box(-44, -8, 147, 26, 26, 12, 'paper');
+    s += iso.arrow([62, 62, 122], [62, 62, 100], 'blue');
+    s += iso.arrow([62, 62, 100], [62, 62, 122], 'amber');
+    s += iso.pill(600, 150, t('system call', 'نداء النظام'), { w: 106 });
+    s += iso.sarrow(560, 152, 470, 168, 'blue', true);
+    s += iso.pill(112, 96, t('ring 3', 'الحلقة 3'), { w: 66, h: 20, s: 11 });
+    s += iso.sarrow(150, 96, 236, 116, 'teal', true);
+    s += iso.pill(112, 210, t('ring 0', 'الحلقة 0'), { w: 66, h: 20, s: 11 });
+    s += iso.sarrow(150, 210, 250, 186, 'gold', true);
+    return s;
+  }
+},
+
+/* ---------- 2. processes and threads ---------- */
+ch02: {
+  cap: {
+    en: 'A process is a stack of segments on the plinth. Two threads in the same process share the code, data and heap plates and get a stack of their own.',
+    ar: 'العملية رصة من المقاطع على القاعدة. الخيطان في العملية نفسها يشتركان في ألواح الكود والبيانات والكومة، ولكل منهما مكدس خاص.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 400, 200, t('PROCESSES', 'العمليات'));
+    function proc(cx, threads) {
+      var g = '';
+      g += iso.box(cx - 78, -58, 16, 156, 116, 7, 'graphite');
+      var plates = [['code', 'teal'], ['data', 'green'], ['heap', 'amber'], ['stack', 'blue']];
+      plates.forEach(function (p, i) {
+        g += iso.box(cx - 70, -50, 26 + i * 13, 140, 100, 10, p[1]);
+      });
+      for (var f = 0; f < 3; f++) g += iso.box(cx - 62, -42 + f * 18, 74.4, 124, 9, 1.2, 'graphite');
+      if (threads) {
+        g += iso.box(cx - 26, -18, 74, 12, 12, 44, 'blue');
+        g += iso.box(cx + 12, -18, 74, 12, 12, 44, 'blue');
+        g += iso.topPlate(cx - 27, -19, 118.4, 14, 14, 'teal');
+        g += iso.topPlate(cx + 11, -19, 118.4, 14, 14, 'teal');
+      }
+      return g;
+    }
+    s += proc(-100, false);
+    s += proc(100, true);
+    var marks = [['stack', 'المكدس', 69, -34], ['heap', 'الكومة', 56, -12], ['data', 'البيانات', 43, 12], ['code', 'الكود', 30, 34]];
+    marks.forEach(function (m) {
+      s += iso.label(-178, -50, m[2], t(m[0], m[1]), { dx: -62, dy: m[3], a: 'end', leader: true, s: 12 });
+    });
+    s += iso.label(100, -18, 122, t('2 threads, 2 stacks', 'خيطان ومكدسان'), { dx: 0, dy: -16, s: 11.5, c: 'dim' });
+    s += iso.label(100, 58, 16, t('one PCB each', 'PCB لكل عملية'), { dx: 0, dy: 30, s: 11.5, c: 'dim' });
+    return s;
+  }
+},
+
+/* ---------- 3. CPU scheduling ---------- */
+ch03: {
+  cap: {
+    en: 'A ready queue feeding one CPU. The scheduler takes the process at the head, runs it for a quantum, and puts it back or blocks it.',
+    ar: 'طابور جاهزية يغذّي معالجًا واحدًا. يأخذ المجدول العملية في المقدمة، ويشغّلها لشريحة زمنية، ثم يعيدها أو يحجبها.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 350, 250, t('SCHEDULER', 'المجدول'));
+    s += iso.box(-170, -80, 16, 196, 46, 10, 'graphite');
+    s += iso.faceText(-72, -34, 21, t('ready queue', 'طابور الجاهزية'), { s: 10.5 });
+    for (var i = 0; i < 4; i++) s += iso.box(-160 + i * 46, -74, 26, 34, 34, 30, i === 0 ? 'amber' : 'paper');
+    s += iso.box(-170, 22, 16, 196, 46, 10, 'graphite');
+    s += iso.faceText(-72, 68, 21, t('wait queue', 'طابور الانتظار'), { s: 10.5 });
+    s += iso.box(-160, 28, 26, 34, 34, 30, 'blue');
+    s += iso.box(-114, 28, 26, 34, 34, 30, 'blue');
+    s += iso.box(70, -60, 16, 110, 110, 58, 'metal');
+    s += iso.box(84, -46, 74, 82, 82, 8, 'amber');
+    s += iso.faceText(125, 50, 46, 'CPU', { s: 15 });
+    s += iso.arrow([-24, -57, 60], [66, -57, 46], 'amber');
+    s += iso.label(20, -57, 74, t('dispatch', 'إرسال'), { dx: 0, dy: -20, c: 'mono', s: 11 });
+    s += iso.arrow([120, 56, 30], [120, 96, 30], 'blue', { dash: true });
+    s += iso.label(120, 100, 30, t('block on I/O', 'حجب على الإدخال'), { dx: 0, dy: 18, c: 'mono', s: 11 });
+    s += iso.label(-160, -74, 58, t('one quantum = 2 ticks', 'شريحة واحدة = دورتان'), { dx: 26, dy: -30, a: 'start', c: 'dim', s: 11, leader: true });
+    return s;
+  }
+},
+
+/* ---------- 6. virtual memory ---------- */
+ch06: {
+  cap: {
+    en: 'Each level of the page table is a slab, and the walk follows one highlighted entry at a time from the virtual address down to a physical frame.',
+    ar: 'كل مستوى من جدول الصفحات لوح، والمشي يتبع مدخلًا واحدًا مضاءً في كل مرة من العنوان الافتراضي حتى إطار فعلي.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('PAGE TABLES', 'جداول الصفحات'));
+    function table(x, y, z, w, d, label, hi) {
+      var g = iso.box(x, y, z, w, d, 12, 'graphite');
+      g += iso.topPlate(x + 7, y + 7, z + 12.4, w - 14, d - 14, 'metal');
+      var cw = (w - 26) / 3, cd = (d - 26) / 3;
+      for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
+        var on = (i === hi[0] && j === hi[1]);
+        g += iso.topPlate(x + 13 + i * cw, y + 13 + j * cd, z + 13, cw - 5, cd - 5, on ? 'amber' : 'graphite');
+      }
+      g += iso.faceText(x + w / 2, y + d, z + 6, label, { s: 11.5, light: true });
+      return g;
+    }
+    s += table(-190, -120, 20, 155, 155, 'PML4', [1, 1]);
+    s += table(-72, -84, 74, 128, 128, 'PDPT', [2, 0]);
+    s += table(30, -46, 122, 108, 108, 'PD', [0, 2]);
+    s += iso.label(-190, -120, 34, 'PML4', { dx: -16, dy: -14, a: 'end', c: 'mono', s: 11.5 });
+    s += iso.label(-72, -84, 88, 'PDPT', { dx: 0, dy: -30, c: 'mono', s: 11.5 });
+    s += iso.label(30, -46, 136, 'PD', { dx: 34, dy: -22, a: 'start', c: 'mono', s: 11.5 });
+    s += iso.box(70, 60, 16, 140, 105, 14, 'graphite');
+    for (var i = 0; i < 3; i++) for (var j = 0; j < 2; j++) {
+      s += iso.topPlate(80 + i * 43, 70 + j * 46, 30.6, 36, 40, (i === 1 && j === 0) ? 'amber' : 'metal');
+    }
+    s += iso.label(140, 165, 30, t('physical frame', 'إطار فعلي'), { dx: 46, dy: 30, a: 'start', s: 11.5, leader: true });
+    s += iso.box(-205, 30, 44, 50, 36, 7, 'blue');
+    s += iso.box(-152, 30, 44, 50, 36, 7, 'green');
+    s += iso.box(-99, 30, 44, 50, 36, 7, 'amber');
+    s += iso.label(-180, 30, 51, 'L1', { dx: 0, dy: -14, s: 11, c: 'mono' });
+    s += iso.label(-127, 30, 51, 'L2', { dx: 0, dy: -14, s: 11, c: 'mono' });
+    s += iso.label(-74, 30, 51, 'off', { dx: 0, dy: -14, s: 11, c: 'mono' });
+    s += iso.label(-152, 66, 44, t('virtual address', 'العنوان الافتراضي'), { dx: 0, dy: 26, s: 11.5, c: 'dim' });
+    s += iso.arrow([-140, 30, 51], [-130, -60, 26], 'amber');
+    s += iso.arrow([-100, -100, 32], [-96, -80, 66], 'amber');
+    s += iso.arrow([20, -60, 78], [40, -50, 110], 'amber');
+    s += iso.arrow([110, 45, 122], [120, 80, 32], 'amber');
+    s += iso.label(-140, -120, 40, t('one entry per level', 'مدخل واحد لكل مستوى'), { dx: -30, dy: -18, s: 11, c: 'dim' });
+    return s;
+  }
+},
+
+/* ---------- 15. cache ---------- */
+ch15: {
+  cap: {
+    en: 'A cache drawn as a tray of cells: four ways across, one set per row. The address picks the set, the tag picks the way, and the offset picks the byte.',
+    ar: 'الذاكرة المخبئية صينية خلايا: أربع طرق عرضًا، ومجموعة في كل صف. يختار العنوان المجموعة، ويختار الوسم الطريقة، وتختار الإزاحة البايت.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 450, 290, t('CACHE', 'الذاكرة المخبئية'));
+    s += iso.box(-180, -110, 16, 280, 210, 12, 'graphite');
+    var cw = 58, cd = 44;
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) {
+      var onSet = (r === 2), onWay = (r === 2 && c === 1);
+      s += iso.box(-170 + c * (cw + 5), -100 + r * (cd + 5), 28, cw, cd, 15, onWay ? 'gold' : onSet ? 'amber' : 'metal');
+    }
+    s += iso.label(-170, -100, 44, t('one set', 'مجموعة واحدة'), { dx: -14, dy: 44, a: 'end', s: 11.5, leader: true });
+    s += iso.label(20, 60, 50, t('4 ways', '٤ طرق'), { dx: 30, dy: 40, s: 11.5, leader: true });
+    s += iso.label(-112, 40, 44, t('one line', 'سطر واحد'), { dx: 0, dy: 40, s: 11, c: 'dim', leader: true });
+    s += iso.box(-190, -150, 130, 56, 34, 6, 'blue');
+    s += iso.box(-128, -150, 130, 56, 34, 6, 'green');
+    s += iso.box(-66, -150, 130, 56, 34, 6, 'amber');
+    s += iso.label(-162, -150, 136, 'tag', { dx: -14, dy: -20, a: 'end', s: 11, c: 'mono' });
+    s += iso.label(-100, -150, 136, 'set', { dx: 0, dy: -22, s: 11, c: 'mono' });
+    s += iso.label(-38, -150, 136, 'offset', { dx: 16, dy: -20, a: 'start', s: 11, c: 'mono' });
+    s += iso.pill(120, 128, t('the address', 'العنوان'), { w: 92, h: 22, s: 11.5 });
+    s += iso.arrow([-80, -140, 126], [-70, -110, 40], 'amber');
+    s += iso.label(60, -100, 44, t('hit: tag matches', 'إصابة: الوسم مطابق'), { dx: 40, dy: -10, a: 'start', s: 11.5, leader: true });
+    return s;
+  }
+},
+
+/* ---------- 16. DRAM and the MMU ---------- */
+ch16: {
+  cap: {
+    en: 'A DIMM standing in its socket: two ranks of DRAM chips on one board, contacts along the bottom edge, and the row buffer inside each chip doing the real work.',
+    ar: 'شريحة ذاكرة قائمة في مقبسها: صفّان من رقائق DRAM على لوح واحد، وتماسات على الحافة السفلى، ومخزن الصف داخل كل رقاقة هو ما يعمل فعلًا.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 240, t('MEMORY', 'الذاكرة'));
+    s += iso.box(-160, -40, 16, 320, 84, 18, 'graphite');
+    s += iso.faceText(0, 44, 25, t('socket', 'المقبس'), { s: 11.5, light: true });
+    s += iso.box(-150, -26, 34, 300, 14, 160, 'pcb');
+    s += iso.faceText(0, -12, 52, 'DIMM', { s: 17, light: true });
+    s += iso.box(-150, -12, 34, 300, 5, 14, 'gold');
+    for (var i = 0; i < 4; i++) {
+      s += iso.box(-134 + i * 72, -12, 74, 52, 7, 34, 'graphite');
+      s += iso.box(-134 + i * 72, -12, 120, 52, 7, 34, 'graphite');
+    }
+    s += iso.label(-96, -26, 196, t('rank 0', 'الصف 0'), { dx: -6, dy: -14, s: 11.5 });
+    s += iso.label(120, -26, 196, t('rank 1', 'الصف 1'), { dx: 6, dy: -14, s: 11.5 });
+    s += iso.label(-150, -12, 41, t('contacts', 'التماسات'), { dx: -34, dy: 22, a: 'end', s: 11, c: 'dim', leader: true });
+    s += iso.label(-134, -5, 137, t('DRAM chips', 'رقائق DRAM'), { dx: -54, dy: -26, a: 'end', s: 11, c: 'dim', leader: true });
+    s += iso.label(150, -26, 34, t('one rank = 64 bits wide', 'الصف الواحد = ٦٤ بت عرضًا'), { dx: 62, dy: 46, a: 'start', s: 11, c: 'dim', leader: true });
+    return s;
+  }
+},
+
+/* ---------- 4. concurrency ---------- */
+ch04: {
+  cap: {
+    en: 'Two cores, one counter. Each does read, add, write, and without a lock the two sequences interleave and one increment disappears.',
+    ar: 'نواتان وعدّاد واحد. كل نواة تقرأ وتجمع وتكتب، وبدون قفل تتشابك المتتاليتان فيضيع تحديث.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 400, 250, t('TWO THREADS, ONE COUNTER', 'خيطان وعدّاد واحد'));
+    s += iso.box(-160, -50, 16, 96, 96, 48, 'metal');
+    s += iso.topPlate(-148, -38, 64.6, 72, 72, 'graphite');
+    s += iso.box(64, -50, 16, 96, 96, 48, 'metal');
+    s += iso.topPlate(76, -38, 64.6, 72, 72, 'graphite');
+    s += iso.box(-38, -22, 16, 76, 76, 26, 'amber');
+    s += iso.arrow([-62, -2, 62], [-20, -2, 46], 'amber');
+    s += iso.arrow([64, -2, 62], [22, -2, 46], 'blue');
+    s += iso.label(-112, -50, 68, t('thread 1', 'الخيط 1'), { dx: 0, dy: -14, s: 11.5 });
+    s += iso.label(112, -50, 68, t('thread 2', 'الخيط 2'), { dx: 0, dy: -14, s: 11.5 });
+    s += iso.label(0, 54, 42, 'ctr = 1', { dx: 0, dy: 30, mono: true, s: 12 });
+    s += iso.box(-40, 92, 16, 80, 44, 22, 'gold');
+    s += iso.label(0, 136, 27, t('mutex', 'قفل'), { dx: 0, dy: 26, s: 11.5 });
+    s += iso.label(-118, 100, 26, t('lost update: both read 0', 'تحديث ضائع: كلاهما قرأ 0'), { dx: 0, dy: 30, s: 11.5, c: 'dim' });
+    return s;
+  }
+},
+
+/* ---------- 5. deadlock ---------- */
+ch05: {
+  cap: {
+    en: 'Four objects on one plinth: two processes, two resources, and a ring of waits. The cycle is the deadlock.',
+    ar: 'أربعة أجسام على قاعدة: عمليتان وموردان وحلقة انتظار. الدورة هي الجمود.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 400, 300, t('DEADLOCK', 'الجمود التام'));
+    s += iso.box(-150, -110, 16, 96, 96, 54, 'amber');
+    s += iso.box(54, -110, 16, 96, 96, 54, 'blue');
+    s += iso.box(54, 20, 16, 96, 96, 40, 'metal');
+    s += iso.box(-150, 20, 16, 96, 96, 40, 'metal');
+    s += iso.label(-102, -110, 76, 'P1', { dx: 0, dy: -14, mono: true, s: 13 });
+    s += iso.label(102, -110, 76, 'P2', { dx: 0, dy: -14, mono: true, s: 13 });
+    s += iso.label(102, 116, 62, 'R2', { dx: 0, dy: 24, mono: true, s: 13 });
+    s += iso.label(-102, 116, 62, 'R1', { dx: 0, dy: 24, mono: true, s: 13 });
+    s += iso.arrow([-102, -14, 60], [-102, 20, 52], 'green');
+    s += iso.arrow([-54, 68, 52], [54, 68, 52], 'red', { dash: true });
+    s += iso.arrow([102, 20, 60], [102, -14, 60], 'green');
+    s += iso.arrow([54, -14, 60], [-54, -14, 60], 'red', { dash: true });
+    s += iso.pill(360, 200, t('circular wait', 'انتظار دائري'), { w: 116, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 7. file systems ---------- */
+ch07: {
+  cap: {
+    en: 'The directory slab holds names, the inode slab holds the pointers, and the data blocks sit behind it. Everything a file is, is those three.',
+    ar: 'لوح المجلد يحمل الأسماء، ولوح inode يحمل المؤشرات، وكتل البيانات خلفه. الملف هو هذه الثلاثة.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 430, 280, t('FILE SYSTEM', 'نظام الملفات'));
+    s += iso.box(-190, -60, 16, 120, 150, 14, 'graphite');
+    for (var i = 0; i < 3; i++) s += iso.topPlate(-182, -50 + i * 46, 30.6, 104, 38, 'metal');
+    s += iso.label(-130, -60, 34, t('directory', 'المجلد'), { dx: -8, dy: -26, s: 11.5 });
+    s += iso.box(-40, -60, 16, 130, 150, 16, 'graphite');
+    s += iso.topPlate(-30, -50, 32.6, 110, 130, 'gold');
+    s += iso.label(25, -60, 36, t('inode', 'inode'), { dx: 0, dy: -26, s: 11.5 });
+    for (var j = 0; j < 4; j++) s += iso.box(120 + j * 52, -20, 16, 40, 40, 30, j < 3 ? 'teal' : 'metal');
+    s += iso.label(196, -20, 50, t('data blocks', 'كتل البيانات'), { dx: 0, dy: -22, s: 11.5 });
+    s += iso.arrow([-70, 15, 30], [-44, 15, 32], 'amber');
+    s += iso.arrow([90, 15, 32], [116, 0, 30], 'amber');
+    s += iso.box(-190, 110, 16, 300, 34, 12, 'pcb');
+    s += iso.faceText(-40, 144, 22, t('journal: begin, inode, bitmap, commit', 'السجل: بداية، inode، خريطة، التزام'), { s: 11, light: true });
+    return s;
+  }
+},
+
+/* ---------- 8. I/O ---------- */
+ch08: {
+  cap: {
+    en: 'A device card on the plinth, a ring of descriptors in memory, and two arrows: one command out by register write, one completion back as an interrupt.',
+    ar: 'بطاقة جهاز على القاعدة، وحلقة واصفات في الذاكرة، وسهمان: أمر يخرج بكتابة سجل، وإتمام يعود كمقاطعة.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 430, 260, t('DEVICE I/O', 'إدخال وإخراج'));
+    s += iso.box(-190, -70, 16, 140, 120, 10, 'pcb');
+    s += iso.box(-176, -56, 26, 60, 50, 18, 'graphite');
+    s += iso.box(-104, -56, 26, 40, 50, 14, 'graphite');
+    s += iso.label(-120, -70, 40, t('device', 'الجهاز'), { dx: -10, dy: -20, s: 11.5 });
+    s += iso.box(30, -50, 16, 150, 90, 12, 'graphite');
+    s += iso.topPlate(40, -40, 28.6, 130, 70, 'metal');
+    s += iso.label(105, -50, 32, t('memory: descriptor ring', 'الذاكرة: حلقة الواصفات'), { dx: 0, dy: -20, s: 11.5 });
+    for (var i = 0; i < 4; i++) s += iso.box(44 + i * 32, -30, 29, 24, 24, 12, i === 0 ? 'amber' : 'paper');
+    s += iso.arrow([-40, -20, 34], [26, -20, 34], 'amber');
+    s += iso.arrow([60, 20, 40], [-40, 40, 46], 'red', { dash: true });
+    s += iso.pill(360, 330, t('interrupt: done', 'مقاطعة: انتهى'), { w: 128, h: 24 });
+    s += iso.label(105, 20, 24, t('DMA writes straight to memory', 'DMA يكتب مباشرة في الذاكرة'), { dx: 0, dy: 34, s: 11, c: 'dim' });
+    return s;
+  }
+},
+
+/* ---------- 9. system calls ---------- */
+ch09: {
+  cap: {
+    en: 'A call becomes a trap: arguments in registers, the syscall instruction, a table lookup in the kernel, and a return value in rax.',
+    ar: 'النداء يصبح مقاطعة: الوسائط في السجلات، وتعليمة syscall، وبحث في جدول داخل النواة، وقيمة عائدة في rax.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 400, 250, t('SYSTEM CALL', 'نداء النظام'));
+    s += iso.box(-140, -80, 62, 280, 150, 20, 'blue');
+    s += iso.faceText(0, 70, 72, t('user code', 'كود المستخدم'), { s: 13, ink: true });
+    s += iso.box(-140, -80, 16, 280, 150, 34, 'amber');
+    s += iso.faceText(0, 70, 33, t('kernel', 'النواة'), { s: 13, ink: true });
+    s += iso.box(-110, 44, 100, 220, 26, 26, 'graphite');
+    s += iso.label(0, 70, 113, t('trap gate', 'بوابة المقاطعة'), { dx: 0, dy: -18, s: 11.5, light: true });
+    for (var i = 0; i < 4; i++) s += iso.box(-96 + i * 56, 20, 40, 44, 18, 14, i === 0 ? 'gold' : 'paper');
+    s += iso.label(0, 38, 56, 'rax rdi rsi rdx', { dx: 0, dy: -20, mono: true, s: 10.5, c: 'dim' });
+    s += iso.arrow([0, 60, 100], [0, 60, 68], 'blue');
+    s += iso.arrow([40, 60, 50], [40, 60, 100], 'amber');
+    s += iso.pill(600, 150, t('return value in rax', 'القيمة العائدة في rax'), { w: 150, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 10. IPC ---------- */
+ch10: {
+  cap: {
+    en: 'A pipe is a buffer the kernel owns: one process writes at the tail, the other reads at the head, and the kernel copies both ways.',
+    ar: 'الأنبوب مخزن تملكه النواة: عملية تكتب عند الذيل وأخرى تقرأ من الرأس، والنواة تنسخ في الاتجاهين.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 430, 240, t('PIPE', 'الأنبوب'));
+    s += iso.box(-190, -50, 16, 110, 110, 40, 'amber');
+    s += iso.box(80, -50, 16, 110, 110, 40, 'blue');
+    s += iso.label(-135, -50, 62, t('writer', 'الكاتب'), { dx: 0, dy: -14, s: 11.5 });
+    s += iso.label(135, -50, 62, t('reader', 'القارئ'), { dx: 0, dy: -14, s: 11.5 });
+    s += iso.box(-70, -18, 16, 140, 46, 30, 'graphite');
+    for (var i = 0; i < 4; i++) s += iso.box(-62 + i * 34, -12, 20, 26, 34, 22, i < 2 ? 'paper' : 'metal');
+    s += iso.arrow([-80, 5, 44], [-72, 5, 44], 'amber');
+    s += iso.arrow([72, 5, 44], [80, 5, 44], 'blue');
+    s += iso.label(0, 28, 52, t('kernel buffer', 'مخزن النواة'), { dx: 0, dy: 30, s: 11.5 });
+    s += iso.pill(360, 350, t('head → tail: 2 copies, no shared memory', 'من الرأس إلى الذيل: نسختان بلا ذاكرة مشتركة'), { w: 300, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 11. containers ---------- */
+ch11: {
+  cap: {
+    en: 'Three containers on one kernel. Each crate is an ordinary process with namespaces and a cgroup wrapped around it, not a machine of its own.',
+    ar: 'ثلاث حاويات على نواة واحدة. كل صندوق عملية عادية يحيط بها فضاء أسماء ومجموعة تحكم، وليس آلة مستقلة.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 420, 250, t('CONTAINERS', 'الحاويات'));
+    s += iso.box(-170, -80, 16, 340, 170, 30, 'amber');
+    s += iso.faceText(0, 90, 31, t('one host kernel', 'نواة المضيف الواحدة'), { s: 13, ink: true });
+    for (var i = 0; i < 3; i++) {
+      var x = -150 + i * 108;
+      s += iso.box(x, -60, 50, 88, 88, 56, 'blue');
+      s += iso.topPlate(x + 10, -50, 106.6, 68, 68, 'teal');
+      s += iso.faceText(x + 44, 28, 78, ['web', 'db', 'cache'][i], { s: 12, ink: true });
+    }
+    s += iso.label(-106, -60, 122, 'pid · net · mnt', { dx: 0, dy: -16, mono: true, s: 10.5, c: 'dim' });
+    s += iso.label(2, -60, 122, 'pid · net · mnt', { dx: 0, dy: -16, mono: true, s: 10.5, c: 'dim' });
+    s += iso.label(110, -60, 122, 'pid · net · mnt', { dx: 0, dy: -16, mono: true, s: 10.5, c: 'dim' });
+    s += iso.pill(360, 350, t('no guest kernel, no emulated hardware', 'لا نواة ضيف ولا عتاد محاكى'), { w: 260, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 12. security model ---------- */
+ch12: {
+  cap: {
+    en: 'Every request passes the reference monitor before it reaches the object. The monitor is small, always invoked, and impossible to skip.',
+    ar: 'كل طلب يمر بالمراقب المرجعي قبل أن يصل إلى الهدف. المراقب صغير ويُستدعى دائمًا ولا يمكن تجاوزه.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 430, 240, t('REFERENCE MONITOR', 'المراقب المرجعي'));
+    s += iso.box(-190, -50, 16, 100, 100, 44, 'blue');
+    s += iso.label(-140, -50, 66, t('subject', 'الفاعل'), { dx: 0, dy: -14, s: 11.5 });
+    s += iso.box(-40, -40, 16, 34, 80, 70, 'gold');
+    s += iso.box(26, -40, 16, 34, 80, 70, 'gold');
+    s += iso.box(-40, -40, 86, 100, 80, 16, 'gold');
+    s += iso.label(10, -40, 118, t('policy', 'السياسة'), { dx: 0, dy: -16, s: 11.5 });
+    s += iso.box(120, -50, 16, 110, 110, 50, 'graphite');
+    s += iso.box(134, -36, 26, 82, 82, 12, 'gold');
+    s += iso.label(175, -50, 72, t('object', 'الهدف'), { dx: 0, dy: -14, s: 11.5, light: true });
+    s += iso.arrow([-88, 0, 40], [-44, 0, 40], 'blue');
+    s += iso.arrow([66, 0, 40], [116, 0, 40], 'green');
+    s += iso.pill(150, 300, t('allowed', 'مسموح'), { w: 86, h: 22, s: 11 });
+    s += iso.pill(560, 300, t('denied', 'مرفوض'), { w: 84, h: 22, s: 11 });
+    return s;
+  }
+},
+
+/* ---------- 13. digital logic ---------- */
+ch13: {
+  cap: {
+    en: 'Gates on a board, chips on a board, and one clock. The waveform is what turns combinational logic into a machine that steps.',
+    ar: 'بوابات على لوح، ورقائق على لوح، وساعة واحدة. الموجة هي ما يحوّل المنطق التوافقي إلى آلة تخطو.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 420, 250, t('LOGIC', 'المنطق'));
+    s += iso.box(-180, -70, 16, 260, 160, 10, 'pcb');
+    var chips = [[-160, -50, 70, 50], [-60, -50, 60, 50], [20, -50, 70, 50], [-160, 20, 90, 50], [-40, 20, 80, 50]];
+    chips.forEach(function (c) {
+      s += iso.box(c[0], c[1], 26, c[2], c[3], 16, 'graphite');
+      s += iso.topPlate(c[0] + 6, c[1] + 6, 42.6, c[2] - 12, c[3] - 12, 'metal');
+    });
+    for (var i = 0; i < 6; i++) s += iso.box(-150 + i * 22, 80, 26, 10, 8, 6, 'gold');
+    s += iso.label(-60, -70, 40, t('gates, adders, registers', 'بوابات وجوامع وسجلات'), { dx: 0, dy: -22, s: 11.5 });
+    s += iso.box(110, -60, 16, 90, 120, 12, 'graphite');
+    s += iso.topPlate(118, -52, 28.6, 74, 104, 'paper');
+    s += '<polyline class="clk" points="430,150 452,150 452,128 474,128 474,150 496,150 496,128 518,128 518,150 540,150 540,128 562,128 562,150 584,150"/>';
+    s += iso.pill(508, 172, 'CLK', { w: 56, h: 20, s: 11 });
+    s += iso.label(155, -60, 40, t('clock', 'الساعة'), { dx: 0, dy: -22, s: 11.5 });
+    return s;
+  }
+},
+
+/* ---------- 14. pipeline ---------- */
+ch14: {
+  cap: {
+    en: 'Five stations on one line. Each instruction is in a different station at the same time, and a hazard is a bubble that stops the line.',
+    ar: 'خمس محطات على خط واحد. كل تعليمة في محطة مختلفة في اللحظة نفسها، والمخاطرة فقاعة توقف الخط.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 230, t('PIPELINE', 'خط الأنابيب'));
+    s += iso.box(-200, -50, 16, 400, 90, 12, 'graphite');
+    var stages = ['IF', 'ID', 'EX', 'MEM', 'WB'];
+    for (var i = 0; i < 5; i++) {
+      var x = -186 + i * 78;
+      s += iso.box(x, -42, 28, 62, 74, 34, 'metal');
+      s += iso.topPlate(x + 6, -36, 62.6, 50, 62, 'graphite');
+      s += iso.faceText(x + 31, 32, 45, stages[i], { s: 13, light: true });
+    }
+    s += iso.box(-150, -30, 66, 34, 34, 26, 'amber');
+    s += iso.box(-72, -30, 66, 34, 34, 26, 'amber');
+    s += iso.box(6, -30, 66, 34, 34, 26, 'red');
+    s += iso.label(23, -30, 100, t('load-use stall', 'تعثر تحميل-استخدام'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.arrow([-200, 5, 20], [-160, 5, 20], 'amber');
+    s += iso.pill(560, 320, t('CPI = cycles / instructions', 'دورة/تعليمة = الدورات ÷ التعليمات'), { w: 260, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 17. interrupts, DMA, PCIe ---------- */
+ch17: {
+  cap: {
+    en: 'A card in a slot. Register writes go out over PCIe, DMA comes back into memory, and an interrupt tells the CPU the transfer finished.',
+    ar: 'بطاقة في مقبس. كتابات السجلات تخرج عبر PCIe، ويعود DMA إلى الذاكرة، وتخبر المقاطعة المعالج بانتهاء النقل.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 430, 250, t('PCIe', 'PCIe'));
+    s += iso.box(-200, -60, 16, 120, 120, 54, 'metal');
+    s += iso.topPlate(-188, -48, 70.6, 96, 96, 'graphite');
+    s += iso.label(-140, -60, 80, 'CPU', { dx: 0, dy: -14, mono: true, s: 13 });
+    s += iso.box(-50, -30, 16, 90, 80, 30, 'gold');
+    s += iso.label(-5, -30, 52, 'IOMMU', { dx: 0, dy: -14, s: 11.5, ink: true });
+    s += iso.box(60, -60, 16, 150, 120, 10, 'pcb');
+    s += iso.box(74, -46, 26, 56, 44, 16, 'graphite');
+    s += iso.box(140, -46, 26, 40, 44, 12, 'graphite');
+    s += iso.box(60, 60, 16, 150, 14, 12, 'gold');
+    s += iso.label(135, -60, 44, t('device', 'الجهاز'), { dx: 0, dy: -20, s: 11.5 });
+    s += iso.arrow([-56, -6, 34], [54, -6, 34], 'amber');
+    s += iso.arrow([135, -46, 44], [-96, -50, 60], 'red', { dash: true });
+    s += iso.pill(560, 330, t('MSI-X: the interrupt is a memory write', 'MSI-X: المقاطعة كتابة في الذاكرة'), { w: 300, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 18. storage ---------- */
+ch18: {
+  cap: {
+    en: 'A spinning drive and a flash stick on the same plinth. One waits for a head to arrive; the other answers from a queue of parallel requests.',
+    ar: 'قرص دوّار وشريحة فلاش على القاعدة نفسها: الأول ينتظر وصول الرأس، والثاني يجيب من طابور طلبات متوازية.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 450, 250, t('STORAGE', 'التخزين'));
+    s += iso.box(-200, -70, 16, 170, 170, 18, 'graphite');
+    for (var i = 0; i < 3; i++) s += iso.cyl(-115, 15, 34 + i * 13, 52, 7, 'metal');
+    s += iso.cyl(-115, 15, 34, 12, 46, 'graphite');
+    s += iso.box(-40, 40, 52, 90, 14, 10, 'metal');
+    s += iso.label(-115, -70, 44, t('platters', 'الأقراص'), { dx: -30, dy: -22, s: 11.5 });
+    s += iso.label(-30, 60, 66, t('head arm', 'ذراع الرأس'), { dx: 46, dy: -6, a: 'start', s: 11, c: 'dim' });
+    s += iso.box(40, -60, 16, 170, 70, 8, 'pcb');
+    for (var j = 0; j < 3; j++) s += iso.box(56 + j * 52, -50, 24, 40, 50, 12, 'graphite');
+    s += iso.box(40, -6, 16, 170, 10, 8, 'gold');
+    s += iso.label(125, -60, 44, t('NVMe: 64 queues, 64 K entries', 'NVMe: ٦٤ طابورًا و٦٤ ألف مدخل'), { dx: 0, dy: -20, s: 11 });
+    s += iso.pill(360, 400, t('10 ms of seek versus 100 µs of flash', '١٠ مللي ثانية بحثًا مقابل ١٠٠ ميكروثانية فلاشًا'), { w: 340, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 19. GPUs ---------- */
+ch19: {
+  cap: {
+    en: 'One card, many small cores. Each warp runs one instruction across 32 lanes, and the memory ladder decides whether they starve.',
+    ar: 'بطاقة واحدة وأنوية صغيرة كثيرة. كل حزمة تنفّذ تعليمة واحدة على ٣٢ مسارًا، وسلّم الذاكرة يحدد إن كانت ستجوع.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 430, 250, t('GPU', 'وحدة الرسوميات'));
+    s += iso.box(-190, -80, 16, 300, 190, 10, 'pcb');
+    for (var i = 0; i < 4; i++) for (var j = 0; j < 3; j++) {
+      s += iso.box(-176 + i * 72, -70 + j * 58, 26, 56, 44, 14, 'graphite');
+      s += iso.topPlate(-170 + i * 72, -64 + j * 58, 40.6, 44, 32, i === 1 && j === 1 ? 'amber' : 'metal');
+    }
+    s += iso.label(0, -80, 50, t('streaming multiprocessors', 'معالجات تدفقية متعددة'), { dx: 0, dy: -22, s: 11.5 });
+    for (var k = 0; k < 3; k++) s += iso.box(120, -40 + k * 40, 16, 60, 32, 20, 'violet');
+    s += iso.label(150, 60, 40, 'HBM', { dx: 34, dy: 16, a: 'start', mono: true, s: 11 });
+    s += iso.pill(360, 400, t('one instruction, 32 lanes', 'تعليمة واحدة و٣٢ مسارًا'), { w: 250, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 20. boot chain ---------- */
+ch20: {
+  cap: {
+    en: 'A staircase from reset to init. Each step verifies the next before handing over, and each measurement lands in a TPM register.',
+    ar: 'سلّم من إعادة الضبط إلى init. كل خطوة تتحقق من التالية قبل تسليم الأمر، وكل قياس يُسجَّل في سجل TPM.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 450, 240, t('BOOT CHAIN', 'سلسلة الإقلاع'));
+    var steps = [['reset', 'إعادة الضبط', 'metal'], ['UEFI', 'UEFI', 'amber'], ['boot', 'الإقلاع', 'gold'], ['kernel', 'النواة', 'blue'], ['init', 'init', 'green']];
+    steps.forEach(function (st, i) {
+      var x = -190 + i * 78;
+      var h = 24 + i * 22;
+      s += iso.box(x, -30, 16, 66, 90, h, st[2]);
+      s += iso.faceText(x + 33, 60, 16 + h / 2, t(st[0], st[1]), { s: 10.5, ink: i > 0 });
+      if (i < 4) s += iso.arrow([x + 70, 0, 16 + h + 6], [x + 76, 0, 16 + h + 12], 'amber');
+    });
+    s += iso.box(-190, 80, 16, 120, 60, 20, 'graphite');
+    s += iso.topPlate(-180, 90, 36.6, 100, 40, 'gold');
+    s += iso.label(-130, 140, 26, 'TPM', { dx: 0, dy: 26, mono: true, s: 11.5, light: true });
+    s += iso.label(60, -30, 120, t('each step measures the next', 'كل خطوة تقيس التالية'), { dx: 60, dy: -18, a: 'start', s: 11.5, c: 'dim', leader: true });
+    return s;
+  }
+},
+
+/* ---------- 21. observability ---------- */
+ch21: {
+  cap: {
+    en: 'A flame graph in three dimensions: width is time on the CPU, height is the call stack, and the widest bar at the bottom is where the work really is.',
+    ar: 'مخطط لهب في ثلاثة أبعاد: العرض هو الزمن على المعالج، والارتفاع هو مكدس الاستدعاء، وأعرض عمود في الأسفل هو مكان العمل الحقيقي.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 430, 240, t('PROFILE', 'التتبع'));
+    s += iso.box(-190, -40, 16, 380, 120, 18, 'amber');
+    s += iso.faceText(0, 80, 25, t('main — 2.4 s', 'main — ٢٫٤ ث'), { s: 11.5, ink: true });
+    s += iso.box(-170, -30, 40, 160, 90, 16, 'blue');
+    s += iso.box(-40, -30, 62, 150, 90, 16, 'green');
+    s += iso.box(120, -30, 84, 100, 90, 16, 'teal');
+    s += iso.box(-160, -20, 86, 130, 70, 14, 'violet');
+    s += iso.box(-30, -20, 106, 110, 70, 14, 'red');
+    s += iso.label(-90, -20, 126, 'read', { dx: -30, dy: -14, mono: true, s: 11 });
+    s += iso.label(30, -20, 126, 'write', { dx: 30, dy: -14, mono: true, s: 11 });
+    s += iso.label(170, -30, 106, 'submit_bio', { dx: 60, dy: -12, a: 'start', mono: true, s: 10.5, c: 'dim', leader: true });
+    s += iso.pill(360, 380, t('sample the stack, not the guess', 'خذ عينات من المكدس لا من التخمين'), { w: 300, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 22. memory safety ---------- */
+ch22: {
+  cap: {
+    en: 'One stack frame, bottom to top: the buffer, then the canary, then the saved frame pointer, then the return address an overflow would overwrite.',
+    ar: 'إطار مكدس واحد من الأسفل إلى الأعلى: المخزن، ثم الحارس، ثم مؤشر الإطار المحفوظ، ثم عنوان العودة الذي يطمسه الفيضان.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 380, 240, t('STACK FRAME', 'إطار المكدس'));
+    s += iso.box(-90, -50, 16, 180, 100, 46, 'blue');
+    s += iso.faceText(0, 50, 39, t('buffer[64]', 'المخزن ٦٤'), { s: 12, ink: true });
+    s += iso.box(-90, -50, 64, 180, 100, 10, 'gold');
+    s += iso.faceText(0, 50, 69, 'canary', { s: 11, ink: true });
+    s += iso.box(-90, -50, 76, 180, 100, 14, 'metal');
+    s += iso.faceText(0, 50, 83, 'saved rbp', { s: 11, ink: true });
+    s += iso.box(-90, -50, 92, 180, 100, 12, 'red');
+    s += iso.faceText(0, 50, 98, t('return address', 'عنوان العودة'), { s: 11.5, ink: true });
+    s += iso.arrow([-60, -50, 30], [-60, -50, 100], 'red');
+    s += iso.label(-60, -50, 110, t('overflow writes up', 'الفيضان يكتب صاعدًا'), { dx: -50, dy: -18, a: 'end', s: 11.5 });
+    s += iso.pill(360, 350, 'canary · NX · ASLR · CFI', { w: 250, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 23. hardening ---------- */
+ch23: {
+  cap: {
+    en: 'A syscall has to get through three gates before it touches anything: the seccomp filter, the LSM hooks, and the capability check.',
+    ar: 'على نداء النظام أن يعبر ثلاث بوابات قبل أن يلمس شيئًا: مرشح seccomp، وخطافات LSM، وفحص القدرات.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 430, 240, t('ATTACK SURFACE', 'سطح الهجوم'));
+    s += iso.box(-190, -50, 16, 90, 100, 46, 'blue');
+    s += iso.label(-145, -50, 68, t('syscall', 'نداء'), { dx: 0, dy: -14, s: 11.5 });
+    [[-70, 'seccomp'], [0, 'LSM'], [70, 'caps']].forEach(function (g, i) {
+      s += iso.box(g[0], -40, 16, 26, 80, 74, 'gold');
+      s += iso.label(g[0] + 13, -40, 96, g[1], { dx: 0, dy: -16, mono: true, s: 10.5 });
+    });
+    s += iso.box(140, -40, 16, 90, 90, 40, 'graphite');
+    s += iso.label(185, -40, 62, t('object', 'الهدف'), { dx: 0, dy: -14, s: 11, light: true });
+    s += iso.arrow([-96, 0, 40], [-78, 0, 40], 'blue');
+    s += iso.arrow([-44, 0, 40], [-4, 0, 40], 'green');
+    s += iso.arrow([26, 0, 40], [66, 0, 40], 'green');
+    s += iso.arrow([96, 0, 40], [136, 0, 40], 'green');
+    s += iso.arrow([-96, 60, 30], [-80, 60, 30], 'red', { dash: true });
+    s += iso.pill(120, 350, t('blocked: no capability', 'محجوب: لا قدرة'), { w: 190, h: 22, s: 11 });
+    return s;
+  }
+},
+
+/* ---------- 24. performance ---------- */
+ch24: {
+  cap: {
+    en: 'The latency ladder, drawn as stairs. Every step up is an order of magnitude, and knowing where your code sits on it is most of performance work.',
+    ar: 'سلّم الكمون مرسومًا كدرجات. كل درجة أعلى بمرتبة قدر، ومعرفة أين يقع كودك عليه هي معظم عمل الأداء.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 450, 240, t('LATENCY', 'الكمون'));
+    var steps = [['L1', '1 ns', 'teal', 16], ['L2', '4 ns', 'green', 30], ['L3', '20 ns', 'amber', 46], ['DRAM', '80 ns', 'violet', 62], ['SSD', '100 µs', 'blue', 84], ['disk', '10 ms', 'red', 104]];
+    steps.forEach(function (st, i) {
+      var x = -190 + i * 62;
+      s += iso.box(x, -30, 16, 56, 100, st[3], st[2]);
+      s += iso.label(x + 28, 70, 16 + st[3] + 4, st[0] + ' · ' + st[1], { dx: 0, dy: -12, s: 10.5 });
+    });
+    s += iso.pill(360, 400, t('measure, then change one thing', 'قِس، ثم غيّر شيئًا واحدًا'), { w: 300, h: 24 });
+    return s;
+  }
+},
+
+};
+
+window.KS.figures = {
+  ids: Object.keys(FIGS),
+  svg: function (id, lang) {
+    var f = FIGS[id]; if (!f) return '';
+    var t = function (en, ar) { return lang === 'ar' ? ar : en; };
+    var uid = id + (lang === 'ar' ? 'A' : 'E');
+    return scene(uid, lang === 'ar' ? f.cap.ar : f.cap.en, function (iso) { return f.draw(iso, t); });
+  },
+  caption: function (id, lang) {
+    var f = FIGS[id]; if (!f) return '';
+    return lang === 'ar' ? f.cap.ar : f.cap.en;
+  }
+};
+})();

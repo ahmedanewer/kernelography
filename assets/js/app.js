@@ -174,6 +174,14 @@ function doSearch(q) {
   box.hidden = false;
 }
 
+function figureFor(chId, lang, cls) {
+  if (!window.KS.figures) return '';
+  var svg = window.KS.figures.svg(chId, lang);
+  if (!svg) return '';
+  var cap = window.KS.figures.caption(chId, lang);
+  return '<figure class="' + cls + '">' + svg + (cap ? '<figcaption>' + esc(cap) + '</figcaption>' : '') + '</figure>';
+}
+
 /* ---------------- views ---------------- */
 function viewHome() {
   var totL = totalLessons();
@@ -205,6 +213,22 @@ function viewHome() {
   });
   html += '</div><p style="margin-top:14px"><a href="#/labs">' + (lang === 'ar' ? 'كل المحاكيات (' + SIMM.length + ')' : 'All ' + SIMM.length + ' simulations') + ' →</a></p></section>';
 
+  var figIds = (window.KS.figures && window.KS.figures.ids ? window.KS.figures.ids : []).filter(function (id) {
+    return window.KS.figures.svg(id, lang);
+  }).slice(0, 4);
+  if (figIds.length) {
+    html += '<h2 style="margin-top:38px">' + (lang === 'ar' ? 'كل فصل برسمه' : 'Every chapter, drawn') + '</h2>' +
+      '<p class="small" style="max-width:64ch;margin-top:-4px">' + (lang === 'ar'
+        ? 'كل مفهوم مرسوم كجهاز مادي على قاعدة: العمليات، وجداول الصفحات، والذاكرة المخبئية، والأقراص.'
+        : 'Each mechanism drawn as physical hardware on a plinth: processes, page tables, cache sets, drives.') + '</p><div class="fig-strip">';
+    figIds.forEach(function (id) {
+      var ch = chapterOf(id); if (!ch) return;
+      var m = MAN.filter(function (x) { return x.id === id; })[0] || { n: 0 };
+      html += '<a href="#/ch/' + id + '">' + window.KS.figures.svg(id, lang) +
+        '<span class="cap"><b>' + esc(pick(ch.title)) + '</b><span>' + String(m.n).padStart(2, '0') + '</span></span></a>';
+    });
+    html += '</div>';
+  }
   html += '<hr class="rule"><div class="track-grid">';
   TRACKS.forEach(function (tr) {
     var chs = chapters().filter(function (c) { return c.track === tr.id; });
@@ -236,6 +260,7 @@ function viewChapter(chId) {
     '<div class="ch-actions"><a class="btn primary" href="#/ch/' + c.id + '/l/' + c.lessons[0].id + '">' + (lang === 'ar' ? 'ابدأ الفصل' : 'Start chapter') + ' →</a>' +
     (c.sims && c.sims.length ? '<a class="btn" href="#/lab/' + c.sims[0] + '">' + esc(t('openLab')) + '</a>' : '') +
     '<a class="btn ghost" href="#/ch/' + c.id + '/quiz">' + esc(t('quiz')) + '</a></div></header>';
+  html += figureFor(c.id, lang, 'ch-figure');
 
   html += '<ol class="lesson-list">';
   c.lessons.forEach(function (l, i) {
@@ -285,6 +310,7 @@ function viewLesson(chId, lId) {
     '<button data-scene="toggle">' + (lang === 'ar' ? 'إيقاف' : 'Pause') + '</button>' +
     '<button data-scene="replay">' + (lang === 'ar' ? 'إعادة' : 'Replay') + '</button></div></div>' +
     '<div class="scene-body" id="sceneBody"></div><div class="scene-cap" id="sceneCap"></div></div></div>';
+  html += figureFor(c.id, lang, 'ch-figure lesson-figure');
 
   if (l.r && l.r.length) {
     html += '<section class="refs"><h3>' + esc(t('references')) + '</h3><ul>';
