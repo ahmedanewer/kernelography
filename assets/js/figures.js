@@ -1495,6 +1495,29 @@ etherchannel: {
   }
 },
 
+fhrp: {
+  cap: {
+    en: 'Two routers on the plinth sharing one address that neither of them owns. The hosts on the left point at that address, so the day one router dies nothing on the segment has to change.',
+    ar: 'موجّهان على القاعدة يتقاسمان عنوانًا لا يملكه أحدهما. والأجهزة على اليسار تشير إلى ذلك العنوان، فيوم يموت أحد الموجّهين لا يتغير شيء في المقطع.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('ONE ADDRESS', 'عنوان واحد'));
+    s += iso.box(-200, -60, 16, 90, 120, 40, 'paper');
+    s += iso.label(-155, 80, 60, t('the hosts', 'الأجهزة'), { dx: 0, dy: 18, s: 10.5 });
+    s += iso.box(-40, -120, 16, 110, 90, 52, 'teal');
+    s += iso.topPlate(-30, -110, 70, 90, 70, 'metal');
+    s += iso.label(15, -30, 78, t('active', 'عامل'), { dx: 0, dy: -20, s: 11 });
+    s += iso.box(-40, 30, 16, 110, 90, 52, 'graphite');
+    s += iso.topPlate(-30, 40, 70, 90, 70, 'metal');
+    s += iso.label(15, 120, 78, t('standby', 'مستعد'), { dx: 0, dy: 20, s: 11 });
+    s += iso.box(140, -30, 16, 90, 120, 34, 'gold');
+    s += iso.label(185, 90, 54, t('one virtual address', 'عنوان افتراضي واحد'), { dx: 0, dy: 20, s: 10.5 });
+    s += iso.arrow([-110, 0, 40], [-40, -60, 50], 'amber');
+    s += iso.arrow([-110, 0, 40], [-40, 60, 50], 'violet');
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
