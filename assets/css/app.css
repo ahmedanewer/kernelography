@@ -494,8 +494,12 @@ html[data-theme="light"]{
 .board-hero h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
 .board-grid{display:grid;gap:16px;margin-top:18px}
 @media(min-width:1020px){.board-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,.92fr);align-items:start}}
+.board-stage:active{cursor:grabbing}
+.board-stage canvas{display:block;touch-action:none}
 .board-stage{
   position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+  touch-action:none;cursor:grab;
   background:
     radial-gradient(120% 90% at 50% 6%, color-mix(in srgb, var(--accent-2) 9%, transparent), transparent 62%),
     linear-gradient(180deg, var(--panel), color-mix(in srgb, var(--panel) 55%, var(--bg)));

@@ -289,7 +289,7 @@ function mount(host, opts) {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.075;
-  controls.minDistance = 3;
+  controls.minDistance = 9;
   controls.maxDistance = 300;
   controls.minPolarAngle = 0.0001;
   controls.maxPolarAngle = Math.PI - 0.0001;
