@@ -8,7 +8,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const CYAN = 0x22d3ee, VIOLET = 0x8b5cf6, GOLD = 0xe0b45a;
 
 const PARTS = [
-  { id: 'pc', ch: 'ch31',
+  { id: 'pc', ch: 'ch33',
     t: { en: 'The host', ar: 'المضيف' },
     what: { en: 'A machine with one network interface, an address and a default gateway.',
             ar: 'جهاز بواجهة شبكة واحدة وعنوان وبوابة افتراضية.' },
@@ -18,7 +18,7 @@ const PARTS = [
            ar: 'معظم مكالمات انقطاع الشبكة سببها هذا الجهاز: قناع خاطئ أو عنوان قديم أو بوابة لا يصلها.' },
     fail: { en: 'One site fails and the rest work, or nothing works but the neighbour answers: mask, gateway or name resolution.',
             ar: 'موقع يفشل والباقي يعمل، أو لا شيء يعمل والجار يجيب: القناع أو البوابة أو تحليل الأسماء.' } },
-  { id: 'switch', ch: 'ch35',
+  { id: 'switch', ch: 'ch32',
     t: { en: 'The switch', ar: 'المبدّل' },
     what: { en: 'A box of ports that forwards frames inside one local network by hardware address.',
             ar: 'صندوق منافذ يمرر الإطارات داخل شبكة محلية واحدة بالعنوان المادي.' },
@@ -28,7 +28,7 @@ const PARTS = [
            ar: 'هو حد نطاق البث، فمنافذه تحدد من يسمع من دون موجّه.' },
     fail: { en: 'A loop that floods the network, one dead port, or a duplex mismatch that shows up as terrible speed for a few users.',
             ar: 'حلقة تغرق الشبكة، أو منفذ ميت، أو عدم تطابق في الاتجاه يظهر كسرعة سيئة لبعض المستخدمين.' } },
-  { id: 'router', ch: 'ch38',
+  { id: 'router', ch: 'ch34',
     t: { en: 'The router', ar: 'الموجّه' },
     what: { en: 'A device with an interface on each network it joins, and a table that says where to send each range of addresses.',
             ar: 'جهاز بواجهة على كل شبكة يصلها، وجدول يقول أين يرسل كل نطاق عناوين.' },
@@ -62,7 +62,7 @@ const NODES = {
 const LINKS = [['pc', 'switch'], ['printer', 'switch'], ['switch', 'router'], ['router', 'cloud']];
 
 const MODES = [
-  { id: 'switch', ch: 'ch35', short: { en: 'Switch', ar: 'المبدّل' },
+  { id: 'switch', ch: 'ch32', short: { en: 'Switch', ar: 'المبدّل' },
     t: { en: 'A frame crosses a switch', ar: 'إطار يعبر مبدّلًا' },
     steps: [
       { d: { en: 'The host has a frame for an address it has not talked to before. It sends it out of its one interface.',
@@ -74,7 +74,7 @@ const MODES = [
       { d: { en: 'If the address is not known, the frame is flooded out of every port except the one it came in on. That is a broadcast domain.',
              ar: 'وإن لم يكن معروفًا يُغرق الإطار من كل منفذ إلا الذي جاء منه، وهذا هو نطاق البث.' }, path: ['switch', 'printer'], kind: 'frame' }
     ] },
-  { id: 'encap', ch: 'ch33', short: { en: 'Encapsulation', ar: 'التغليف' },
+  { id: 'encap', ch: 'ch31', short: { en: 'Encapsulation', ar: 'التغليف' },
     t: { en: 'A message becomes a frame', ar: 'رسالة تصبح إطارًا' },
     steps: [
       { d: { en: 'The application hands down a message: a request for one page.',
@@ -88,7 +88,7 @@ const MODES = [
       { d: { en: 'At the far end the headers come off in the reverse order, and the application receives exactly the message that was sent.',
              ar: 'في الطرف البعيد تُزال الترويسات بالترتيب المعاكس، فيستلم التطبيق الرسالة نفسها التي أُرسلت.' }, at: 'router', layers: 0 }
     ] },
-  { id: 'arp', ch: 'ch36', short: { en: 'ARP', ar: 'ARP' },
+  { id: 'arp', ch: 'ch32', short: { en: 'ARP', ar: 'ARP' },
     t: { en: 'ARP: who owns this address', ar: 'ARP: من يملك هذا العنوان' },
     steps: [
       { d: { en: 'The host knows the destination IP but needs a hardware address to build a frame. It asks everyone on the link.',
@@ -100,7 +100,7 @@ const MODES = [
       { d: { en: 'Both sides keep the answer in a cache with a lifetime, which is why a stale entry can break one destination only.',
              ar: 'يحتفظ الطرفان بالإجابة في ذاكرة مؤقتة لها عمر، ولهذا يعطب مدخل قديم وجهة واحدة فقط.' }, at: 'pc', kind: 'cache' }
     ] },
-  { id: 'route', ch: 'ch38', short: { en: 'Routing', ar: 'التوجيه' },
+  { id: 'route', ch: 'ch34', short: { en: 'Routing', ar: 'التوجيه' },
     t: { en: 'A route is chosen hop by hop', ar: 'المسار يُختار قفزة بقفزة' },
     steps: [
       { d: { en: 'The destination is not local, so the host sends the frame to its default gateway.',
@@ -112,7 +112,7 @@ const MODES = [
       { d: { en: 'Each hop is a separate decision by a separate device. Nothing knows the whole path.',
              ar: 'كل قفزة قرار منفصل يتخذه جهاز منفصل، ولا شيء يعرف المسار كله.' }, path: ['router', 'cloud'], kind: 'packet' }
     ] },
-  { id: 'signal', ch: 'ch34', short: { en: 'Signal', ar: 'الإشارة' },
+  { id: 'signal', ch: 'ch33', short: { en: 'Signal', ar: 'الإشارة' },
     t: { en: 'Signal in a cable', ar: 'الإشارة في كابل' },
     steps: [
       { d: { en: 'The interface turns bits into voltage changes on copper, at a rate measured in millions per second.',
