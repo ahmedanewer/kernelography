@@ -90,7 +90,7 @@ window.KS_MANIFEST = [
  {id:'ch30', n:30, track:'foundations', lessons:6, sims:[],
   title:{en:'Certifications and the Road In', ar:'الشهادات وطريق الدخول'},
   blurb:{en:'What a certification proves and what it does not, A+ as the hardware foundation, Network+ and subnetting, the practical Linux certificates, Security+ and what follows, and what to build before the first application.', ar:'ما تثبته الشهادة وما لا تثبته، وA+ كأساس للعتاد، وNetwork+ والتقسيم الفرعي، وشهادات لينكس العملية، وSecurity+ وما بعدها، وما تبنيه قبل أول تقديم.'}},
- {id:'ch31', n:31, track:'net', lessons:6, sims:[],
+ {id:'ch31', n:31, track:'net', lessons:8, sims:[],
   title:{en:'What a Network Is', ar:'ما هي الشبكة'},
   blurb:{en:'A network is two or more machines joined by something that carries data between them, a cable or a radio, under the same set of rules. This chapter is about the two ends, the thing in the middle, and why speed and delay are two different problems.', ar:'الشبكة جهازان أو أكثر يربط بينهما وسط يحمل البيانات، سلك أو لاسلكي، وتجمعها القواعد نفسها. وهذا الفصل عن الطرفين، وعن الوسط بينهما، وعن سبب كون السرعة والتأخير مشكلتين مختلفتين.'}},
  {id:'osi', n:32, track:'net', lessons:6, sims:[],
