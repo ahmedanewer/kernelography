@@ -55,19 +55,19 @@ var LAYOUTS = {
     var nodes = [], cells = [];
     for (var i = 0; i < 4; i++) {
       for (var j = 0; j < 4; j++) {
-        var x = 90 + j * 78, y = 70 + i * 46;
+        var x = 112 + j * 78, y = 70 + i * 46;
         var c = mk('rect', { class: 'grid-cell', x: x, y: y, width: 66, height: 34, rx: 4 }, svg);
         cells.push(c);
       }
       var g = mk('g', { class: 'nd' }, svg);
-      mk('rect', { x: 12, y: 74 + i * 46, width: 66, height: 26, rx: 5 }, g);
-      var t = mk('text', { x: 45, y: 87 + i * 46, class: 't', 'font-size': 9.5, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, g);
-      t.textContent = shorten(L[i], 10);
+      mk('rect', { x: 10, y: 74 + i * 46, width: 94, height: 26, rx: 5 }, g);
+      var t = mk('text', { x: 57, y: 87 + i * 46, class: 't', 'font-size': 9.5, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, g);
+      t.textContent = shorten(L[i], 15);
       nodes.push(g);
     }
     return {
       nodes: nodes,
-      pulseAt: function (i) { return { x: 90 + 3 * 78 + 33, y: 70 + i * 46 + 17 }; },
+      pulseAt: function (i) { return { x: 112 + 3 * 78 + 33, y: 70 + i * 46 + 17 }; },
       tick: function (i) { cells.forEach(function (c, k) { c.classList.toggle('on', Math.floor(k / 4) === i && k % 4 === 0); }); }
     };
   },
@@ -93,7 +93,7 @@ var LAYOUTS = {
       var g = mk('g', { class: 'nd' }, svg);
       mk('rect', { x: x - 44, y: 96, width: 88, height: 54, rx: 6 }, g);
       var t = mk('text', { x: x, y: 123, class: 't', 'font-size': 9.5, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, g);
-      t.textContent = shorten(L[i], 14);
+      t.textContent = shorten(L[i], 18);
       mk('line', { class: 'lnk', x1: x, y1: 150, x2: x, y2: 196 }, svg);
       nodes.push(g);
     }
@@ -105,14 +105,14 @@ var LAYOUTS = {
     var root = mk('g', { class: 'nd' }, svg);
     mk('rect', { x: 210, y: 34, width: 100, height: 40, rx: 7 }, root);
     var rt = mk('text', { x: 260, y: 54, class: 't', 'font-size': 10.5, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, root);
-    rt.textContent = 'root';
+    rt.textContent = L.rootLabel || 'root';
     for (var i = 0; i < 4; i++) {
-      var x = 56 + i * 122;
-      mk('path', { class: 'lnk', d: 'M260 74 V110 H' + (x + 48) + ' V130' }, svg);
+      var x = 44 + i * 122;
+      mk('path', { class: 'lnk', d: 'M260 74 V110 H' + (x + 54) + ' V130' }, svg);
       var g = mk('g', { class: 'nd' }, svg);
-      mk('rect', { x: x, y: 130, width: 96, height: 46, rx: 7 }, g);
-      var t = mk('text', { x: x + 48, y: 153, class: 't', 'font-size': 9.5, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, g);
-      t.textContent = shorten(L[i], 14);
+      mk('rect', { x: x, y: 130, width: 108, height: 46, rx: 7 }, g);
+      var t = mk('text', { x: x + 54, y: 153, class: 't', 'font-size': 9, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, g);
+      t.textContent = shorten(L[i], 18);
       nodes.push(g);
     }
     return { nodes: nodes, pulseAt: function (i) { return { x: 56 + i * 122 + 48, y: 120 }; } };
@@ -212,6 +212,7 @@ window.KS.scenes = {
     opts = opts || {};
     if (!root) return { toggle: function () {}, replay: function () {}, playing: function () { return false; }, setStep: function () {} };
     var L = ((opts.lang === 'ar' ? (lesson.la || lesson.l) : lesson.l) || []).slice(0, 4);
+    L.rootLabel = opts.lang === 'ar' ? 'الجذر' : 'root';
     while (L.length < 4) L.push('step ' + (L.length + 1));
     var svg = mk('svg', { viewBox: '0 0 520 290', class: 'scene-svg', role: 'img', 'aria-label': 'Animated diagram' });
     root.innerHTML = ''; root.appendChild(svg);
