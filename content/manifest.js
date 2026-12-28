@@ -2,7 +2,7 @@
 window.KS_MANIFEST = [
  {id:'ch01', n:1, track:'os', lessons:7, sims:[],
   title:{en:'What an Operating System Is', ar:'ما هو نظام التشغيل'},
-  blurb:{en:'The kernel, the user space boundary, the five jobs an OS does, and the kernel designs still in production.', ar:'النواة وحدودها مع مساحة المستخدم، والمهام الخمس لنظام التشغيل، وتصاميم النواة التي ما زالت مستخدمة.'}},
+  blurb:{en:'An operating system is the program that stands between your applications and the hardware, handing out the processor, memory and devices so that many programs can share one machine without colliding. This chapter is about what it does, where its boundary with ordinary programs sits, and the designs still in use.', ar:'نظام التشغيل هو البرنامج الذي يقف بين تطبيقاتك والعتاد، فيوزع المعالج والذاكرة والأجهزة كي تتشارك برامج كثيرة جهازًا واحدًا دون أن تتصادم. وهذا الفصل عمّا يفعله، وأين تقع حدوده مع البرامج العادية، والتصاميم التي ما زالت مستخدمة.'}},
  {id:'ch02', n:2, track:'os', lessons:7, sims:['procstates'],
   title:{en:'Processes and Threads', ar:'العمليات والخيوط'},
   blurb:{en:'How a running program is represented, how fork and exec build one, how a context switch happens, and what threads share.', ar:'كيف يُمثَّل البرنامج أثناء التشغيل، وكيف يبني fork وexec عملية، وكيف يحدث تبديل السياق، وما تتشاركه الخيوط.'}},
