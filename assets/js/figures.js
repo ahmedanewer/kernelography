@@ -674,6 +674,60 @@ ch25: {
   }
 },
 
+/* ---------- 51. backups ---------- */
+ch51: {
+  cap: {
+    en: 'A full copy on the plinth, three incrementals stacked behind it, an archive sealed on the right, and a dashed line to the copy that leaves the building. The restore drill is the arrow that comes back.',
+    ar: 'نسخة كاملة على القاعدة، وثلاث تزايديات مكدسة خلفها، وأرشيف مغلق على اليمين، وخط متقطع إلى النسخة التي تخرج من المبنى. وتمرين الاستعادة هو السهم العائد.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 430, 300, t('BACKUP', 'النسخ الاحتياطي'));
+    s += iso.box(-200, -120, 16, 120, 96, 46, 'graphite');
+    s += iso.topPlate(-190, -110, 62, 100, 76, 'gold');
+    s += iso.label(-140, -120, 66, t('full', 'كاملة'), { dx: 0, dy: -18, s: 11.5 });
+    for (var i = 0; i < 3; i++) {
+      s += iso.box(-40, -120 + i * 34, 16, 90, 26, 20 + i * 8, i === 2 ? 'amber' : 'metal');
+    }
+    s += iso.label(5, -120, 52, t('incremental', 'تزايدية'), { dx: 6, dy: -22, s: 11.5 });
+    s += iso.box(80, -120, 16, 90, 96, 40, 'teal');
+    s += iso.label(125, -120, 60, t('archive', 'أرشيف'), { dx: 22, dy: -18, s: 11.5 });
+    s += iso.arrow([-30, -30, 30], [72, -30, 30], 'amber');
+    s += iso.box(60, 60, 16, 150, 70, 34, 'graphite');
+    s += iso.faceText(135, 96, 52, t('offsite copy', 'نسخة بعيدة'), { s: 11, light: true });
+    s += iso.arrow([125, -20, 34], [90, 58, 30], 'blue', { dash: true });
+    s += iso.pill(592, 40, t('restore drill', 'تمرين الاستعادة'), { w: 158, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 52. monitoring ---------- */
+ch52: {
+  cap: {
+    en: 'A check runs on a schedule, writes one line whether it passed or failed, and only the failure crosses the line to the person on call. The watcher has its own heartbeat so its silence is not mistaken for calm.',
+    ar: 'فحص يعمل بجدول، ويكتب سطرًا نجح أو فشل، ولا يعبر الخط إلى الشخص المناوب إلا الفشل. وللمراقب نبضه الخاص كي لا يُفهم صمته كهدوء.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 430, 300, t('MONITORING', 'المراقبة'));
+    s += iso.box(-200, -120, 16, 110, 90, 52, 'graphite');
+    s += iso.topPlate(-190, -110, 62, 90, 70, 'teal');
+    s += iso.label(-145, -120, 70, t('check', 'الفحص'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(-60, -120, 16, 130, 90, 30, 'metal');
+    s += iso.faceText(5, -80, 48, t('measure', 'قياس'), { s: 11, light: true });
+    s += iso.label(5, -120, 48, t('threshold', 'الحد'), { dx: 20, dy: -18, s: 11.5 });
+    s += iso.box(110, -120, 16, 110, 90, 44, 'amber');
+    s += iso.topPlate(120, -110, 58, 90, 70, 'gold');
+    s += iso.label(165, -120, 62, t('alert', 'التنبيه'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.arrow([-88, -40, 34], [-62, -40, 34], 'amber');
+    s += iso.arrow([72, -40, 34], [108, -40, 34], 'red', { dash: true });
+    s += iso.box(-120, 50, 16, 130, 66, 26, 'graphite');
+    s += iso.faceText(-55, 84, 44, t('PASS or FAIL', 'نجح أو فشل'), { s: 11, light: true });
+    s += iso.box(60, 50, 16, 120, 66, 26, 'graphite');
+    s += iso.faceText(120, 84, 44, t('watch the watcher', 'راقب المراقب'), { s: 10.5, light: true });
+    s += iso.pill(586, 40, t('one line, every run', 'سطر واحد في كل مرة'), { w: 178, h: 24 });
+    return s;
+  }
+}
+
 };
 
 window.KS.figures = {

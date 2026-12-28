@@ -150,6 +150,12 @@ window.KS_MANIFEST = [
  {id:'ch50', n:50, track:'hw', lessons:6, sims:[],
   title:{en:'Printers and Peripherals', ar:'الطابعات والملحقات'},
   blurb:{en:'What the two kinds of printer actually do, the queue as where most print faults live, a network printer as a small server, jams and marks and the paper nobody suspects, drivers and the generic one, and the rest of the desk.', ar:'ما يفعله نوعا الطابعات فعلًا، والطابور كمكان لمعظم أعطال الطباعة، والطابعة الشبكية كخادم صغير، والانحشار والآثار والورق الذي لا يشك فيه أحد، والتعريفات والتعريف العام، وبقية المكتب.'}},
+ {id:'ch51', n:51, track:'os', lessons:6, sims:[],
+  title:{en:'Backups and Restore Drills', ar:'النسخ الاحتياطي وتمارين الاستعادة'},
+  blurb:{en:'A backup as a promise about a restore, full and incremental and differential, why a snapshot is not a backup, three copies on two media with one away, the restore drill, and retention and encryption and the key nobody has.', ar:'النسخة الاحتياطية كوعد عن الاستعادة، والكاملة والتزايدية والتفاضلية، ولماذا اللقطة ليست نسخة، وثلاث نسخ على وسيطين وواحدة بعيدة، وتمرين الاستعادة، والاحتفاظ والتشفير والمفتاح الذي لا يملكه أحد.'}},
+ {id:'ch52', n:52, track:'os', lessons:6, sims:[],
+  title:{en:'Monitoring a Small Network', ar:'مراقبة شبكة صغيرة'},
+  blurb:{en:'The four things that actually stop work, a check that runs itself, metrics and logs and traces answering different questions, thresholds and the alert nobody reads, a dashboard that answers a question, and when the monitoring itself is wrong.', ar:'الأربعة التي توقف العمل فعلًا، وفحص يعمل بنفسه، والمقاييس والسجلات والتتبعات تجيب أسئلة مختلفة، والحدود والتنبيه الذي لا يقرأه أحد، ولوحة تجيب سؤالًا، وحين تكون المراقبة نفسها خاطئة.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet

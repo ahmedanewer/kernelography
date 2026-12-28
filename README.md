@@ -2,14 +2,14 @@
 
 A field guide to how computers actually run: operating systems, hardware and systems security, in English and Arabic.
 
-A free, static course on how computers actually run: the operating system core, the hardware underneath it, and the systems security work that follows from both. 50 chapters, 327 lessons, 19 interactive simulations, a quiz and a coding lab for every chapter, in English and Arabic.
+A free, static course on how computers actually run: the operating system core, the hardware underneath it, and the systems security work that follows from both. 52 chapters, 339 lessons, 19 interactive simulations, a quiz and a coding lab for every chapter, in English and Arabic.
 
 **Live site:** https://ahmedanewer.github.io/kernelography/
 
 ## What is in it
 
-- **50 chapters** in three tracks: operating system core (1–12), computer hardware (13–20), systems security and labs (21–24).
-- **327 lessons**. Every lesson has a summary, four explanation steps, an animated diagram of the mechanism, and references to primary sources (OSTEP, the xv6 book, MIT 6.1810, Intel and Arm manuals, Linux kernel documentation, man pages).
+- **52 chapters** in three tracks: operating system core (1–12), computer hardware (13–20), systems security and labs (21–24).
+- **339 lessons**. Every lesson has a summary, four explanation steps, an animated diagram of the mechanism, and references to primary sources (OSTEP, the xv6 book, MIT 6.1810, Intel and Arm manuals, Linux kernel documentation, man pages).
 - **19 simulations** that run in the browser with no dependencies: process state machine, CPU scheduling, MLFQ, page replacement, TLB walk, demand paging, address spaces, heap allocation, file system layout, I/O scheduling, syscall tracing, IPC cost, containers, pipelines, caches, MESI coherence, race conditions, bounded buffers, deadlock.
 - **Per chapter**: a quiz with explanations for every answer, and a coding lab with starter code, a hint and a full solution.
 - **Bilingual**: English is primary, with a complete Arabic translation and right-to-left layout. Dark and light themes. Progress is saved in the browser only.
