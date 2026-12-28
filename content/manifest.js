@@ -11,7 +11,7 @@ window.KS_MANIFEST = [
   blurb:{en:'Scheduling is the decision of which ready program gets the processor next, made thousands of times a second by a piece of the kernel. This chapter is about the policies that make that decision, what each one optimises, and what each one costs.', ar:'الجدولة قرار أي برنامج جاهز يأخذ المعالج بعده، يتخذه جزء من النواة آلاف المرات في الثانية. وهذا الفصل عن السياسات التي تتخذ ذلك القرار، وما تحسّنه كل واحدة، وما تكلفه.'}},
  {id:'ch04', n:4, track:'os', lessons:7, sims:['locks','producer'],
   title:{en:'Concurrency and Synchronization', ar:'التزامن والمزامنة'},
-  blurb:{en:'Race conditions, atomic instructions, mutexes, condition variables, semaphores, and the memory model behind them.', ar:'حالات التسابق، والتعليمات الذرّية، والأقفال، ومتغيرات الشرط، والسبتومترات، ونموذج الذاكرة وراءها.'}},
+  blurb:{en:'Concurrency is several lines of execution making progress at once, and the problem it creates is that two of them can touch the same data in the wrong order. This chapter is about the races that result and the tools that stop them.', ar:'التزامن أن تمضي عدة خطوط تنفيذ في وقت واحد، والمشكلة التي يخلقها أن اثنين منها قد يمسّان البيانات نفسها بترتيب خاطئ. وهذا الفصل عن التسابقات الناتجة والأدوات التي توقفها.'}},
  {id:'ch05', n:5, track:'os', lessons:7, sims:['deadlock'],
   title:{en:'Deadlock, Starvation and Livelock', ar:'الجمود التام والحرمان والجمود الحيوي'},
   blurb:{en:'The four Coffman conditions, prevention and avoidance, Banker’s algorithm, detection, and what real kernels do instead.', ar:'شروط كوفمان الأربعة، والمنع والتجنّب، وخوارزمية المصرفي، والكشف، وما تفعله الأنوية الحقيقية بدلًا من ذلك.'}},
