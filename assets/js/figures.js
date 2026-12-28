@@ -863,6 +863,102 @@ ch33: {
   }
 },
 
+/* ---------- 34. routing between networks ---------- */
+ch34: {
+  cap: {
+    en: 'Two networks on one plinth with a router standing between them. Inside a network the switch delivers by hardware address; between networks every packet goes to the router first.',
+    ar: 'شبكتان على قاعدة وموجّه بينهما. داخل الشبكة يوصّل المبدّل بعنوان العتاد، وبين الشبكات تمر كل حزمة بالموجّه أولًا.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('BETWEEN NETWORKS', 'بين الشبكتين'));
+    s += iso.box(-205, -120, 16, 130, 90, 24, 'blue');
+    s += iso.label(-140, -120, 44, t('network A', 'الشبكة أ'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(80, -120, 16, 130, 90, 24, 'blue');
+    s += iso.label(145, -120, 44, t('network B', 'الشبكة ب'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(-55, -110, 16, 110, 110, 62, 'amber');
+    s += iso.topPlate(-45, -100, 72, 90, 90, 'gold');
+    s += iso.label(0, -110, 82, t('router', 'موجّه'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.arrow([-72, -60, 26], [-58, -60, 30], 'green');
+    s += iso.arrow([58, -60, 30], [76, -60, 26], 'green');
+    s += iso.arrow([0, -10, 30], [0, 60, 30], 'blue', { dash: true });
+    s += iso.box(-40, 60, 16, 110, 70, 26, 'graphite');
+    s += iso.faceText(15, 96, 44, t('one default gateway', 'بوابة واحدة'), { s: 10.5, light: true });
+    s += iso.pill(586, 40, t('inside is a switch, between is a router', 'الداخل مبدّل والخارج موجّه'), { w: 268, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 35. names and addresses ---------- */
+ch35: {
+  cap: {
+    en: 'A name on the left, a resolver in the middle, an address on the right, and a lease card below that hands an address out. One answers what a name means, the other decides who gets a number.',
+    ar: 'اسم على اليسار، ومحلّل في الوسط، وعنوان على اليمين، وبطاقة إجارة في الأسفل تمنح عنوانًا. أحدهما يجيب ما معنى الاسم، والآخر يقرر من يأخذ رقمًا.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('NAME AND ADDRESS', 'الاسم والعنوان'));
+    s += iso.box(-205, -120, 16, 100, 90, 30, 'blue');
+    s += iso.faceText(-155, -75, 48, t('a name', 'اسم'), { s: 11, light: true });
+    s += iso.box(-60, -120, 16, 110, 90, 48, 'metal');
+    s += iso.label(-5, -120, 68, t('resolver', 'المحلّل'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(85, -120, 16, 110, 90, 30, 'teal');
+    s += iso.faceText(140, -75, 48, t('an address', 'عنوان'), { s: 11, light: true });
+    s += iso.arrow([-102, -60, 30], [-62, -60, 34], 'amber');
+    s += iso.arrow([52, -60, 34], [84, -60, 30], 'green');
+    s += iso.box(-120, 60, 16, 240, 80, 22, 'graphite');
+    s += iso.faceText(0, 100, 40, t('a lease with an expiry', 'إجارة لها انتهاء'), { s: 10.5, light: true });
+    s += iso.arrow([-5, 20, 30], [-5, 56, 30], 'blue', { dash: true });
+    s += iso.pill(588, 40, t('ask for a name, be given a number', 'اسأل عن اسم تُمنح رقمًا'), { w: 262, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 36. tcp, udp and ports ---------- */
+ch36: {
+  cap: {
+    en: 'One machine at the back and four numbered doors in front of it. The port is which door the packet knocks on, and whether the door answers is a different question from whether it is open.',
+    ar: 'جهاز في الخلف وأربعة أبواب مرقمة أمامه. المنفذ هو الباب الذي تقرعه الحزمة، وهل يجيب الباب سؤال آخر غير هل هو مفتوح.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('PORTS', 'المنافذ'));
+    s += iso.box(-150, -150, 16, 300, 76, 54, 'graphite');
+    s += iso.topPlate(-140, -140, 62, 280, 56, 'metal');
+    s += iso.label(0, -150, 76, t('one machine', 'جهاز واحد'), { dx: 0, dy: -18, s: 11.5 });
+    var nums = ['22', '53', '443', '8080'];
+    for (var i = 0; i < 4; i++) {
+      s += iso.box(-146 + i * 76, 26, 16, 54, 62, 20 + (i % 2) * 12, i < 2 ? 'teal' : 'amber');
+      s += iso.label(-119 + i * 76, 88, 40, nums[i], { dx: 0, dy: 22, s: 11, c: 'dim' });
+    }
+    s += iso.arrow([-92, -30, 30], [-92, 24, 30], 'green');
+    s += iso.arrow([90, -30, 30], [90, 24, 30], 'red', { dash: true });
+    s += iso.pill(582, 40, t('which door, and does it answer', 'أي باب، وهل يجيب'), { w: 244, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 37. segmentation and firewalls ---------- */
+ch37: {
+  cap: {
+    en: 'A wall across the plinth with one gate in it. Everything on the left can talk to everything on the left; crossing to the right means passing the gate, and the gate is a rule you can read.',
+    ar: 'جدار عبر القاعدة فيه بوابة واحدة. كل ما على اليسار يكلم ما على اليسار، والعبور إلى اليمين يعني المرور بالبوابة، والبوابة قاعدة تستطيع قراءتها.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE WALL', 'الجدار'));
+    s += iso.box(-205, -130, 16, 110, 90, 34, 'blue');
+    s += iso.label(-150, -130, 54, t('inside', 'الداخل'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(95, -130, 16, 110, 90, 34, 'blue');
+    s += iso.label(150, -130, 54, t('outside', 'الخارج'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(-30, -150, 16, 60, 300, 76, 'graphite');
+    s += iso.label(0, -150, 84, t('firewall', 'جدار الحماية'), { dx: 0, dy: -14, s: 11 });
+    s += iso.box(-30, -30, 60, 60, 56, 26, 'gold');
+    s += iso.label(0, -30, 104, t('the gate', 'البوابة'), { dx: 0, dy: -18, s: 11 });
+    s += iso.arrow([-92, -60, 34], [-34, -60, 40], 'green');
+    s += iso.arrow([30, -60, 40], [92, -60, 34], 'green');
+    s += iso.arrow([-92, 40, 34], [-34, 40, 40], 'red', { dash: true });
+    s += iso.pill(578, 40, t('one gate, one rule to read', 'بوابة واحدة وقاعدة تُقرأ'), { w: 240, h: 24 });
+    return s;
+  }
+},
+
 /* ---------- 51. backups ---------- */
 ch51: {
   cap: {
