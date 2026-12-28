@@ -93,6 +93,9 @@ window.KS_MANIFEST = [
  {id:'ch31', n:31, track:'net', lessons:6, sims:[],
   title:{en:'What a Network Is', ar:'ما هي الشبكة'},
   blurb:{en:'Two hosts and a medium, the same data under four names, local against remote, speed and latency and loss as three different things, the two models, and how to map a network you have never seen.', ar:'مضيفان ووسط، والبيانات نفسها بأربعة أسماء، والمحلي مقابل البعيد، والسرعة والكمون والفقد كثلاثة أشياء مختلفة، والنموذجان، وكيف ترسم شبكة لم ترها.'}},
+ {id:'ch32', n:32, track:'net', lessons:6, sims:[],
+  title:{en:'Ethernet, Frames and Switches', ar:'إيثرنت والإطارات والمبدّلات'},
+  blurb:{en:'The frame on the wire, hardware addresses and what their bits mean, what a switch actually does, loops and the protocol that stops them, ARP, and reading a capture instead of guessing.', ar:'الإطار على السلك، والعناوين المادية ومعاني بتاتها، وما يفعله المبدّل فعلًا، والحلقات والبروتوكول الذي يوقفها، وARP، وقراءة التقاط بدل التخمين.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
