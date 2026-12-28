@@ -22,6 +22,8 @@ def js_count(expr, files):
     return subprocess.run(['node','-e',code], cwd=ROOT, capture_output=True, text=True).stdout.strip()
 
 chapters = js_count('window.KS_MANIFEST.length', ['content/manifest.js'])
+chapter_ids = js_count('window.KS_MANIFEST.map(c=>c.id).join(" ")', ['content/manifest.js']).split()
+chapter_scripts = "\n".join('<script src="content/%s.js"></script>' % cid for cid in chapter_ids)
 lessons  = js_count('window.KS_MANIFEST.reduce((a,c)=>a+c.lessons,0)', ['content/manifest.js'])
 sims     = js_count('window.KS_SIM_MANIFEST.length', ['content/sims-manifest.js'])
 
@@ -39,6 +41,7 @@ tokens = {
     '{{AUTHOR_URL}}': brand['authorUrl'],
     '{{YEAR}}': str(brand['year']),
     '{{LICENSE}}': brand['license'],
+    '{{CHAPTER_SCRIPTS}}': chapter_scripts,
 }
 
 def render(src, dst):

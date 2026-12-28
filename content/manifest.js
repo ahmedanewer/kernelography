@@ -74,13 +74,28 @@ window.KS_MANIFEST = [
   blurb:{en:'What every part does, how to check compatibility, the assembly order that avoids rework, power wiring, static and handling, first boot, and three repair-or-replace paths.', ar:'وظيفة كل قطعة، وفحص التوافق، وترتيب التجميع الذي يمنع الإعادة، وتوصيل الطاقة، والكهرباء الساكنة والتعامل، وأول تشغيل، وثلاثة مسارات لقرار الإصلاح أو الاستبدال.'}},
  {id:'ch24', n:24, track:'sec', lessons:7, sims:[],
   title:{en:'Performance Engineering', ar:'هندسة الأداء'},
-  blurb:{en:'Measuring before changing: counters, latency vs throughput, Amdahl’s law, the USE method, and microbenchmarks that do not lie.', ar:'القياس قبل التغيير: العدّادات، والكمون مقابل الإنتاجية، وقانون أمدال، وطريقة USE، والقياسات المصغّرة الصادقة.'}}
+  blurb:{en:'Measuring before changing: counters, latency vs throughput, Amdahl’s law, the USE method, and microbenchmarks that do not lie.', ar:'القياس قبل التغيير: العدّادات، والكمون مقابل الإنتاجية، وقانون أمدال، وطريقة USE، والقياسات المصغّرة الصادقة.'}},
+ {id:'ch26', n:26, track:'foundations', lessons:6, sims:[],
+  title:{en:'What IT work actually is', ar:'ما هو عمل تقنية المعلومات فعلًا'},
+  blurb:{en:'The job as a queue of problems: the stack under a click, where the machine physically is, the life of a ticket, the roles, and how to work through this path.', ar:'المهنة كطابور من المشكلات: الطبقات تحت نقرة، وأين يوجد الجهاز فعلًا، ورحلة التذكرة، والأدوار، وكيف تعمل على هذا المسار.'}},
+ {id:'ch27', n:27, track:'foundations', lessons:6, sims:[],
+  title:{en:'Hardware, Software and Firmware', ar:'العتاد والبرمجيات والبرنامج الثابت'},
+  blurb:{en:'Three kinds of thing in one box: one keystroke followed through every layer, firmware inside the hardware, drivers as the translator, virtual hardware, and how to read a specification sheet.', ar:'ثلاثة أنواع في صندوق واحد: ضغطة مفتاح متتبعة عبر كل طبقة، والبرنامج الثابت داخل العتاد، والتعريفات كمترجم، والعتاد الافتراضي، وكيف تقرأ ورقة مواصفات.'}},
+ {id:'ch28', n:28, track:'foundations', lessons:6, sims:[],
+  title:{en:'The Systems You Will Meet', ar:'الأنظمة التي ستلقاها'},
+  blurb:{en:'Why families exist: kernel shape, licence and target. Windows and what a technician meets, the Apple stack, Linux as a kernel against a distribution, Unix and BSD where they still run, and the machines without a screen.', ar:'لماذا توجد العائلات: شكل النواة والترخيص والهدف. ويندوز وما يلقاه الفني، ومنظومة آبل، ولينكس كنواة مقابل التوزيعة، ويونكس وBSD حيث ما زالت تعمل، والأجهزة بلا شاشة.'}},
+ {id:'ch29', n:29, track:'foundations', lessons:6, sims:[],
+  title:{en:'Networks in One Chapter', ar:'الشبكات في فصل واحد'},
+  blurb:{en:'What a network is, why everything is cut into packets, the devices in the path, the three kinds of identity, the internet as networks of networks, and the five-rung ladder for why a site will not load.', ar:'ما هي الشبكة، ولماذا يُقطَّع كل شيء إلى حزم، والأجهزة في المسار، وأنواع الهوية الثلاثة، والإنترنت كشبكات من شبكات، وسُلَّم الدرجات الخمس لسؤال لماذا لا يفتح الموقع.'}},
+ {id:'ch30', n:30, track:'foundations', lessons:6, sims:[],
+  title:{en:'Certifications and the Road In', ar:'الشهادات وطريق الدخول'},
+  blurb:{en:'What a certification proves and what it does not, A+ as the hardware foundation, Network+ and subnetting, the practical Linux certificates, Security+ and what follows, and what to build before the first application.', ar:'ما تثبته الشهادة وما لا تثبته، وA+ كأساس للعتاد، وNetwork+ والتقسيم الفرعي، وشهادات لينكس العملية، وSecurity+ وما بعدها، وما تبنيه قبل أول تقديم.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
    is not shown in the sidebar and is marked "in preparation" on the path page. */
 window.KS_PARTS = [
-  {id:'foundations', track:null, status:'next',
+  {id:'foundations', track:'foundations', status:'next',
    title:{en:'IT foundations', ar:'أساسيات العمل في تقنية المعلومات'},
    note:{en:'What the job is, and the ground under it', ar:'ما هي المهنة، والأساس الذي تقوم عليه'},
    covers:{en:'What IT work actually is · hardware, software and firmware · what an operating system owns · the OS families and the Unix lineage · what a Linux distribution is · networks in one chapter · certifications and the road in',
@@ -95,7 +110,7 @@ window.KS_PARTS = [
    note:{en:'What the machine does with your programs', ar:'ما يفعله الجهاز ببرامجك'},
    covers:{en:'Processes and scheduling · concurrency · memory and virtual memory · file systems · I/O and drivers · system calls · IPC · virtualization and containers · the security model · services, users, permissions, packages and logs',
            ar:'العمليات والجدولة · التزامن · الذاكرة والذاكرة الافتراضية · أنظمة الملفات · الإدخال والإخراج والتعريفات · نداءات النظام · التواصل بين العمليات · المحاكاة الافتراضية والحاويات · نموذج الأمان · الخدمات والمستخدمون والصلاحيات والحزم والسجلات'}},
-  {id:'networking', track:null, status:'next',
+  {id:'networking', track:'net', status:'next',
    title:{en:'Networking', ar:'الشبكات'},
    note:{en:'What happens between two machines', ar:'ما يحدث بين جهازين'},
    covers:{en:'What a network is · the OSI model layer by layer · TCP/IP and encapsulation · cables and media · devices · Ethernet and switching · IP addressing and subnetting · routing · TCP and UDP · DNS, DHCP and other services · wireless · segmentation and firewalls · packet capture and troubleshooting',
@@ -105,7 +120,7 @@ window.KS_PARTS = [
    note:{en:'Keeping it running, and keeping it yours', ar:'إبقاؤه يعمل، وإبقاؤه لك'},
    covers:{en:'Threats and attack surfaces · hardening Windows and Linux · identity and access · cryptography you actually touch · incident response · performance and observability',
            ar:'التهديدات وأسطح الهجوم · تحصين ويندوز ولينكس · الهوية والوصول · التشفير الذي تلمسه فعلًا · الاستجابة للحوادث · الأداء والمراقبة'}},
-  {id:'job', track:null, status:'next',
+  {id:'job', track:'job', status:'next',
    title:{en:'The job', ar:'العمل نفسه'},
    note:{en:'The first month on a service desk', ar:'الشهر الأول في مكتب الدعم'},
    covers:{en:'The troubleshooting method and how to write it up · tickets, documentation, change control and backups · turning the labs into a portfolio',

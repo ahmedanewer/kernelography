@@ -14,7 +14,7 @@ IOMMU DMA MMIO MSI BAR VFS inode ext4 XFS Btrfs NFS RAID LVM
 x86 ARM ARM64 AMD64 RISC-V GCC LLVM clang gcc make cmake ld glibc musl libc ELF
 Git SQL JSON XML YAML API URL URI IP MAC ARP DHCP NAT VPN CDN IDS IPS ACL RBAC
 systemd init initrd initramfs devtmpfs udev dbus X11 Wayland CUDA OpenCL Vulkan OpenGL
-Linux Windows macOS Android iOS Unix BSD OSTEP xv6 MIT Intel AMD NVIDIA Qualcomm
+Linux Windows macOS Android iOS Unix BSD Debian Ubuntu Fedora CentOS Rocky Alma openSUSE Arch Alpine RHEL SLES Solaris AIX FreeBSD NetBSD OpenBSD Darwin Red Hat OSTEP xv6 MIT Intel AMD NVIDIA Qualcomm
 HTTP HTTPS TLS SSL TCP UDP DNS ICMP QUIC IPv4 IPv6 CIDR VLAN STP OSPF BGP
 OAuth JWT CORS CSP HSTS DNSSEC DoH DoT SNI ALPN MTU MSS RTT TTL ACK SYN FIN RST URG PSH
 iptables nftables netfilter conntrack WireGuard IPsec AES RSA ECDSA SHA HMAC
@@ -30,7 +30,7 @@ fstack-protector-strong Rust Go System Modified Exclusive Shared Invalid
 x86-64 AArch64 seL4 Pid close-on-exec compare-and-swap load-linked store-conditional
 fetch-and-add read-copy-update mq-deadline Java fstack-protector-all W^X
 SystemCallFilter systemd-run system-service aqu-sz first-fit best-fit C-SCAN
-ns us ms KB MB GB TB KiB MiB GiB TiB GHz MHz Hz W V mA mm cm km kg
+A+ Network+ Security+ RHCSA LPIC list-units os-release nvram efivars mokutil efibootmgr lsblk lspci lsusb dmesg journalctl systemctl ipconfig nslookup tracert netstat ns us ms KB MB GB TB KiB MiB GiB TiB GHz MHz Hz W V mA mm cm km kg
 L1 L2 L3 L4 L1D L1I
 `.trim().split(/\s+/).filter(Boolean).map(function (w) { return w.toUpperCase(); }));
 
