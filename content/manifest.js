@@ -59,7 +59,7 @@ window.KS_MANIFEST = [
   blurb:{en:'A graphics processor is a chip built to do the same small operation on thousands of numbers at once, which is also what images and neural networks need. This chapter is about how it hides memory latency, where its memory sits, and how to tell what an accelerator is actually doing.', ar:'معالج الرسوميات شريحة بُنيت لتفعل العملية الصغيرة نفسها على آلاف الأرقام في وقت واحد، وهو أيضًا ما تحتاجه الصور والشبكات العصبية. وهذا الفصل عن كيف يخفي زمن الذاكرة، وأين تقع ذاكرته، وكيف تعرف ما يفعله المسرّع فعلًا.'}},
  {id:'ch20', n:20, track:'hw', lessons:7, sims:[],
   title:{en:'Firmware and the Boot Chain', ar:'البرامج الثابتة وسلسلة الإقلاع'},
-  blurb:{en:'From reset vector to init: UEFI, the boot manager, Secure Boot, TPM measurements, the kernel handoff and initramfs.', ar:'من متجه إعادة الضبط إلى init: UEFI، ومدير الإقلاع، والإقلاع الآمن، وقياسات TPM، وتسليم النواة، وinitramfs.'}},
+  blurb:{en:'Firmware is the first code that runs when power reaches the board, and it decides what runs next. This chapter follows that chain from reset to the first user process, and what each link checks about the one before it.', ar:'البرنامج الثابت هو أول شيفرة تعمل حين تصل الكهرباء إلى اللوحة، وهو يقرر ما يعمل بعده. وهذا الفصل يتبع تلك السلسلة من إعادة الضبط إلى أول عملية للمستخدم، وما تتحقق منه كل حلقة في الحلقة التي قبلها.'}},
  {id:'ch21', n:21, track:'sec', lessons:7, sims:[],
   title:{en:'Observability and Tracing', ar:'المراقبة والتتبع'},
   blurb:{en:'Reading /proc, measuring with perf, tracing syscalls, following I/O, sampling stacks and reading a flame graph.', ar:'قراءة /proc، والقياس عبر perf، وتتبع نداءات النظام، ومتابعة الإدخال والإخراج، وأخذ عينات المكدس، وقراءة مخطط اللهب.'}},
