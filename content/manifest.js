@@ -114,6 +114,9 @@ window.KS_MANIFEST = [
  {id:'ch38', n:38, track:'net', lessons:6, sims:[],
   title:{en:'Wireless', ar:'الشبكات اللاسلكية'},
   blurb:{en:'Radio as a shared medium with rules, WPA2 and WPA3 and why open networks are a trap, placing access points as a physical decision, three faults that all sound like bad wifi, reading the numbers instead of the bars, and roaming and the call that drops when you walk.', ar:'الراديو وسط مشترك له قواعد، وWPA2 وWPA3 ولماذا الشبكات المفتوحة فخ، وتوزيع نقاط الوصول كقرار مادي، وثلاثة أعطال تبدو كلها كأن الواي فاي سيئ، وقراءة الأرقام بدل الأشرطة، والتجوال والمكالمة التي تنقطع وأنت تمشي.'}},
+ {id:'ch39', n:39, track:'net', lessons:6, sims:[],
+  title:{en:'Troubleshooting a Network', ar:'استكشاف أعطال الشبكة'},
+  blurb:{en:'Five checks always in the same order, turning the complaint into a test, the fault that is not there when you arrive, evidence that settles the argument, changing one thing and knowing how to undo it, and writing it so the next person starts where you stopped.', ar:'خمسة فحوص بنفس الترتيب دائمًا، وتحويل الشكوى إلى اختبار، والعطل الذي لا يكون موجودًا حين تصل، ودليل يحسم الجدل، وتغيير شيء واحد مع معرفة طريق العودة، وكتابته ليبدأ من يأتي بعدك من حيث توقفت.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet

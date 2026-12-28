@@ -112,7 +112,7 @@ const MODES = [
       { d: { en: 'Each hop is a separate decision by a separate device. Nothing knows the whole path.',
              ar: 'كل قفزة قرار منفصل يتخذه جهاز منفصل، ولا شيء يعرف المسار كله.' }, path: ['router', 'cloud'], kind: 'packet' }
     ] },
-  { id: 'signal', ch: 'ch33', short: { en: 'Signal', ar: 'الإشارة' },
+  { id: 'signal', ch: 'ch38', short: { en: 'Signal', ar: 'الإشارة' },
     t: { en: 'Signal in a cable', ar: 'الإشارة في كابل' },
     steps: [
       { d: { en: 'The interface turns bits into voltage changes on copper, at a rate measured in millions per second.',
@@ -419,7 +419,7 @@ function mount(host, opts) {
   scene.add(built.root);
 
   /* ---- labels ---- */
-  const labelFor = (id) => NODES[id].label;
+  const labelFor = (id) => (NODES[id] && NODES[id].label) || { en: 'the link', ar: 'الوصلة' };
 
   /* ---- state ---- */
   let mode = 0, step = 0, selected = null, timer = null, t0 = 0, playing = true;
@@ -460,7 +460,10 @@ function mount(host, opts) {
     host.querySelector('#n3step').textContent = (lang === 'ar' ? 'الخطوة ' : 'Step ') + (step + 1) + ' / ' + m.steps.length;
     host.querySelector('#n3title').textContent = t(m.t);
     host.querySelector('#n3desc').innerHTML = '<p>' + esc(t(s.d)) + '</p>' +
-      '<p class="small" style="color:var(--muted)">' + esc(s.path ? (t(labelFor(s.path[0])) + ' → ' + t(labelFor(s.path[1]))) : t(labelFor(s.at))) + '</p>';
+      '<p class="small" style="color:var(--muted)">' + esc(
+        s.path ? (t(labelFor(s.path[0])) + ' → ' + t(labelFor(s.path[1])))
+        : s.pulse ? (t(labelFor(s.pulse[0])) + ' → ' + t(labelFor(s.pulse[1])))
+        : t(labelFor(s.at))) + '</p>';
     host.querySelector('#n3link').setAttribute('href', '#/ch/' + m.ch);
 
     if (s.path) {
