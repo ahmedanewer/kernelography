@@ -1518,6 +1518,30 @@ fhrp: {
   }
 },
 
+design: {
+  cap: {
+    en: 'Three tiers on one plinth: access switches at the desks, the distribution pair that routes and filters, and a core that does nothing but move traffic between them.',
+    ar: 'ثلاث طبقات على قاعدة: مبدّلات الوصول عند المكاتب، وزوج التوزيع الذي يوجّه ويفلتر، ونواة لا تفعل إلا نقل الحركة بينها.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THREE TIERS', 'ثلاث طبقات'));
+    var i;
+    for (i = 0; i < 3; i++) {
+      s += iso.box(-190 + i * 80, 40, 16, 62, 70, 26, 'paper');
+    }
+    s += iso.label(-100, 110, 46, t('access', 'الوصول'), { dx: 0, dy: 20, s: 11 });
+    s += iso.box(-150, -40, 16, 120, 60, 40, 'teal');
+    s += iso.box(-20, -40, 16, 120, 60, 40, 'teal');
+    s += iso.label(-25, 20, 60, t('distribution', 'التوزيع'), { dx: 0, dy: 20, s: 11 });
+    s += iso.box(40, -120, 16, 110, 60, 52, 'graphite');
+    s += iso.topPlate(50, -110, 70, 90, 40, 'metal');
+    s += iso.label(95, -60, 76, t('core', 'النواة'), { dx: 0, dy: -20, s: 11 });
+    s += iso.arrow([-100, 40, 30], [-90, -40, 40], 'amber');
+    s += iso.arrow([-90, -40, 46], [60, -90, 60], 'amber');
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
