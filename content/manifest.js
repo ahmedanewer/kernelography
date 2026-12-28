@@ -111,7 +111,7 @@ window.KS_MANIFEST = [
  {id:'ipv6', n:35, track:'net', lessons:5, sims:[],
   title:{en:'IPv6', ar:'الإصدار السادس'},
   blurb:{en:'The fourth version ran out of addresses, and translation held the line for twenty years. This chapter is about how the sixth version writes an address, the kinds of address one machine carries, how a device configures itself from a router, and how to prove it works.', ar:'نفدت عناوين الإصدار الرابع، وظلت الترجمة تحمل الموقف عشرين سنة. وهذا الفصل عن كيفية كتابة الإصدار السادس للعنوان، وأنواع العناوين التي يحملها جهاز واحد، وكيف يكوّن الجهاز عنوانه من موجّه، وكيف تثبت عمله.'}},
- {id:'ch34', n:35, track:'net', lessons:6, sims:[],
+ {id:'ch34', n:35, track:'net', lessons:8, sims:[],
   title:{en:'Routing Between Networks', ar:'التوجيه بين الشبكات'},
   blurb:{en:'The table and the longest match, hop by hop and the packet that knows nothing, static routes, routing protocols at the level a technician needs, translation and why the outside cannot call in, and diagnosing a path that half works.', ar:'الجدول والأطول مطابقةً، وقفزة بقفزة والحزمة التي لا تعرف شيئًا، والمسارات الثابتة، وبروتوكولات التوجيه بالمستوى الذي يحتاجه الفني، والترجمة ولماذا لا يستطيع الخارج الاتصال بالداخل، وتشخيص مسار يعمل نصف عمل.'}},
  {id:'services', n:36, track:'net', lessons:5, sims:[],
