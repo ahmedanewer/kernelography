@@ -163,7 +163,7 @@ quiz:[
   o:['The translations belong to the old address space','The TLB is too small','The pages are encrypted','To free memory'],
   oa:['الترجمات تخص فضاء العناوين القديم','TLB صغير جدًا','الصفحات مشفرة','لتحرير الذاكرة'],
   a:0,
-  e:'Unless entries are tagged with an address space identifier, stale translations would map the new process to the old process memory.',
+  e:'Unless entries are tagged with an address space identifier, stale translations would map the new process onto the memory of the old one.',
   ea:'إذا لم تكن المداخل موسومة بمعرّف فضاء عناوين، فستربط الترجمات القديمة العملية الجديدة بذاكرة العملية القديمة.'},
  {q:'What does the buddy allocator merge?',
   qa:'ماذا يدمج مخصص الرفيق؟',
