@@ -959,6 +959,99 @@ ch37: {
   }
 },
 
+/* ---------- 38. wireless ---------- */
+ch38: {
+  cap: {
+    en: 'An access point with its coverage spread out around it, one client inside the ring and one at the edge. Signal is shared, so the far client costs everyone airtime.',
+    ar: 'نقطة وصول ومنطقتها حولها، وعميل داخل الحلقة وآخر على الحافة. والهوائي مشترك، فالعميل البعيد يكلف الجميع وقت الهواء.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('WIRELESS', 'اللاسلكي'));
+    s += iso.disc(0, 0, 18, 176, 'xy', '', 'iso-ring');
+    s += iso.disc(0, 0, 19, 116, 'xy', '', 'iso-ring');
+    s += iso.disc(0, 0, 20, 58, 'xy', '', 'iso-ring');
+    s += iso.box(-26, -150, 20, 52, 52, 56, 'teal');
+    s += iso.topPlate(-16, -140, 76, 32, 32, 'gold');
+    s += iso.label(0, -150, 98, t('access point', 'نقطة وصول'), { dx: 0, dy: -16, s: 11.5 });
+    s += iso.box(-130, -30, 20, 60, 60, 30, 'blue');
+    s += iso.label(-100, -30, 52, t('near', 'قريب'), { dx: 0, dy: -18, s: 11 });
+    s += iso.box(120, 80, 20, 60, 60, 30, 'blue');
+    s += iso.label(150, 80, 52, t('far', 'بعيد'), { dx: 0, dy: -18, s: 11 });
+    s += iso.pill(586, 40, t('shared airtime', 'وقت هواء مشترك'), { w: 180, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 39. troubleshooting a network ---------- */
+ch39: {
+  cap: {
+    en: 'Five rungs from the wire up to the service. You climb from the bottom and stop at the first rung that fails, because everything above it depends on it.',
+    ar: 'خمس درجات من السلك إلى الخدمة. تصعد من الأسفل وتقف عند أول درجة تفشل، فكل ما فوقها يعتمد عليها.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('FIVE RUNGS', 'خمس درجات'));
+    var names = [t('link', 'الوصلة'), t('address', 'العنوان'), t('name', 'الاسم'), t('route', 'المسار'), t('service', 'الخدمة')];
+    var mats = ['metal', 'blue', 'blue', 'red', 'graphite'];
+    for (var i = 0; i < 5; i++) {
+      var h = 18 + i * 16;
+      s += iso.box(-200 + i * 82, -110, 16, 66, 96, h, mats[i]);
+      s += iso.label(-167 + i * 82, -110, 16 + h + 10, names[i], { dx: 0, dy: -16, s: 10.5 });
+    }
+    s += iso.arrow([-118, -30, 34], [-84, -30, 42], 'amber');
+    s += iso.arrow([-36, -30, 42], [-2, -30, 58], 'amber');
+    s += iso.pill(586, 40, t('stop at the first failure', 'قف عند أول فشل'), { w: 226, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 40. your first month ---------- */
+ch40: {
+  cap: {
+    en: 'Three things on the desk in the first month: listen to what breaks, write down what exists, and fix one small thing end to end so people see it work.',
+    ar: 'ثلاثة أشياء على المكتب في الشهر الأول: اسمع ما يتعطل، واكتب ما هو موجود، وأصلح شيئًا صغيرًا من أوله إلى آخره ليرى الناس أنه عمل.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('FIRST MONTH', 'الشهر الأول'));
+    s += iso.box(-200, -120, 16, 110, 90, 34, 'graphite');
+    s += iso.topPlate(-190, -110, 44, 90, 70, 'metal');
+    s += iso.label(-145, -120, 62, t('listen', 'اسمع'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(-60, -120, 16, 120, 90, 22, 'blue');
+    s += iso.faceText(0, -75, 42, t('inventory', 'جرد'), { s: 11, light: true });
+    s += iso.box(100, -120, 16, 110, 90, 46, 'teal');
+    s += iso.topPlate(110, -110, 58, 90, 70, 'gold');
+    s += iso.label(155, -120, 74, t('one small fix', 'إصلاح صغير'), { dx: 0, dy: -18, s: 11 });
+    s += iso.arrow([-88, -50, 26], [-62, -50, 26], 'amber');
+    s += iso.arrow([62, -50, 26], [98, -50, 26], 'amber');
+    s += iso.box(-100, 60, 16, 220, 70, 12, 'graphite');
+    s += iso.faceText(10, 95, 30, t('write it down as you go', 'اكتبها وأنت تسير'), { s: 10.5, light: true });
+    s += iso.pill(590, 40, t('small, finished, visible', 'صغير ومنتهٍ ومرئي'), { w: 208, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 41. the tools on the desk ---------- */
+ch41: {
+  cap: {
+    en: 'Three of the tools that earn their space: a terminal that reaches every machine, a tester that proves a cable, and a labeller that stops the next person guessing.',
+    ar: 'ثلاثة من الأدوات التي تستحق مكانها: طرفية تبلغ كل جهاز، واختبار يثبت سلامة الكابل، وملصق يمنع الشخص التالي من التخمين.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE DESK', 'المكتب'));
+    s += iso.box(-200, -130, 16, 120, 92, 40, 'graphite');
+    s += iso.topPlate(-190, -120, 52, 100, 72, 'metal');
+    s += iso.label(-140, -130, 68, t('terminal', 'طرفية'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(-50, -130, 16, 120, 92, 26, 'amber');
+    s += iso.faceText(10, -84, 46, t('cable tester', 'اختبار كابل'), { s: 10.5, ink: true });
+    s += iso.box(100, -130, 16, 100, 92, 40, 'teal');
+    s += iso.topPlate(110, -120, 52, 80, 72, 'gold');
+    s += iso.label(150, -130, 68, t('labels', 'ملصقات'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(-70, 60, 16, 170, 66, 14, 'graphite');
+    s += iso.faceText(15, 93, 32, t('a notebook you keep', 'دفتر تحتفظ به'), { s: 10.5, light: true });
+    s += iso.pill(584, 40, t('reach it, test it, label it', 'ابلغها واختبرها وسمّها'), { w: 226, h: 24 });
+    return s;
+  }
+},
+
 /* ---------- 51. backups ---------- */
 ch51: {
   cap: {
