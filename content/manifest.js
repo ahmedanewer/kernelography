@@ -132,6 +132,12 @@ window.KS_MANIFEST = [
  {id:'ch44', n:44, track:'os', lessons:6, sims:[],
   title:{en:'Users, Groups and Permissions', ar:'المستخدمون والمجموعات والصلاحيات'},
   blurb:{en:'What is actually in an account, root and sudo and the smallest privilege that works, nine bits that decide everything, the special bits that surprise people, the same ideas in Windows, and answering who can do what with evidence.', ar:'ما في الحساب فعلًا، والجذر وsudo وأصغر صلاحية تكفي، وتسع بتات تقرر كل شيء، والبتات الخاصة التي تفاجئ الناس، والأفكار نفسها في ويندوز، والإجابة عن من يستطيع ماذا بالدليل.'}},
+ {id:'ch45', n:45, track:'os', lessons:6, sims:[],
+  title:{en:'Packages and Updates', ar:'الحزم والتحديثات'},
+  blurb:{en:'Where software actually comes from, dependencies and why removing one package removes five, upgrading without a surprise, versions and pinning, when an install fails halfway, and the policy that decides who may install.', ar:'من أين يأتي البرنامج فعلًا، والاعتماديات ولماذا حذف حزمة يحذف خمسًا، والترقية بلا مفاجأة، والإصدارات والتثبيت، وحين يفشل التثبيت في منتصفه، والسياسة التي تقرر من يثبت.'}},
+ {id:'ch46', n:46, track:'os', lessons:6, sims:[],
+  title:{en:'Logs and Finding Out What Happened', ar:'السجلات ومعرفة ما حدث'},
+  blurb:{en:'Where the evidence is written down, reading a log without drowning in it, the event log and what each channel is for, time as the hardest part, keeping enough for long enough, and turning a log line into a sentence someone can act on.', ar:'أين يُكتب الدليل، وقراءة سجل دون الغرق فيه، وسجل الأحداث ولكل قناة غرضها، والوقت كأصعب جزء، وحفظ ما يكفي لمدة تكفي، وتحويل سطر السجل إلى جملة يمكن التصرف بها.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
