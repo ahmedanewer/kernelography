@@ -1144,6 +1144,113 @@ ch45: {
   }
 },
 
+/* ---------- 46. logs and finding out what happened ---------- */
+ch46: {
+  cap: {
+    en: 'A stack of written lines with one line pulled out and held up. The work is not reading everything, it is knowing which line to pull and in what order the lines happened.',
+    ar: 'مكدس من أسطر مكتوبة وسطر واحد مسحوب إلى الأعلى. والعمل ليس قراءة كل شيء، بل معرفة أي سطر تسحب وبأي ترتيب حدثت الأسطر.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('WHAT HAPPENED', 'ما حدث'));
+    for (var i = 0; i < 4; i++) {
+      s += iso.box(-170, -120 + i * 26, 16 + i * 8, 340, 22, 8, i === 2 ? 'gold' : 'metal');
+    }
+    s += iso.box(-60, -150, 60, 200, 26, 10, 'amber');
+    s += iso.label(40, -150, 82, t('the line that matters', 'السطر الذي يهم'), { dx: 0, dy: -18, s: 11 });
+    s += iso.arrow([20, -110, 40], [20, -60, 52], 'green');
+    s += iso.box(-190, 60, 16, 150, 70, 24, 'graphite');
+    s += iso.faceText(-115, 96, 42, t('the clock', 'الساعة'), { s: 10.5, light: true });
+    s += iso.pill(586, 40, t('order first, then the line', 'الترتيب أولًا ثم السطر'), { w: 232, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 47. disks, mounts and space ---------- */
+ch47: {
+  cap: {
+    en: 'A disk on the left with its platters, a mount point in the middle where it becomes a directory, and the space it holds on the right. Unmounted is not the same as empty.',
+    ar: 'قرص على اليسار بأقراصه، ونقطة وصل في الوسط يصبح عندها مجلدًا، والمساحة التي يحملها على اليمين. وغير الموصول ليس كالفارغ.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('SPACE', 'المساحة'));
+    s += iso.cyl(-140, -40, 16, 72, 44, 'metal');
+    s += iso.label(-140, -40, 66, t('a disk', 'قرص'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(-30, -110, 16, 100, 100, 26, 'graphite');
+    s += iso.faceText(20, -60, 44, t('/mnt/data', '/mnt/data'), { s: 10.5, light: true });
+    s += iso.label(20, -110, 44, t('a directory', 'مجلد'), { dx: 0, dy: -18, s: 11 });
+    s += iso.box(90, -110, 16, 110, 100, 58, 'teal');
+    s += iso.topPlate(100, -100, 76, 90, 80, 'gold');
+    s += iso.label(145, -110, 88, t('how full', 'كم امتلأ'), { dx: 0, dy: -18, s: 11 });
+    s += iso.arrow([-62, -20, 30], [-32, -20, 30], 'amber');
+    s += iso.arrow([76, -60, 30], [88, -60, 40], 'green');
+    s += iso.pill(586, 40, t('attach it, then measure it', 'وصّله ثم قِسه'), { w: 226, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 48. windows in an organisation ---------- */
+ch48: {
+  cap: {
+    en: 'One controller at the top holding the accounts, and the machines below it that ask it who may sign in. Pull the top out and every machine below keeps working, with no one able to prove who they are.',
+    ar: 'متحكم واحد في الأعلى يحمل الحسابات، وأجهزة تحته تسأله من يحق له الدخول. اسحب الأعلى فيستمر كل جهاز تحته في العمل، ولا أحد يستطيع إثبات من هو.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('ONE DIRECTORY', 'دليل واحد'));
+    s += iso.box(-70, -150, 16, 140, 80, 54, 'graphite');
+    s += iso.topPlate(-60, -140, 70, 120, 60, 'gold');
+    s += iso.label(0, -150, 82, t('the accounts', 'الحسابات'), { dx: 0, dy: -18, s: 11.5 });
+    for (var i = 0; i < 3; i++) {
+      s += iso.box(-190 + i * 130, -10, 16, 100, 80, 26, 'blue');
+      s += iso.label(-140 + i * 130, -10, 44, t('a machine', 'جهاز'), { dx: 0, dy: -18, s: 10.5 });
+      s += iso.arrow([-140 + i * 130, -60, 26], [-100 + i * 40, -66, 40], 'amber', { dash: true });
+    }
+    s += iso.pill(586, 40, t('ask the directory', 'اسأل الدليل'), { w: 176, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 49. laptops and mobile devices ---------- */
+ch49: {
+  cap: {
+    en: 'A laptop opened on the plinth: a base with the battery and the keyboard, a lid with the panel, and a hinge that is the first thing to break. The battery is the part that decides the machine age.',
+    ar: 'حاسوب محمول مفتوح على القاعدة: جسم فيه البطارية ولوحة المفاتيح، وغطاء فيه الشاشة، ومفصل هو أول ما يتعطل. والبطارية هي ما يحدد عمر الجهاز.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE LAPTOP', 'الحاسوب المحمول'));
+    s += iso.box(-180, -30, 16, 300, 150, 20, 'metal');
+    s += iso.faceText(-30, 45, 38, t('keyboard and battery', 'لوحة المفاتيح والبطارية'), { s: 10.5, ink: true });
+    s += iso.box(-180, -140, 40, 300, 110, 10, 'graphite');
+    s += iso.faceText(-30, -85, 52, t('the panel', 'الشاشة'), { s: 11, light: true });
+    s += iso.box(-180, -32, 30, 300, 8, 8, 'gold');
+    s += iso.box(-190, 130, 16, 120, 60, 30, 'teal');
+    s += iso.label(-130, 130, 48, t('the phone', 'الهاتف'), { dx: 0, dy: -18, s: 11 });
+    s += iso.pill(586, 40, t('hinge, battery, panel', 'المفصل والبطارية والشاشة'), { w: 240, h: 24 });
+    return s;
+  }
+},
+
+/* ---------- 50. printers and peripherals ---------- */
+ch50: {
+  cap: {
+    en: 'A printer with its paper path and its queue beside it. A job that stays in the queue never reached the printer, and a test page from the panel proves the printer alone.',
+    ar: 'طابعة بمسار ورقها وطابورها بجانبها. والمهمة التي تبقى في الطابور لم تبلغ الطابعة، وصفحة اختبار من لوحة الطابعة تثبت الطابعة وحدها.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('PAPER', 'الورق'));
+    s += iso.box(-190, -130, 16, 180, 140, 70, 'graphite');
+    s += iso.topPlate(-180, -120, 88, 160, 120, 'metal');
+    s += iso.label(-100, -130, 100, t('the printer', 'الطابعة'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.box(-150, 20, 16, 120, 30, 12, 'paper');
+    s += iso.faceText(-90, 44, 30, t('the sheet', 'الورقة'), { s: 10.5, ink: true });
+    s += iso.box(40, -110, 16, 150, 120, 26, 'teal');
+    s += iso.faceText(115, -60, 44, t('the queue', 'الطابور'), { s: 11, light: true });
+    s += iso.arrow([10, -60, 26], [-8, -60, 26], 'amber');
+    s += iso.arrow([-90, 20, 26], [-90, -6, 30], 'green');
+    s += iso.pill(584, 40, t('queue, then printer', 'الطابور ثم الطابعة'), { w: 206, h: 24 });
+    return s;
+  }
+},
+
 /* ---------- 51. backups ---------- */
 ch51: {
   cap: {
