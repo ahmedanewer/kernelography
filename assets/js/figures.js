@@ -1542,6 +1542,31 @@ design: {
   }
 },
 
+acl: {
+  cap: {
+    en: 'A list read from the top: each rule is a gate, the first one that matches decides, and the last gate is closed even though nobody built it.',
+    ar: 'قائمة تُقرأ من الأعلى: كل قاعدة بوابة، وأول بوابة تطابق هي التي تقرر، والبوابة الأخيرة مغلقة مع أن أحدًا لم يبنها.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('READ IN ORDER', 'تُقرأ بالترتيب'));
+    var gates = [
+      ['permit 443', 'اسمح 443', 'teal'],
+      ['permit 53', 'اسمح 53', 'gold'],
+      ['deny internal', 'ارفض الداخلي', 'red'],
+      ['deny any', 'ارفض الكل', 'graphite']
+    ];
+    var i, x;
+    for (i = 0; i < gates.length; i++) {
+      x = -200 + i * 108;
+      s += iso.box(x, -70, 16, 84, 140, 60, gates[i][2]);
+      s += iso.label(x + 42, 70, 80, t(gates[i][0], gates[i][1]), { dx: 0, dy: 20, s: 10 });
+    }
+    s += iso.arrow([-220, 0, 34], [200, 0, 34], 'amber');
+    s += iso.label(0, -140, 40, t('first match wins', 'أول مطابقة تفوز'), { dx: 0, dy: -14, s: 11 });
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
