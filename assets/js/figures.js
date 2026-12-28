@@ -1612,6 +1612,31 @@ vpn: {
   }
 },
 
+qos: {
+  cap: {
+    en: 'One link with four queues in front of it. The call at the front is small and must not wait; the copy behind it is large and can wait all night without anybody noticing.',
+    ar: 'رابط واحد أمامه أربعة طوابير. المكالمة في المقدمة صغيرة ولا يجوز أن تنتظر، والنسخ خلفها كبير ويمكن أن ينتظر الليل كله دون أن يلاحظ أحد.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('WHO GOES FIRST', 'من يمر أولًا'));
+    var qs = [
+      ['voice', 'الصوت', 'teal'],
+      ['video', 'الفيديو', 'gold'],
+      ['business', 'العمل', 'blue'],
+      ['default', 'الباقي', 'graphite']
+    ];
+    var i;
+    for (i = 0; i < qs.length; i++) {
+      s += iso.box(-200 + i * 92, -110, 16, 74, 150, 24 + i * 8, qs[i][2]);
+      s += iso.label(-163 + i * 92, 40, 50 + i * 8, t(qs[i][0], qs[i][1]), { dx: 0, dy: 20, s: 10 });
+    }
+    s += iso.box(170, -110, 16, 60, 150, 56, 'paper');
+    s += iso.label(200, 40, 80, t('the link', 'الرابط'), { dx: 0, dy: 18, s: 10.5 });
+    s += iso.arrow([-140, -60, 70], [160, -60, 70], 'amber');
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',

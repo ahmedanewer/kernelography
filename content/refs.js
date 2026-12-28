@@ -49,6 +49,8 @@ window.KS_REFS = {
   'rfc4301': { t: 'RFC 4301: Security Architecture for the Internet Protocol', u: 'https://www.rfc-editor.org/rfc/rfc4301.html' },
   'rfc7296': { t: 'RFC 7296: Internet Key Exchange Protocol Version 2 (IKEv2)', u: 'https://www.rfc-editor.org/rfc/rfc7296.html' },
   'rfc2784': { t: 'RFC 2784: Generic Routing Encapsulation (GRE)', u: 'https://www.rfc-editor.org/rfc/rfc2784.html' },
+  'rfc2475': { t: 'RFC 2475: An Architecture for Differentiated Services', u: 'https://www.rfc-editor.org/rfc/rfc2475.html' },
+  'rfc4594': { t: 'RFC 4594: Configuration Guidelines for DiffServ Service Classes', u: 'https://www.rfc-editor.org/rfc/rfc4594.html' },
   'rfc1122': { t: 'RFC 1122: Requirements for Internet Hosts, Communication Layers', u: 'https://www.rfc-editor.org/rfc/rfc1122.html' },
   'iana-ports': { t: 'IANA Service Name and Transport Protocol Port Number Registry', u: 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml' },
   'wireshark': { t: 'Wireshark User Guide', u: 'https://www.wireshark.org/docs/wsug_html_chunked/' },
