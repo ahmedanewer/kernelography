@@ -62,7 +62,7 @@ window.KS_MANIFEST = [
   blurb:{en:'Firmware is the first code that runs when power reaches the board, and it decides what runs next. This chapter follows that chain from reset to the first user process, and what each link checks about the one before it.', ar:'البرنامج الثابت هو أول شيفرة تعمل حين تصل الكهرباء إلى اللوحة، وهو يقرر ما يعمل بعده. وهذا الفصل يتبع تلك السلسلة من إعادة الضبط إلى أول عملية للمستخدم، وما تتحقق منه كل حلقة في الحلقة التي قبلها.'}},
  {id:'ch21', n:21, track:'sec', lessons:7, sims:[],
   title:{en:'Observability and Tracing', ar:'المراقبة والتتبع'},
-  blurb:{en:'Reading /proc, measuring with perf, tracing syscalls, following I/O, sampling stacks and reading a flame graph.', ar:'قراءة /proc، والقياس عبر perf، وتتبع نداءات النظام، ومتابعة الإدخال والإخراج، وأخذ عينات المكدس، وقراءة مخطط اللهب.'}},
+  blurb:{en:'Observability is being able to answer what the machine is doing right now without stopping it. This chapter is about reading counters, sampling stacks, tracing system calls, and turning all of that into a picture of where the time went.', ar:'الرصد هو أن تستطيع الإجابة عمّا يفعله الجهاز الآن دون إيقافه. وهذا الفصل عن قراءة العدادات، وأخذ عينات من المكدس، وتتبع نداءات النظام، وتحويل ذلك كله إلى صورة تبين أين ذهب الوقت.'}},
  {id:'ch22', n:22, track:'sec', lessons:7, sims:[],
   title:{en:'Memory Safety and Exploitation', ar:'سلامة الذاكرة والاستغلال'},
   blurb:{en:'Stack and heap layout, buffer overflows, control-flow hijacking, and the mitigations: canaries, NX, ASLR, CFI and safe languages.', ar:'تخطيط المكدس والكومة، وفيضان المخازن، واختطاف مسار التنفيذ، والتحصينات: الحُرّاس، وNX، وASLR، وCFI، واللغات الآمنة.'}},
