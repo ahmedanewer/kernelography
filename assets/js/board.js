@@ -82,7 +82,7 @@ function buildScene(t) {
   s += iso.shadow(-260, -200, 520, 400, { spread: 1.05 });
   /* board with traces */
   var bd = iso.box(-260, -200, 0, 520, 400, 10, 'pcb');
-  for (var t = 0; t < 9; t++) bd += iso.topPlate(-238, -170 + t * 40, 10.4, 300 - (t % 3) * 60, 2.4, 'gold');
+  for (var tr = 0; tr < 9; tr++) bd += iso.topPlate(-238, -170 + tr * 40, 10.4, 300 - (tr % 3) * 60, 2.4, 'gold');
   for (var v = 0; v < 5; v++) bd += iso.topPlate(150, -180 + v * 62, 10.4, 90, 2.4, 'gold');
   bd += iso.topText(-62, -134, 10.5, 'CPU0', { s: 10 });
   bd += iso.topText(62, -140, 10.5, 'DDR5  A1 A2 B1 B2', { s: 9 });
