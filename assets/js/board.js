@@ -177,7 +177,7 @@ function buildScene() {
    ['nvme', 3, 16, 26], ['gpu', 30, 80, 58], ['psu', -156, 104, 44], ['front', -226, 44, 26], ['fan', 206, -150, 46]]
     .forEach(function (a) { var q = iso.p(a[1], a[2], a[3]); anchors[a[0]] = [Math.round(q[0]), Math.round(q[1])]; });
   var svg = iso.svg(900, 620, s, 'An isometric motherboard, assembled part by part')
-    .replace('viewBox="0 0 900 620"', 'viewBox="34 46 832 496"');
+    .replace('viewBox="0 0 900 620"', 'viewBox="46 62 800 452"');
   return { svg: svg, parts: ['board', 'cpu', 'cooler', 'ram', 'nvme', 'gpu', 'psu', 'front', 'fan'], anchors: anchors };
 }
 
