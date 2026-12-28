@@ -1378,6 +1378,27 @@ services: {
   }
 },
 
+ios: {
+  cap: {
+    en: 'A device on the plinth with four ways in: the console cable, the remote line, the privileged mode and the saved copy that brings it back after a restart. Each way in has its own lock.',
+    ar: 'جهاز على القاعدة له أربعة مداخل: كابل الطرفية، وخط الاتصال البعيد، والنمط المميز، والنسخة المحفوظة التي تعيده بعد إعادة التشغيل. ولكل مدخل قفله.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE DEVICE', 'الجهاز'));
+    s += iso.box(-120, -110, 16, 260, 170, 34, 'graphite');
+    s += iso.topPlate(-110, -100, 50, 240, 150, 'metal');
+    var ports = [['console', 'الطرفية'], ['vty', 'البعيد'], ['enable', 'المميز'], ['saved', 'المحفوظ']];
+    var mats = ['teal', 'gold', 'violet', 'paper'];
+    for (var i = 0; i < ports.length; i++) {
+      s += iso.box(-100 + i * 58, -80, 50, 40, 34, 16, mats[i]);
+      s += iso.label(-80 + i * 58, -46, 66, t(ports[i][0], ports[i][1]), { dx: 0, dy: 20, s: 10 });
+    }
+    s += iso.box(-120, 80, 16, 260, 26, 12, 'wood');
+    s += iso.label(10, 106, 30, t('one lock per way in', 'قفل لكل مدخل'), { dx: 0, dy: 18, s: 10.5 });
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
