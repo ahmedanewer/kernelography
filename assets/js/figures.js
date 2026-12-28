@@ -1591,6 +1591,27 @@ wan: {
   }
 },
 
+vpn: {
+  cap: {
+    en: 'A tunnel between two sites drawn over the network between them. What travels inside is unreadable on the way, and the two ends had to agree on four things before the first byte moved.',
+    ar: 'نفق بين موقعين مرسوم فوق الشبكة بينهما. وما يسير في داخله غير مقروء في الطريق، وعلى الطرفين أن يتفقا على أربعة أشياء قبل أن يتحرك أول بايت.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE TUNNEL', 'النفق'));
+    s += iso.box(-210, -90, 16, 80, 120, 46, 'paper');
+    s += iso.label(-170, 60, 66, t('site A', 'الموقع أ'), { dx: 0, dy: 18, s: 11 });
+    s += iso.box(130, -90, 16, 80, 120, 46, 'paper');
+    s += iso.label(170, 60, 66, t('site B', 'الموقع ب'), { dx: 0, dy: 18, s: 11 });
+    s += iso.box(-60, -60, 16, 180, 60, 18, 'graphite');
+    s += iso.label(30, 10, 40, t('the network between', 'الشبكة بينهما'), { dx: 0, dy: 18, s: 10.5 });
+    s += iso.box(-110, -80, 46, 220, 100, 22, 'teal');
+    s += iso.label(0, 20, 76, t('sealed', 'مغلق'), { dx: 0, dy: 18, s: 11 });
+    s += iso.arrow([-150, -50, 60], [-120, -50, 60], 'amber');
+    s += iso.arrow([150, -50, 60], [120, -50, 60], 'amber');
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
