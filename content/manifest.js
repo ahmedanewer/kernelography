@@ -212,7 +212,7 @@ window.KS_MANIFEST = [
   blurb:{en:'An account is a claim that a particular person is behind the keyboard, and everything else about access is built on that claim being true. This chapter is about making the claim hard to fake, what a second factor does and does not stop, least privilege, and what the sign-in log can tell you.', ar:'الحساب ادعاء بأن شخصًا معينًا خلف لوحة المفاتيح، وكل ما يتعلق بالوصول مبني على صدق ذلك الادعاء. وهذا الفصل عن جعل الادعاء صعب التزوير، وما يوقفه العامل الثاني وما لا يوقفه، وأقل صلاحية، وما يقوله لك سجل الدخول.'}},
  {id:'ch54', n:71, track:'sec', lessons:6, sims:[],
   title:{en:'Ransomware and the Recovery Plan', ar:'برامج الفدية وخطة التعافي'},
-  blurb:{en:'What ransomware does before it encrypts, isolate and preserve and restore and investigate in that order, the recovery plan as a tested restore, why paying does not end it, restore or rebuild, and what changes afterwards.', ar:'ما تفعله برامج الفدية قبل التشفير، والعزل والحفظ والاستعادة والتحقيق بهذا الترتيب، وخطة التعافي كاستعادة مجرَّبة، ولماذا لا ينهي الدفع الأمر، والاستعادة أو البناء من جديد، وما يتغير بعدها.'}}
+  blurb:{en:'Ransomware does the quiet work before it does the loud one: it reads, it copies, it waits for the backup to be reachable. This chapter is about that order, the sequence of isolate and preserve and restore, a recovery plan that has been tested, and what has to change afterwards.', ar:'الفدية تؤدي العمل الهادئ قبل العمل الصاخب: تقرأ وتنسخ وتنتظر أن تصير النسخة الاحتياطية في متناولها. وهذا الفصل عن ذلك الترتيب، وتسلسل العزل والحفظ والاستعادة، وخطة تعافٍ جربت فعلًا، وما يجب أن يتغير بعدها.'}}
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
