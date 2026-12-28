@@ -105,7 +105,7 @@ window.KS_MANIFEST = [
  {id:'dynroute', n:34, track:'net', lessons:5, sims:[],
   title:{en:'Dynamic Routing: RIP and OSPF', ar:'التوجيه الديناميكي: RIP وOSPF'},
   blurb:{en:'Typed routes stop being true the moment a link fails, so routers were taught to tell each other what they know. This chapter is about the two families of routing protocol, how RIP and OSPF each decide, and how to read a table when two routes compete.', ar:'المسارات المكتوبة بيد تتوقف عن الصحة لحظة سقوط رابط، فتعلمت الموجّهات أن تخبر بعضها بما تعرفه. وهذا الفصل عن عائلتي بروتوكولات التوجيه، وكيف يقرر RIP وOSPF كل منهما، وكيف تقرأ جدولًا حين يتنافس مساران.'}},
- {id:'ch33', n:34, track:'net', lessons:6, sims:[],
+ {id:'ch33', n:34, track:'net', lessons:8, sims:[],
   title:{en:'IP Addresses and Subnets', ar:'عناوين IP والشبكات الفرعية'},
   blurb:{en:'An address is two things at once, reading a mask and doing the arithmetic, private ranges and why everyone can use the same numbers, the gateway and the first hop, IPv6 in the time you need to be useful, and the three commands that answer most address faults.', ar:'العنوان شيئان في وقت واحد، وقراءة القناع وإجراء الحساب، والنطاقات الخاصة ولماذا يستخدم الجميع الأرقام نفسها، والبوابة والقفزة الأولى، وIPv6 في الوقت الذي تحتاجه لتكون مفيدًا، والأوامر الثلاثة التي تحل معظم أعطال العناوين.'}},
  {id:'ipv6', n:35, track:'net', lessons:5, sims:[],

@@ -57,6 +57,7 @@ window.KS_REFS = {
   'rfc3414': { t: 'RFC 3414: User-based Security Model (USM) for SNMPv3', u: 'https://www.rfc-editor.org/rfc/rfc3414.html' },
   'chrony': { t: 'chrony documentation: configuration and chronyc', u: 'https://chrony-project.org/documentation.html' },
   'ieee8023': { t: 'IEEE 802.3: Ethernet', u: 'https://standards.ieee.org/ieee/802.3/7071/' },
+  'rfc950': { t: 'RFC 950: Internet Standard Subnetting Procedure', u: 'https://www.rfc-editor.org/rfc/rfc950.html' },
   'rfc1122': { t: 'RFC 1122: Requirements for Internet Hosts, Communication Layers', u: 'https://www.rfc-editor.org/rfc/rfc1122.html' },
   'iana-ports': { t: 'IANA Service Name and Transport Protocol Port Number Registry', u: 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml' },
   'wireshark': { t: 'Wireshark User Guide', u: 'https://www.wireshark.org/docs/wsug_html_chunked/' },
