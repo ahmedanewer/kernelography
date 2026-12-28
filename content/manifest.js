@@ -99,6 +99,9 @@ window.KS_MANIFEST = [
  {id:'ch33', n:33, track:'net', lessons:6, sims:[],
   title:{en:'IP Addresses and Subnets', ar:'عناوين IP والشبكات الفرعية'},
   blurb:{en:'An address is two things at once, reading a mask and doing the arithmetic, private ranges and why everyone can use the same numbers, the gateway and the first hop, IPv6 in the time you need to be useful, and the three commands that answer most address faults.', ar:'العنوان شيئان في وقت واحد، وقراءة القناع وإجراء الحساب، والنطاقات الخاصة ولماذا يستخدم الجميع الأرقام نفسها، والبوابة والقفزة الأولى، وIPv6 في الوقت الذي تحتاجه لتكون مفيدًا، والأوامر الثلاثة التي تحل معظم أعطال العناوين.'}},
+ {id:'ch34', n:34, track:'net', lessons:6, sims:[],
+  title:{en:'Routing Between Networks', ar:'التوجيه بين الشبكات'},
+  blurb:{en:'The table and the longest match, hop by hop and the packet that knows nothing, static routes, routing protocols at the level a technician needs, translation and why the outside cannot call in, and diagnosing a path that half works.', ar:'الجدول والأطول مطابقةً، وقفزة بقفزة والحزمة التي لا تعرف شيئًا، والمسارات الثابتة، وبروتوكولات التوجيه بالمستوى الذي يحتاجه الفني، والترجمة ولماذا لا يستطيع الخارج الاتصال بالداخل، وتشخيص مسار يعمل نصف عمل.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
