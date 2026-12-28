@@ -172,11 +172,19 @@ function buildScene() {
   /* switch: a 1U box with a row of ports */
   const sw = new THREE.Group();
   sw.add(box(8.0, 1.7, 3.6, M.body, 0, 0, 0));
-  for (let i = 0; i < 8; i++) {
-    sw.add(box(0.7, 0.5, 0.14, M.dark, -3.1 + i * 0.88, -0.15, 1.83));
-  }
-  sw.add(box(0.3, 0.12, 0.1, M.cyan, -3.4, 0.6, 1.84));
-  sw.add(box(0.3, 0.12, 0.1, M.violet, 3.1, 0.6, 1.84));
+  const faceTex = new THREE.TextureLoader().load('assets/img/net/switch-face.jpg');
+  faceTex.colorSpace = THREE.SRGBColorSpace;
+  faceTex.anisotropy = 8;
+  const roughTex = new THREE.TextureLoader().load('assets/img/net/switch-rough.jpg');
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(7.74, 1.64),
+    new THREE.MeshStandardMaterial({ map: faceTex, roughnessMap: roughTex, roughness: 0.62, metalness: 0.45 }));
+  face.position.set(0, 0, 1.812);
+  face.userData.part = 'switch';
+  sw.add(face);
+  sw.add(box(0.22, 1.5, 0.5, M.metal, -4.05, 0, 1.4));
+  sw.add(box(0.22, 1.5, 0.5, M.metal, 4.05, 0, 1.4));
+  sw.add(box(0.3, 0.12, 0.1, M.cyan, -3.55, 0.62, 1.84));
+  sw.add(box(0.3, 0.12, 0.1, M.violet, 3.55, 0.62, 1.84));
   sw.position.set(...NODES.switch.p);
   groups.switch = sw; root.add(sw);
 

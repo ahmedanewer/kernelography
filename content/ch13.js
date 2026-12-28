@@ -1,7 +1,7 @@
 KS.chapter({
 id:'ch13',
 lessons:[
-{id:'logic-gates', sc:'flow', r:['nand2tetris','6004','osdev'],
+{id:'logic-gates', sc:'flow', r:['osdev','intel-sdm','osdev'],
  t:'From transistors to gates',
  ta:'من الترانزستورات إلى البوابات',
  s:'A MOSFET is a switch controlled by voltage. Wire a few together and you get a gate that computes AND, OR or NOT, and gates compose into everything else.',
@@ -17,7 +17,7 @@ lessons:[
  l:['CMOS switch','NAND primitive','propagation delay','switching power'],
  la:['مفتاح CMOS','NAND بدائية','تأخير الانتشار','طاقة التبديل']},
 
-{id:'logic-alu', sc:'matrix', r:['nand2tetris','6004','csapp'],
+{id:'logic-alu', sc:'matrix', r:['osdev','intel-sdm','csapp'],
  t:'Adders, multiplexers and the ALU',
  ta:'الجوامع والمضاعفات ووحدة الحساب',
  s:'An adder is gates arranged so carries propagate; a multiplexer selects between inputs; combine them and you can build a unit that adds, subtracts, ands and ors under a control signal.',
@@ -33,7 +33,7 @@ lessons:[
  l:['full adder','carry chain','subtract by adding','select result'],
  la:['جامع كامل','سلسلة الحمل','اطرح بالجمع','اختيار النتيجة']},
 
-{id:'logic-seq', sc:'timeline', r:['nand2tetris','6004','intel-sdm'],
+{id:'logic-seq', sc:'timeline', r:['osdev','intel-sdm','intel-sdm'],
  t:'Flip-flops, registers and state',
  ta:'القلابات والسجلات والحالة',
  s:'Combinational logic has no memory. A flip-flop holds one bit, and a register holds a word, which is what lets a circuit have state and therefore execute steps in order.',
@@ -49,7 +49,7 @@ lessons:[
  l:['D flip-flop','register file','setup time','hold time'],
  la:['قلاب D','ملف السجلات','زمن الإعداد','زمن التثبيت']},
 
-{id:'logic-datapath', sc:'flow', r:['csapp','6004','realworldtech'],
+{id:'logic-datapath', sc:'flow', r:['csapp','intel-sdm','realworldtech'],
  t:'The datapath and the control unit',
  ta:'مسار البيانات ووحدة التحكم',
  s:'A datapath moves values between registers and the ALU. A control unit decodes the instruction and sets the selectors, so the same hardware performs different operations.',
@@ -97,7 +97,7 @@ lessons:[
  l:['what software assumes','RISC vs CISC','micro-ops','OS contract'],
  la:['ما تفترضه البرمجيات','RISC وCISC','عمليات دقيقة','عقد نظام التشغيل']},
 
-{id:'logic-fpga', sc:'matrix', r:['6004','nand2tetris','osdev'],
+{id:'logic-fpga', sc:'matrix', r:['intel-sdm','osdev','osdev'],
  t:'Prototyping: simulators and FPGAs',
  ta:'النماذج: المحاكيات وFPGA',
  s:'You can build a CPU in a simulator, then on an FPGA where the design becomes real hardware. Both paths teach more than reading about a processor.',
