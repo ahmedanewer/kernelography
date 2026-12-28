@@ -53,7 +53,7 @@ window.KS_MANIFEST = [
   blurb:{en:'A device cannot make the processor stop; it raises a signal and the processor decides when to look. This chapter is about interrupts, how DMA moves data without the processor copying it, and how PCIe and the IOMMU connect devices safely.', ar:'لا يستطيع الجهاز أن يوقف المعالج، بل يرفع إشارة ويقرر المعالج متى ينظر إليها. وهذا الفصل عن المقاطعات، وعن كيف تنقل DMA البيانات دون أن ينسخها المعالج، وعن كيفية ربط PCIe وIOMMU الأجهزة بأمان.'}},
  {id:'ch18', n:18, track:'hw', lessons:7, sims:[],
   title:{en:'Storage Hardware: HDD, SSD and NVMe', ar:'عتاد التخزين: الأقراص والـ SSD و NVMe'},
-  blurb:{en:'Magnetic geometry, flash pages and erase blocks, the flash translation layer, wear, queue depth, and latency numbers that matter.', ar:'هندسة الأقراص المغناطيسية، وصفحات الفلاش وكتل المحو، وطبقة ترجمة الفلاش، والاستهلاك، وعمق الطابور، وأرقام الكمون المهمة.'}},
+  blurb:{en:'A disk keeps data when the power goes off, and it does that in two very different ways: magnetic platters that spin, and flash cells that hold a charge. This chapter is about both, what each costs in time, and why the numbers a drive quotes are not the numbers you feel.', ar:'القرص يحفظ البيانات بعد انقطاع الكهرباء، ويفعل ذلك بطريقتين مختلفتين: أقراص مغناطيسية تدور، وخلايا فلاش تحتفظ بالشحنة. وهذا الفصل عنهما، وعن كلفة كل منهما في الزمن، وعن سبب أن الأرقام التي يعلنها القرص ليست الأرقام التي تشعر بها.'}},
  {id:'ch19', n:19, track:'hw', lessons:7, sims:[],
   title:{en:'GPUs and Accelerators', ar:'وحدات معالجة الرسوميات والمسرّعات'},
   blurb:{en:'SIMT execution, warps and occupancy, the GPU memory hierarchy, unified memory, and where NPUs fit.', ar:'تنفيذ SIMT، والحِزم، والإشغال، وهرمية ذاكرة GPU، والذاكرة الموحدة، وأين تقع وحدات NPU.'}},
