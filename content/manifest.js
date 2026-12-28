@@ -120,6 +120,12 @@ window.KS_MANIFEST = [
  {id:'ch40', n:40, track:'job', lessons:6, sims:[],
   title:{en:'Your First Month', ar:'شهرك الأول'},
   blurb:{en:'The rhythm of a service desk, onboarding a person who arrives on Monday, offboarding as a security task, updates as a habit, a backup you have actually restored, and writing the page you wished you had found.', ar:'إيقاع مكتب الدعم، وتهيئة شخص يصل يوم الاثنين، وإنهاء الخدمة كمهمة أمنية، والتحديثات كعادة، ونسخة استعدتها فعلًا، وكتابة الصفحة التي تمنيت أن تجدها.'}},
+ {id:'ch41', n:41, track:'job', lessons:6, sims:[],
+  title:{en:'The Tools on the Desk', ar:'الأدوات على المكتب'},
+  blurb:{en:'The ticket system as the memory of the job, remote support and why it fails, one build installed many times, an asset list you can trust, alerts worth acting on, and small scripts and the care they need.', ar:'نظام التذاكر كذاكرة للعمل، والدعم عن بُعد ولماذا يفشل، وبناء واحد يُثبَّت مرات كثيرة، وقائمة أصول تثق بها، وتنبيهات تستحق التصرف، وسكربتات صغيرة وما تحتاجه من حذر.'}},
+ {id:'ch42', n:42, track:'job', lessons:6, sims:[],
+  title:{en:'Getting the Job', ar:'الحصول على العمل'},
+  blurb:{en:'What a hiring manager reads in ten seconds, a lab that costs nothing and teaches everything, proof you can show without inventing anything, the technical interview as a conversation about method, questions worth asking them, and the first ninety days.', ar:'ما يقرأه المسؤول في عشر ثوانٍ، ومعمل بلا تكلفة يعلّم كل شيء، ودليل تعرضه دون أن تخترع شيئًا، والمقابلة التقنية كحديث عن المنهج، وأسئلة تستحق أن تسألها لهم، والتسعون يومًا الأولى.'}},
 ];
 
 /* The path: one continuous route, part by part. A part with no chapters yet
