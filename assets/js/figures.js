@@ -1284,6 +1284,29 @@ osi: {
   }
 },
 
+cables: {
+  cap: {
+    en: 'Three runs on one plinth: a copper pair that carries voltage, a glass strand that carries light, and the plug where eight wires are put in a fixed order.',
+    ar: 'ثلاث وصلات على قاعدة: زوج نحاسي يحمل جهدًا، وليف زجاجي يحمل ضوءًا، والموصل الذي تُرتَّب فيه ثمانية أسلاك بترتيب ثابت.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('THE RUN', 'الوصلة'));
+    var i;
+    for (i = 0; i < 4; i++) {
+      s += iso.box(-200, -120 + i * 22, 16, 150, 12, 8, i % 2 ? 'gold' : 'amber');
+    }
+    s += iso.label(-125, 40, 30, t('copper pair', 'زوج نحاسي'), { dx: -6, dy: 26, s: 11.5 });
+    s += iso.box(-30, -120, 16, 150, 14, 9, 'teal');
+    s += iso.label(45, -40, 34, t('glass strand', 'ليف زجاجي'), { dx: 10, dy: -20, s: 11.5 });
+    s += iso.box(150, -110, 16, 74, 96, 34, 'graphite');
+    for (i = 0; i < 4; i++) {
+      s += iso.topPlate(158, -100 + i * 22, 50, 58, 10, i % 2 ? 'gold' : 'metal');
+    }
+    s += iso.label(187, 10, 60, t('the plug', 'الموصل'), { dx: 30, dy: -10, s: 11.5 });
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
