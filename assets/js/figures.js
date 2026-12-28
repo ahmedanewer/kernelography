@@ -1423,6 +1423,33 @@ vlan: {
   }
 },
 
+intervlan: {
+  cap: {
+    en: 'One device between three segments, with an address in each. Take that address away from a segment and the segment stops reaching anything but itself.',
+    ar: 'جهاز واحد بين ثلاثة أجزاء، له عنوان في كل جزء. أزل ذلك العنوان من جزء فيتوقف الجزء عن بلوغ أي شيء غير نفسه.'
+  },
+  draw: function (iso, t) {
+    var s = plinth(iso, 0, 0, 440, 300, t('BETWEEN THEM', 'بينها'));
+    var segs = [
+      ['staff', 'الموظفون', -170, 'teal'],
+      ['servers', 'الخوادم', 40, 'gold'],
+      ['guests', 'الزوار', -170, 'violet']
+    ];
+    var i;
+    for (i = 0; i < segs.length; i++) {
+      s += iso.box(segs[i][2], i === 2 ? 60 : -120, 16, 110, 90, 30, segs[i][3]);
+      s += iso.label(segs[i][2] + 55, (i === 2 ? 150 : -30), 52, t(segs[i][0], segs[i][1]), { dx: 0, dy: -18, s: 11 });
+    }
+    s += iso.box(-30, -30, 16, 100, 110, 64, 'graphite');
+    s += iso.topPlate(-20, -20, 82, 80, 90, 'metal');
+    s += iso.label(20, 80, 92, t('the router', 'الموجّه'), { dx: 0, dy: -18, s: 11.5 });
+    s += iso.arrow([-60, -75, 40], [-30, -30, 60], 'amber');
+    s += iso.arrow([70, -75, 40], [40, -30, 60], 'amber');
+    s += iso.arrow([-60, 105, 40], [-30, 60, 60], 'amber');
+    return s;
+  }
+},
+
 ch53: {
   cap: {
     en: 'Three things on one plinth: the account that names a person, the password that proves the claim, and the second device that proves it again. Take any one away and the door is weaker than it looks.',
