@@ -326,7 +326,7 @@ function viewPath() {
   var html = '<div class="crumbs"><a href="#/home">' + esc(t('home')) + '</a> / ' + (lang === 'ar' ? 'المسار' : 'The path') + '</div>';
   html += '<h1 class="page-title">' + (lang === 'ar' ? 'المسار كاملًا' : 'The whole path') + '</h1>';
   html += '<p class="lede">' + (lang === 'ar'
-    ? 'ستة أجزاء تأخذك من لا شيء إلى فني تقنية معلومات يعمل: الأساسيات، ثم العتاد، ثم أنظمة التشغيل، ثم الشبكات، ثم الأمن، ثم العمل نفسه. كل جزء مبني على ما قبله، وكل فصل فيه معمل واختبار.'
+    ? 'ستة أجزاء تنقلك من الصفر إلى شخص يستطيع أن يعمل فعلًا: الأساسيات، ثم العتاد، ثم أنظمة التشغيل، ثم الشبكات، ثم الأمن، ثم العمل نفسه. كل جزء مبني على ما قبله، وفي كل فصل معمل واختبار.'
     : 'Six parts that take you from nothing to someone who can do the job: foundations, then hardware, then operating systems, then networking, then security, then the work itself. Each part builds on the one before it, and every chapter carries a quiz and a lab.') + '</p>';
   html += '<div class="path-list">';
   PARTS.forEach(function (p, i) {

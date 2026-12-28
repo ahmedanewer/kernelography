@@ -2,7 +2,7 @@ window.KS_BRAND = {
   "name": "Kernelography",
   "tagline": {
     "en": "A field guide to how computers actually run: operating systems, hardware and systems security, in English and Arabic.",
-    "ar": "دليل ميداني لكيفية عمل الحواسيب فعلًا: أنظمة التشغيل والعتاد وأمن الأنظمة، بالإنجليزية والعربية."
+    "ar": "دليل عملي يشرح كيف يعمل الحاسوب من الداخل: أنظمة التشغيل، والعتاد، وأمن الأنظمة، بالعربية والإنجليزية."
   },
   "repo": "kernelography",
   "github": "ahmedanewer",
